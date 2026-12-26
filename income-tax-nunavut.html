@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nunavut Tax Brackets 2026: Rates and Calculator</title>
+  <meta name="description" content="Nunavut tax brackets and rates for 2026 (4% to 11.5%), combined federal and Nunavut marginal rates, and a free calculator for your take-home pay.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:title" content="Nunavut Tax Brackets 2026: Rates and Calculator">
+  <meta property="og:description" content="Nunavut tax brackets and rates for 2026 (4% to 11.5%), combined federal and Nunavut marginal rates, and a free calculator for your take-home pay.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/income-tax-nunavut.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Nunavut Tax Brackets 2026: Rates and Calculator", "url": "https://northrefund.ca/income-tax-nunavut.html", "description": "Nunavut tax brackets and rates for 2026 (4% to 11.5%), combined federal and Nunavut marginal rates, and a free calculator for your take-home pay.", "inLanguage": "en-CA"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the 2026 Nunavut tax brackets?", "acceptedAnswer": {"@type": "Answer", "text": "Nunavut taxes 2026 income at rates from 4% to 11.5%, on top of federal tax (14% to 33%). The territory's basic personal amount is $19,659."}}, {"@type": "Question", "name": "What is the highest tax rate in Nunavut?", "acceptedAnswer": {"@type": "Answer", "text": "44.5% in 2026, counting federal and territorial income tax. It applies only to taxable income over $258,482."}}, {"@type": "Question", "name": "How much tax do you pay on $60,000 in Nunavut?", "acceptedAnswer": {"@type": "Answer", "text": "About $6,887 of income tax in 2026 ($5,338 federal and $1,549 Nunavut), plus $3,362 CPP and $978 EI and a $1,200 payroll tax. Take-home pay is about $47,573."}}, {"@type": "Question", "name": "What is the marginal tax rate on $100,000 in Nunavut?", "acceptedAnswer": {"@type": "Answer", "text": "About 27.5% in 2026, counting federal and Nunavut income tax. The average rate is about 17.6%."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NorthRefund", "item": "https://northrefund.ca/"}, {"@type": "ListItem", "position": 2, "name": "2026 tax brackets", "item": "https://northrefund.ca/tax-brackets-2026.html"}, {"@type": "ListItem", "position": 3, "name": "Nunavut", "item": "https://northrefund.ca/income-tax-nunavut.html"}]}]}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/income-tax-nunavut.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/income-tax-nunavut.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/income-tax-nunavut.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html">Free tools</a>
+        <a href="pro-features.html" class="cta">Pro</a>
+        <a href="fr/income-tax-nunavut.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero compact">
+    <div class="wrap">
+      <span class="eyebrow"><i data-icon="map"></i>2026 tax year</span>
+      <h1>Nunavut tax brackets and rates <em>2026</em></h1>
+      <p class="lead">Nunavut taxes income at <strong>4% to 11.5%</strong> in 2026. With federal tax, your combined rate runs from 18% to 44.5%. The first $19,659 is free of territorial tax.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <form class="card prov-calc" id="provCalc" data-prov="NU" autocomplete="off">
+      <h2>Nunavut tax calculator 2026</h2>
+      <div class="pc-in"><label for="pcSalary">Your yearly salary, before tax</label><div class="money"><input id="pcSalary" inputmode="decimal" value="60,000"></div></div>
+      <div class="pc-out" aria-live="polite"><div class="pc-main"><span>Take-home pay</span><b data-out="take">$47,573</b><small><span data-out="month">$3,964</span> a month</small></div>
+        <dl><dt>Income tax</dt><dd data-out="tax">$6,887</dd><dt>Average tax rate</dt><dd data-out="avg">11.5%</dd><dt>Marginal tax rate</dt><dd data-out="marg">26%</dd></dl></div>
+      <p class="muted small">One job, basic credits only, after CPP, EI and the 2% payroll tax. Have your T4? <a data-full href="tax-refund-calculator.html#prov=NU&amp;income=60000">See your refund for free</a>.</p>
+    </form>
+
+    <article class="card legal">
+      <h2>2026 Nunavut tax brackets</h2>
+      <p>Nunavut tax is charged on top of federal tax. Each rate applies only to the part of your taxable income inside that bracket.</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Nunavut rate</th></tr></thead><tbody>
+<tr><td>Up to $55,801</td><td>4%</td></tr>
+<tr><td>$55,801 to $111,602</td><td>7%</td></tr>
+<tr><td>$111,602 to $181,439</td><td>9%</td></tr>
+<tr><td>Over $181,439</td><td>11.5%</td></tr>
+</tbody></table>
+      <p>The Nunavut <strong>basic personal amount</strong> for 2026 is <strong>$19,659</strong>: roughly the first $19,659 of income is tax-free provincially.</p>
+
+      <h2>Federal and Nunavut tax together</h2>
+      <p>This is the rate on your next dollar: the federal rate plus the Nunavut rate.</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Combined marginal rate</th></tr></thead><tbody>
+<tr><td>Up to $55,801</td><td>18%</td></tr>
+<tr><td>$55,801 to $58,523</td><td>21%</td></tr>
+<tr><td>$58,523 to $111,602</td><td>27.5%</td></tr>
+<tr><td>$111,602 to $117,045</td><td>29.5%</td></tr>
+<tr><td>$117,045 to $181,440</td><td>35%</td></tr>
+<tr><td>$181,440 to $258,482</td><td>40.79%</td></tr>
+<tr><td>Over $258,482</td><td>44.5%</td></tr>
+</tbody></table>
+      <p class="muted small">For salary, interest and other ordinary income. Above $181,440 the rate includes the shrinking basic personal amount. Low-income reductions, CPP and EI aren't included. On a salary under about $85,000 the calculator above shows a slightly lower rate, because paying more CPP and EI also lowers your tax a little. The 2% payroll tax isn't in this table.</p>
+
+      <h2>What's different in Nunavut</h2><ul><li>Nunavut has the lowest first rate in Canada, <strong>4%</strong>, and the lowest combined top rate: 44.5%.</li><li>Employers take a <strong>2% payroll tax</strong> off your wages, on top of income tax. It isn't on your T4. We count it in the take-home pay on this page.</li><li>You can claim Nunavut's refundable <strong>cost of living tax credit</strong> on your return (form NU479). Our numbers don't include it.</li><li>Many residents can also claim the <strong>northern residents deduction</strong> (form T2222), which isn't counted here either.</li></ul>
+
+      <h2>How much you'd take home</h2>
+      <p>Estimates for one Nunavut employee with only a T4 salary and the basic credits. Everything except the 2027 column is for 2026, and rates are income tax only.</p>
+      <div class="table-scroll"><table class="rate-table wide pin"><thead><tr><th>Salary</th><th>Take-home</th><th>Take-home 2027</th><th>Federal tax</th><th>Nunavut tax</th><th>CPP</th><th>EI</th><th>Payroll tax</th><th>Average rate</th><th>Marginal rate</th></tr></thead><tbody>
+<tr><td>$40,000</td><td><strong>$32,984</strong></td><td>$33,127</td><td>$2,691</td><td>$701</td><td>$2,172</td><td>$652</td><td>$800</td><td>8.5%</td><td>16.6%</td></tr>
+<tr><td>$60,000</td><td><strong>$47,573</strong></td><td>$47,849</td><td>$5,338</td><td>$1,549</td><td>$3,362</td><td>$978</td><td>$1,200</td><td>11.5%</td><td>26%</td></tr>
+<tr><td>$80,000</td><td><strong>$60,699</strong></td><td>$60,976</td><td>$9,243</td><td>$2,889</td><td>$4,446</td><td>$1,123</td><td>$1,600</td><td>15.2%</td><td>26.4%</td></tr>
+<tr><td>$100,000</td><td><strong>$74,654</strong></td><td>$74,862</td><td>$13,302</td><td>$4,275</td><td>$4,646</td><td>$1,123</td><td>$2,000</td><td>17.6%</td><td>27.5%</td></tr>
+<tr><td>$150,000</td><td><strong>$107,408</strong></td><td>$107,844</td><td>$25,302</td><td>$8,520</td><td>$4,646</td><td>$1,123</td><td>$3,000</td><td>22.5%</td><td>35%</td></tr>
+</tbody></table></div>
+      <p>On a $60,000 salary, take-home pay in Nunavut is about <strong>$47,573</strong>, the 4th highest of the 13 provinces and territories. That's $312 less than in Yukon, the highest, and $2,847 more than in Nova Scotia, the lowest.</p>
+      <p><a href="tax-refund-calculator.html#prov=NU">Put in your own T4 numbers</a> to see your refund or balance owing. It's free, and the numbers you type stay in your browser.</p>
+
+      <h2>What changes in Nunavut for 2027</h2>
+      <ul>
+        <li>The lowest bracket ends at $57,252, up from $55,801. The other limits go up too.</li>
+        <li>The basic personal amount goes from $19,659 to $20,170.</li>
+        <li>On a $60,000 salary you'd take home about $47,849, or $276 more than in 2026, counting the federal changes.</li>
+      </ul>
+      <p><a href="tax-brackets-2027.html#nu">See all the 2027 Nunavut brackets</a> or <a href="tax-refund-calculator.html#prov=NU&amp;year=2027">estimate your 2027 pay</a>.</p>
+
+      <h2>2026 federal tax brackets</h2>
+      <p>Everyone in Canada also pays federal tax. The federal basic personal amount is $16,452 (less above $181,440).</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Federal rate</th></tr></thead><tbody>
+<tr><td>Up to $58,523</td><td>14%</td></tr>
+<tr><td>$58,523 to $117,045</td><td>20.5%</td></tr>
+<tr><td>$117,045 to $181,440</td><td>26%</td></tr>
+<tr><td>$181,440 to $258,482</td><td>29%</td></tr>
+<tr><td>Over $258,482</td><td>33%</td></tr>
+</tbody></table>
+
+      <h2>Questions</h2>
+      <h3>What are the 2026 Nunavut tax brackets?</h3><p>Nunavut taxes 2026 income at rates from 4% to 11.5%, on top of federal tax (14% to 33%). The territory&#x27;s basic personal amount is $19,659.</p><h3>What is the highest tax rate in Nunavut?</h3><p>44.5% in 2026, counting federal and territorial income tax. It applies only to taxable income over $258,482.</p><h3>How much tax do you pay on $60,000 in Nunavut?</h3><p>About $6,887 of income tax in 2026 ($5,338 federal and $1,549 Nunavut), plus $3,362 CPP and $978 EI and a $1,200 payroll tax. Take-home pay is about $47,573.</p><h3>What is the marginal tax rate on $100,000 in Nunavut?</h3><p>About 27.5% in 2026, counting federal and Nunavut income tax. The average rate is about 17.6%.</p>
+
+      <h2>Make the most of your pay</h2>
+      <ul>
+        <li>Plan your month: the <a href="budget-calculator.html#prov=NU">free budget calculator</a> starts from your salary.</li>
+        <li>Not sure your employer takes off enough tax? The <a href="paycheque-check.html">paycheque check</a> tells you from one pay stub.</li>
+        <li>Extra income on the side? See <a href="freelance-tax-calculator.html">how much freelance tax to set aside</a>.</li>
+        <li>You may have <a href="missed-credits.html">missed tax credits</a> you can still claim, for up to 10 past years.</li>
+      </ul>
+
+      <h2>Take-home pay by salary in Nunavut</h2>
+      <p class="prov-links"><a href="30000-after-tax-nunavut.html">$30,000</a><a href="40000-after-tax-nunavut.html">$40,000</a><a href="50000-after-tax-nunavut.html">$50,000</a><a href="60000-after-tax-nunavut.html">$60,000</a><a href="70000-after-tax-nunavut.html">$70,000</a><a href="80000-after-tax-nunavut.html">$80,000</a><a href="90000-after-tax-nunavut.html">$90,000</a><a href="100000-after-tax-nunavut.html">$100,000</a><a href="120000-after-tax-nunavut.html">$120,000</a><a href="150000-after-tax-nunavut.html">$150,000</a><a href="salary-after-tax.html">All salaries</a></p>
+
+      <h2>Other provinces and territories</h2>
+      <p class="prov-links"><a href="income-tax-alberta.html">Alberta</a><a href="income-tax-british-columbia.html">British Columbia</a><a href="income-tax-manitoba.html">Manitoba</a><a href="income-tax-new-brunswick.html">New Brunswick</a><a href="income-tax-newfoundland-labrador.html">Newfoundland and Labrador</a><a href="income-tax-northwest-territories.html">Northwest Territories</a><a href="income-tax-nova-scotia.html">Nova Scotia</a><a href="income-tax-ontario.html">Ontario</a><a href="income-tax-pei.html">Prince Edward Island</a><a href="income-tax-quebec.html">Quebec</a><a href="income-tax-saskatchewan.html">Saskatchewan</a><a href="income-tax-yukon.html">Yukon</a></p>
+      <p class="muted small">Source: Canada Revenue Agency 2026 rates, indexation and payroll figures, and the territorial payroll tax. Estimates only; your actual tax depends on your whole return.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/prov-calc.js?v=20270101c"></script>
+</body>
+</html>

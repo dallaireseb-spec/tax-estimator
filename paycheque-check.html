@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paycheque Check: Will You Owe Tax or Get a Refund? | NorthRefund</title>
+  <meta name="description" content="Free Canadian paycheque calculator. Enter one pay stub to see if you'll owe tax or get a refund, and how much extra tax to ask for. Handles two jobs and side income.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Will you owe tax in April? Check with one pay stub">
+  <meta property="og:description" content="Free Canadian paycheque calculator. Enter one pay stub to see if you'll owe tax or get a refund, and how much extra tax to ask for. Handles two jobs and side income.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/paycheque-check.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paycheque check", "url": "https://northrefund.ca/paycheque-check.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-CA", "description": "Free Canadian paycheque calculator. Enter one pay stub to see if you'll owe tax or get a refund, and how much extra tax to ask for. Handles two jobs and side income.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/paycheque-check.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/paycheque-check.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/paycheque-check.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html" class="active">Free tools</a>
+        <a href="pro-features.html" class="cta">Try Pro</a>
+        <a href="fr/paycheque-check.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Free paycheque check</span>
+      <h1>Will you <em>owe tax</em> in April?</h1>
+      <p class="lead">Take one pay stub. See if enough tax is coming off your pay, and how to fix it before you file.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="payForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="receipt"></i></span>Your latest pay stub</h2>
+          <div class="fields two">
+            <label>Province or territory <small>where you live on Dec 31</small><select id="province"></select></label>
+            <label>Date of this pay<input id="payDate" type="date" min="2026-01-01" max="2027-12-31"></label>
+            <label>How often you're paid<select id="freq"><option value="52">Every week</option><option value="26" selected>Every 2 weeks</option><option value="24">Twice a month</option><option value="12">Once a month</option></select></label>
+            <label>Pay before deductions <small>this pay only</small><div class="money"><input id="pay" inputmode="decimal" placeholder="2,500"></div></label>
+            <label>Income tax taken off this pay <small data-tax-hint>income tax only, not CPP or EI</small><div class="money"><input id="tax" inputmode="decimal" placeholder="380"></div></label>
+            <label>Pay so far this year <small>year to date, with this pay (optional)</small><div class="money"><input id="ytd" inputmode="decimal"></div></label>
+            <label>Income tax so far this year <small>year to date, with this pay (optional)</small><div class="money"><input id="ytdTax" inputmode="decimal"></div></label>
+          </div>
+          <p id="leftNote" class="muted small" aria-live="polite"></p>
+          <button type="button" id="peek" class="btn wide pay-peek" hidden></button>
+        </div>
+
+        <details class="card group">
+          <summary><span class="badge-ic green"><i data-icon="piggy"></i></span>RRSP, pension and union dues</summary>
+          <div class="fields">
+            <label>RRSP or pension plan, taken off each pay <small>your part, not your employer's</small><div class="money"><input id="saved" inputmode="decimal"></div></label>
+            <label>Union dues, taken off each pay<div class="money"><input id="union" inputmode="decimal"></div></label>
+            <label>RRSP you pay in yourself <small>total for the year</small><div class="money"><input id="rrsp" inputmode="decimal"></div></label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic blue"><i data-icon="briefcase"></i></span>Second job or side income</summary>
+          <div class="fields">
+            <label>Side income, after expenses <small>self-employment or gig work, total for the year</small><div class="money"><input id="side" inputmode="decimal"></div></label>
+          </div>
+          <label class="q"><input type="checkbox" id="hasJob2"> I have a second job</label>
+          <div id="job2" class="fields" hidden>
+            <label>How often you're paid<select id="freq2"><option value="52">Every week</option><option value="26" selected>Every 2 weeks</option><option value="24">Twice a month</option><option value="12">Once a month</option></select></label>
+            <label>Pay before deductions <small>this pay only</small><div class="money"><input id="pay2" inputmode="decimal"></div></label>
+            <label>Income tax taken off this pay <small data-tax-hint>income tax only, not CPP or EI</small><div class="money"><input id="tax2" inputmode="decimal"></div></label>
+            <label>Pay so far this year <small>year to date, with this pay (optional)</small><div class="money"><input id="ytd2" inputmode="decimal"></div></label>
+            <label>Income tax so far this year <small>year to date, with this pay (optional)</small><div class="money"><input id="ytdTax2" inputmode="decimal"></div></label>
+          </div>
+        </details>
+
+        <details class="card group">
+          <summary><span class="badge-ic amber"><i data-icon="search"></i></span>Credits you can claim <small>tick what applies</small></summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" id="spouse"> I support a spouse or partner with little or no income</label>
+            <label class="sub" id="spouseBox" hidden>Their income for the year<div class="money"><input id="spouseNet" inputmode="decimal" placeholder="0"></div></label>
+            <label class="q"><input type="checkbox" id="single"> I'm single and support a child under 18 who lives with me</label>
+            <label class="q"><input type="checkbox" id="age65"> I'll be 65 or older on December 31</label>
+            <label class="q"><input type="checkbox" id="disability"> I have an approved Disability Tax Credit (T2201)</label>
+          </div>
+          <div class="fields"><label>Tuition for the year <small>post-secondary, T2202</small><div class="money"><input id="tuition" inputmode="decimal"></div></label></div>
+        </details>
+        <p class="muted privacy-line">Your numbers stay in this browser; we don't receive them. <a href="privacy.html">Privacy</a></p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <p id="payWarn" class="num-warn" role="status" hidden></p>
+        <div id="headline" class="headline empty"><span class="label">Enter your pay and the tax taken off it</span></div>
+        <dl id="breakdown" class="breakdown" hidden></dl>
+        <ul id="advice" class="pay-advice" hidden></ul>
+        <p id="fine" class="muted small" hidden>This is an estimate that assumes your pay and tax stay the same until December. Child care, medical costs, donations or other income will change it: the <a href="pro.html">full estimator</a> covers them for free.</p>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="cta-band">
+        <div><h3>Thinking about a raise, a side gig or a bigger RRSP?</h3><p>Pro shows what each one does to your refund before you decide.</p></div>
+        <a class="btn light" href="pro-features.html">See what Pro includes</a>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <p class="tools-more">Want the full story? Read our guide: <a href="owe-tax-two-jobs.html">Why you owe tax with two jobs</a>. Pay smaller since the new year? See <a href="january-paycheque.html">why January pay drops</a>. In the Forces, the RCMP or the public service? Use <a href="pro.html#military">military and federal pay</a>.</p>
+      <details class="card"><summary>Why do people with two jobs owe tax?</summary><p>Each employer works out your tax as if it were your only job. If you claim the basic personal amount at both, it's counted twice, and too little tax comes off. On the second job's TD1, check the box for more than one employer and enter 0 on line 13.</p></details>
+      <details class="card"><summary>How do I have more tax taken off my pay?</summary><p>Give your employer a new TD1 form with an amount in the box for additional tax to be deducted from each payment. In Quebec, you can also do this for Quebec tax with form TP-1015.3-V. You can change it again later.</p></details>
+      <details class="card"><summary>I paid CPP and EI at both jobs. Do I get some back?</summary><p>If the two jobs together took more than the maximum for the year, yes. You get the extra back when you file your return, and this check counts it.</p></details>
+      <details class="card"><summary>Is it accurate?</summary><p>It uses the same calculator as our tax estimate. The answer is closest with the year-to-date amounts from your stub, a steady pay and no other income. If you started this job partway through the year, enter the year-to-date amounts. <a href="how-we-calculate.html">See how we calculate</a></p></details>
+    </section>
+
+    <section class="section">
+      <h2 class="big">More free tools</h2>
+      <div class="features three">
+        <a class="feature tool" href="budget-calculator.html"><span class="badge-ic green"><i data-icon="piggy"></i></span><h3>Budget calculator</h3><p>Turn your salary into a monthly plan.</p></a>
+        <a class="feature tool" href="freelance-tax-calculator.html"><span class="badge-ic violet"><i data-icon="coins"></i></span><h3>Freelance tax</h3><p>What to set aside from each payment, and when to register for GST/HST.</p></a>
+        <a class="feature tool" href="missed-credits.html"><span class="badge-ic amber"><i data-icon="search"></i></span><h3>Missed credits check</h3><p>Find credits you never claimed, up to 10 years back.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government. The paycheque check assumes your pay stays the same for the rest of the year. It covers up to two jobs, side income and the credits listed on this page, not every credit or benefit. Quebec figures are approximate. Check your actual return or a tax professional before you make decisions.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/tax-data-2027.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/paycheque.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+</body>
+</html>

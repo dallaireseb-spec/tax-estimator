@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculateur d'augmentation de salaire 2027 : ce qu'il vous reste | NorthRefund</title>
+  <meta name="description" content="Calculez ce qu'il vous reste d'une augmentation de salaire en 2027 après l'impôt, le RRQ ou le RPC et l'AE, et l'effet sur l'allocation pour enfants. Gratuit.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Mon augmentation vaut-elle la peine? Voyez ce qu'il vous reste">
+  <meta property="og:description" content="Calculez ce qu'il vous reste d'une augmentation de salaire en 2027 après l'impôt, le RRQ ou le RPC et l'AE, et l'effet sur l'allocation pour enfants. Gratuit.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund : estimateur d'impôt canadien 2026 gratuit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/fr/raise-calculator.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/fr/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="../styles.css?v=20270101c">
+  <script src="../js/i18n.js?v=20270101c"></script>
+  <script src="../js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur d'augmentation", "url": "https://northrefund.ca/raise-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "fr-CA", "description": "Calculez ce qu'il vous reste d'une augmentation de salaire en 2027 après l'impôt, le RRQ ou le RPC et l'AE, et l'effet sur l'allocation pour enfants. Gratuit.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/raise-calculator.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/raise-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/raise-calculator.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="tax-refund-calculator.html">Remboursement</a>
+        <a href="free-tools.html" class="active">Outils gratuits</a>
+        <a href="pro-features.html" class="cta">Essayer Pro</a>
+        <a href="../raise-calculator.html" class="lang" lang="en" hreflang="en-CA" aria-label="English">EN</a>
+        <a href="account.html" data-account-link>Connexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Calculateur d'augmentation gratuit</span>
+      <h1>Mon augmentation <em>vaut-elle la peine?</em></h1>
+      <p class="lead">Voyez combien il vous reste vraiment d'une augmentation en 2027, après l'impôt, le RRQ ou le RPC, l'AE et tout changement à vos prestations.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="raiseForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic green"><i data-icon="chart"></i></span>Votre augmentation</h2>
+          <div class="fields two">
+            <label>Salaire actuel <small>pour l'année, avant les retenues</small><div class="money"><input id="salary" inputmode="decimal" placeholder="60 000"></div></label>
+            <label>Province ou territoire<select id="province"></select></label>
+            <label>Votre augmentation<input id="raise" inputmode="decimal" placeholder="3 000"></label>
+            <label>Augmentation en<select id="unit"><option value="1" selected>Dollars par année</option><option value="2">Pourcentage (%)</option><option value="3">Dollars de l'heure, 40 heures par semaine</option></select></label>
+            <label>Fréquence de paie<select id="freq"><option value="52">Chaque semaine</option><option value="26" selected>Toutes les 2 semaines</option><option value="24">Deux fois par mois</option><option value="12">Une fois par mois</option></select></label>
+            <label>Régime de retraite, % de la paie <small>(facultatif)</small><input id="rate" inputmode="decimal" placeholder="0"></label>
+          </div>
+        </div>
+        <details class="card group" open>
+          <summary><span class="badge-ic amber"><i data-icon="family"></i></span>Conjoint et enfants</summary>
+          <div class="fields two">
+            <label>Enfants de moins de 6 ans<input id="kids5" inputmode="numeric" placeholder="0"></label>
+            <label>Enfants de 6 à 17 ans<input id="kids17" inputmode="numeric" placeholder="0"></label>
+          </div>
+          <label class="q"><input type="checkbox" id="hasPartner"> J'ai un conjoint ou une conjointe</label>
+          <label class="sub" id="partnerBox" hidden>Son salaire pour l'année<div class="money"><input id="partner" inputmode="decimal" placeholder="0"></div></label>
+        </details>
+        <p class="muted privacy-line">Vos chiffres restent dans ce navigateur; nous ne les recevons pas. <a href="privacy.html">Confidentialité</a></p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <p id="raiseWarn" class="num-warn" role="status" hidden></p>
+        <div id="headline" class="headline empty"><span class="label">Entrez votre salaire et votre augmentation</span></div>
+        <dl id="breakdown" class="breakdown" hidden></dl>
+        <div id="raiseBar" hidden></div>
+        <ul id="notes" class="pay-advice" hidden></ul>
+        <p id="fine" class="muted small" hidden>Ceci est une estimation pour une année complète au nouveau salaire, avec les taux d'impôt de 2027. Les prestations sont fédérales seulement, selon les derniers montants publiés. Elle suppose que vous n'avez aucun autre revenu ni déduction. Le montant sur chaque paie suit les règles de la paie, donc il peut différer un peu du résultat annuel.</p>
+      </section>
+    </div>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <details class="card" open><summary>Une augmentation peut-elle me faire changer de palier d'impôt et me laisser avec moins?</summary><p>Pas à cause du palier. Seuls les dollars au-dessus de la limite sont imposés au taux plus élevé, et le reste de votre salaire est imposé comme avant. Ce sont les prestations qui peuvent en prendre une plus grosse part : ajoutez vos enfants et votre conjoint pour le voir.</p></details>
+      <details class="card"><summary>Pourquoi une augmentation réduit-elle mon allocation pour enfants?</summary><p>L'Allocation canadienne pour enfants dépend du revenu net de votre famille. Quand il monte, l'allocation baisse un peu à la fois. Elle est recalculée chaque juillet selon votre dernière déclaration, donc le changement arrive bien après l'augmentation.</p></details>
+      <details class="card"><summary>Comment garder une plus grande part d'une augmentation?</summary><p>En mettre une partie dans un REER réduit votre revenu imposable, et peut aussi protéger votre allocation pour enfants. Si votre employeur verse une contribution égale au REER ou au régime de retraite, c'est de l'argent en plus.</p></details>
+      <details class="card"><summary>Une prime est-elle plus imposée qu'une augmentation?</summary><p>Non. Votre employeur peut retenir plus d'impôt sur une prime ce jour-là, mais elle est imposée comme un revenu ordinaire dans votre déclaration. Si on en a trop retenu, vous récupérez le surplus.</p></details>
+      <p class="tools-more">Votre paie a baissé depuis le Nouvel An? Voyez <a href="january-paycheque.html">pourquoi la paie baisse en janvier</a>. Pour comparer une augmentation avec un revenu d'appoint ou un REER, <a href="pro-features.html">voyez ce que fait Pro</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Des outils canadiens pour l'impôt et le budget.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Fait au Canada, pour les Canadiens</div></div>
+        <nav aria-label="Pied de page"><a href="free-tools.html">Outils gratuits</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">Notre méthode</a><a href="about.html">À propos et contact</a><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimation seulement, pas un conseil fiscal.</strong> NorthRefund est un site indépendant, sans lien avec l'Agence du revenu du Canada, Revenu Québec ou un gouvernement. Les prestations provinciales ne sont pas incluses. Les chiffres du Québec sont approximatifs. Vérifiez votre vraie déclaration ou consultez un fiscaliste avant de prendre des décisions.</p>
+    </div>
+  </footer>
+
+  <script src="../js/ui.js?v=20270101c"></script>
+  <script src="../js/tax-data-2026.js?v=20270101c"></script>
+  <script src="../js/tax-data-2027.js?v=20270101c"></script>
+  <script src="../js/engine.js?v=20270101c"></script>
+  <script src="../js/raise.js?v=20270101c"></script>
+  <script src="../js/config.js?v=20270101c"></script>
+  <script src="../js/holiday.js?v=20270101c"></script>
+  <script src="../js/sale.js?v=20270101c"></script>
+  <script src="../js/track.js?v=20270101c"></script>
+  <script src="../js/auth.js?v=20270101c"></script>
+</body>
+</html>

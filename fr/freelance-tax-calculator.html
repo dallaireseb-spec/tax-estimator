@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculateur d'impôt pour travailleur autonome : combien mettre de côté | NorthRefund</title>
+  <meta name="description" content="Calculateur gratuit pour travailleurs autonomes au Canada. Voyez quelle part de chaque paiement garder pour l'impôt et le RPC ou le RRQ, et si c'est le temps de vous inscrire à la TPS/TVH.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Combien mettre de côté sur vos revenus de travail autonome?">
+  <meta property="og:description" content="Calculateur gratuit pour travailleurs autonomes au Canada. Voyez quelle part de chaque paiement garder pour l'impôt et le RPC ou le RRQ, et si c'est le temps de vous inscrire à la TPS/TVH.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund : estimateur d'impôt canadien 2026 gratuit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/fr/freelance-tax-calculator.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/fr/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="../styles.css?v=20270101c">
+  <script src="../js/i18n.js?v=20270101c"></script>
+  <script src="../js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur d'impôt pour travailleur autonome", "url": "https://northrefund.ca/freelance-tax-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "fr-CA", "description": "Calculateur gratuit pour travailleurs autonomes au Canada. Voyez quelle part de chaque paiement garder pour l'impôt et le RPC ou le RRQ, et si c'est le temps de vous inscrire à la TPS/TVH.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/freelance-tax-calculator.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/freelance-tax-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/freelance-tax-calculator.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="tax-refund-calculator.html">Remboursement</a>
+        <a href="free-tools.html" class="active">Outils gratuits</a>
+        <a href="pro-features.html" class="cta">Essayer Pro</a>
+        <a href="../freelance-tax-calculator.html" class="lang" lang="en" hreflang="en-CA" aria-label="English">EN</a>
+        <a href="account.html" data-account-link>Connexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Calculateur gratuit pour travailleurs autonomes</span>
+      <h1>Combien devriez-vous <em>mettre de côté</em>?</h1>
+      <p class="lead">Personne ne retient d'impôt sur le travail autonome ou les petits contrats. Voyez quoi garder sur chaque paiement, et quand vous devez vous inscrire à la TPS/TVH.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="freeForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="briefcase"></i></span>Votre année de travail autonome</h2>
+          <div class="fields two">
+            <label>Province ou territoire <small>où vous habitez le 31 décembre</small><select id="province"></select></label>
+            <label>Année<select id="year"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+            <label>Revenu de travail autonome <small>votre meilleure estimation pour toute l'année, sans la TPS/TVH ni la TVQ</small><div class="money"><input id="income" inputmode="decimal" placeholder="40 000"></div></label>
+            <label>Dépenses d'entreprise <small>pour toute l'année (facultatif)</small><div class="money"><input id="expenses" inputmode="decimal" placeholder="5 000"></div></label>
+            <label>Salaire d'un emploi <small>avant retenues, pour toute l'année (facultatif)</small><div class="money"><input id="salary" inputmode="decimal"></div></label>
+            <label>Déjà mis de côté <small>avec les acomptes payés (facultatif)</small><div class="money"><input id="saved" inputmode="decimal"></div></label>
+          </div>
+          <button type="button" id="peek" class="btn wide pay-peek" hidden></button>
+        </div>
+        <p class="muted privacy-line">Vos chiffres restent dans ce navigateur; nous ne les recevons pas. <a href="privacy.html">Confidentialité</a></p>
+      </form>
+
+      <section class="card result" id="taxResult" aria-live="polite">
+        <p id="freeWarn" class="num-warn" role="status" hidden></p>
+        <div id="headline" class="headline empty"><span class="label">Entrez votre revenu de travail autonome</span></div>
+        <dl id="breakdown" class="breakdown" hidden></dl>
+        <ul id="advice" class="pay-advice" hidden></ul>
+        <p id="fine" class="muted small" hidden>Cette estimation ne compte que les crédits de base. Un REER, des enfants, un conjoint ou d'autres revenus vont la changer. <a href="pro.html">L'estimateur complet</a> les couvre gratuitement.</p>
+      </section>
+    </div>
+
+    <section class="section" id="gst">
+      <h2 class="big">Devez-vous vous inscrire à la TPS/TVH?</h2>
+      <div class="grid">
+        <form id="gstForm" autocomplete="off">
+          <div class="card">
+            <h3 class="card-title"><span class="badge-ic amber"><i data-icon="receipt"></i></span>Ce que vous avez facturé, avant les dépenses</h3>
+            <div class="fields two">
+              <label><span id="q0Name">Premier trimestre</span><div class="money"><input id="q0" inputmode="decimal"></div></label>
+              <label><span id="q1Name">Deuxième trimestre</span><div class="money"><input id="q1" inputmode="decimal"></div></label>
+              <label><span id="q2Name">Troisième trimestre</span><div class="money"><input id="q2" inputmode="decimal"></div></label>
+              <label><span id="q3Name">Quatrième trimestre</span><div class="money"><input id="q3" inputmode="decimal"></div></label>
+              <label><span id="q4Name">Ce trimestre</span> <small>jusqu'ici</small><div class="money"><input id="q4" inputmode="decimal"></div></label>
+            </div>
+            <label class="q"><input type="checkbox" id="taxi"> Je conduis un taxi ou pour une application de covoiturage payant</label>
+            <p class="muted small">Comptez toutes vos entreprises ensemble, au Canada et à l'étranger, sans les taxes de vente. Laissez de côté ce qui est exonéré de TPS/TVH, comme la plupart des soins de santé, la garde d'enfants et les loyers à long terme.</p>
+          </div>
+        </form>
+        <section class="card result" aria-live="polite">
+          <p id="gstWarn" class="num-warn" role="status" hidden></p>
+          <div id="gstHead" class="headline empty"><span class="label">Entrez ce que vous avez facturé à chaque trimestre</span></div>
+          <ul id="gstAdvice" class="pay-advice" hidden></ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-band">
+        <div><h3>Gardez tout ça à jour toute l'année</h3><p>La Trousse du travailleur autonome suit vos revenus et vos dépenses, met à jour le montant à mettre de côté et prépare les totaux de votre formulaire d'impôt.</p></div>
+        <a class="btn light" href="freelance-features.html">Voir la trousse</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-band">
+        <div><h3>Un bon mois, et vous hésitez quoi en faire?</h3><p>Pro montre l'effet d'un REER, d'un CELIAPP ou de plus de contrats sur votre impôt avant que vous décidiez.</p></div>
+        <a class="btn light" href="pro-features.html">Voir ce que Pro comprend</a>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <p class="tools-more">Envie d'en savoir plus? Lisez notre guide : <a href="freelance-tax-how-much-to-save.html">Combien épargner pour l'impôt à son compte</a>.</p>
+      <details class="card"><summary>Pourquoi est-ce plus que l'impôt sur un salaire?</summary><p>Un employeur paie la moitié de votre RPC ou RRQ. À votre compte, vous payez les deux moitiés avec votre déclaration. Une partie vous revient en déduction et en crédit, et ce calculateur en tient compte.</p></details>
+      <details class="card"><summary>Qu'est-ce qui compte comme dépense d'entreprise?</summary><p>Ce que vous dépensez pour gagner ce revenu : logiciels, fournitures, publicité, honoraires professionnels, et la part d'affaires de votre téléphone, de votre auto et de votre bureau à domicile. La plupart des repas ne comptent qu'à moitié. Les gros achats, comme un ordinateur ou une auto, se déduisent en général sur plusieurs années.</p></details>
+      <details class="card"><summary>Un petit à-côté est-il imposable quand même?</summary><p>Oui. Le travail autonome, les petits contrats et les ventes en ligne se déclarent dès le premier dollar, même sans feuillet. La limite de 30 000 $ ne concerne que la facturation de la TPS/TVH.</p></details>
+      <details class="card"><summary>Dois-je mettre de l'argent de côté pour l'assurance-emploi?</summary><p>Non, sauf si vous avez adhéré aux prestations spéciales de l'assurance-emploi pour travailleurs autonomes. Si oui, ajoutez cette cotisation au total.</p></details>
+      <details class="card"><summary>Est-ce précis?</summary><p>Il utilise le même calculateur que notre estimation d'impôt, avec les taux officiels de chaque province et territoire. La réponse sur la TPS/TVH suit les règles du gouvernement pour les petits fournisseurs. <a href="how-we-calculate.html">Voir notre méthode de calcul</a></p></details>
+    </section>
+
+    <section class="section">
+      <h2 class="big">Autres outils gratuits</h2>
+      <div class="features three">
+        <a class="feature tool" href="paycheque-check.html"><span class="badge-ic green"><i data-icon="wallet"></i></span><h3>Vérification de paie</h3><p>Voyez avec un seul talon de paie si vous devrez de l'impôt en avril.</p></a>
+        <a class="feature tool" href="budget-calculator.html"><span class="badge-ic green"><i data-icon="piggy"></i></span><h3>Calculateur de budget</h3><p>Transformez votre salaire en plan mensuel.</p></a>
+        <a class="feature tool" href="missed-credits.html"><span class="badge-ic amber"><i data-icon="search"></i></span><h3>Crédits oubliés</h3><p>Trouvez les crédits jamais demandés, jusqu'à 10 ans en arrière.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Des outils canadiens pour l'impôt et le budget.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Fait au Canada, pour les Canadiens</div></div>
+        <nav aria-label="Pied de page"><a href="free-tools.html">Outils gratuits</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">Notre méthode</a><a href="about.html">À propos et contact</a><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimation seulement, pas un conseil fiscal.</strong> NorthRefund est un site indépendant, non affilié à l'Agence du revenu du Canada, à Revenu Québec ni à aucun gouvernement. Cette page suppose que vos revenus et vos dépenses de toute l'année correspondent à ce que vous entrez. Elle couvre le travail autonome d'une seule personne, un emploi et les crédits de base, pas tous les crédits, prestations ou règles de taxes de vente. Les chiffres du Québec sont approximatifs. Vérifiez votre vraie déclaration ou consultez un fiscaliste avant de prendre des décisions.</p>
+    </div>
+  </footer>
+
+  <script src="../js/ui.js?v=20270101c"></script>
+  <script src="../js/tax-data-2026.js?v=20270101c"></script>
+  <script src="../js/tax-data-2027.js?v=20270101c"></script>
+  <script src="../js/engine.js?v=20270101c"></script>
+  <script src="../js/freelance.js?v=20270101c"></script>
+  <script src="../js/config.js?v=20270101c"></script>
+  <script src="../js/holiday.js?v=20270101c"></script>
+  <script src="../js/sale.js?v=20270101c"></script>
+  <script src="../js/track.js?v=20270101c"></script>
+  <script src="../js/auth.js?v=20270101c"></script>
+</body>
+</html>

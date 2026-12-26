@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Is My January Paycheque Smaller? 2027 Calculator | NorthRefund</title>
+  <meta name="description" content="See why your January 2027 pay is smaller than in December. Enter your salary to see how much CPP and EI take, and the month your pay goes back up. Free, every province.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Why is my January paycheque smaller?">
+  <meta property="og:description" content="See why your January 2027 pay is smaller than in December. Enter your salary to see how much CPP and EI take, and the month your pay goes back up. Free, every province.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/january-paycheque.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "January paycheque calculator", "url": "https://northrefund.ca/january-paycheque.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-CA", "description": "See why your January 2027 pay is smaller than in December. Enter your salary to see how much CPP and EI take, and the month your pay goes back up. Free, every province.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/january-paycheque.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/january-paycheque.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/january-paycheque.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html" class="active">Free tools</a>
+        <a href="pro-features.html" class="cta">Try Pro</a>
+        <a href="fr/january-paycheque.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Free January pay check</span>
+      <h1>Why is my <em>January pay</em> smaller?</h1>
+      <p class="lead">CPP and EI start again every January. See how much that takes from your pay in 2027, and when it goes back up.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="janForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="calendar"></i></span>Your pay</h2>
+          <div class="fields">
+            <label>Yearly salary <small>before deductions</small><div class="money"><input id="salary" inputmode="decimal" placeholder="90,000"></div></label>
+            <label>Province or territory<select id="province"></select></label>
+            <label>How often you're paid<select id="freq"><option value="52">Every week</option><option value="26" selected>Every 2 weeks</option><option value="24">Twice a month</option><option value="12">Once a month</option></select></label>
+            <label>Workplace pension on each pay <small>(optional, from your pay stub)</small><div class="money"><input id="rpp" inputmode="decimal"></div></label>
+          </div>
+        </div>
+        <p class="muted privacy-line">Your numbers stay in this browser; we don't receive them. <a href="privacy.html">Privacy</a></p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <p id="janWarn" class="num-warn" role="status" hidden></p>
+        <div id="headline" class="headline empty"><span class="label">Enter your yearly salary</span></div>
+        <dl id="breakdown" class="breakdown" hidden></dl>
+        <div id="back" hidden>
+          <div id="backTable">
+            <h3 class="jan-back">When your pay goes back up</h3>
+            <div class="table-scroll"><table class="rate-table fit"><thead><tr><th>Around</th><th>What changes</th><th>Your pay</th></tr></thead><tbody id="backRows"></tbody></table></div>
+          </div>
+          <p id="backNote" class="muted small"></p>
+          <p id="yearNote"></p>
+        </div>
+        <p id="fine" class="muted small" hidden>This is an estimate. It assumes the same job and salary all year in 2026 and 2027, with no pension plan, benefits or bonus taken into account.</p>
+      </section>
+    </div>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <details class="card" open><summary>Why does my pay drop in January?</summary><p>CPP and EI have a maximum for each year. Once you reach it, they stop coming off your pay, so your last pays of the year are bigger. On January 1 the count goes back to zero and they start again. In Quebec, the same goes for QPP, EI and QPIP.</p></details>
+      <details class="card"><summary>Am I paying more than last year?</summary><p>Usually not by much. Outside Quebec, the most an employee pays in CPP and EI is about $5,798 in 2027, compared with $5,770 in 2026, and people who earn less than the limits pay a little less than before. In Quebec, the most for QPP, EI and QPIP is about $6,409, compared with $6,234.</p></details>
+      <details class="card"><summary>What are the 2027 limits?</summary><p>CPP is 5.75% of your pay between $3,500 and $76,700. A second CPP of 4% applies from $76,700 to $87,400. In Quebec, QPP is 6.3% with the same limits. EI is 1.64% of your pay up to $70,800, or 1.29% in Quebec. If you earn less than these amounts, the deductions stay on every pay all year.</p></details>
+      <details class="card"><summary>My pay dropped, but I earn less than the limits. Why?</summary><p>Compare the two pay stubs line by line. Common reasons are higher benefit premiums, a new pension or group RRSP amount, a bonus or overtime in December, fewer hours over the holidays, or a TD1 form that changed your tax credits. If a line looks wrong, ask your payroll department.</p></details>
+      <details class="card"><summary>I changed jobs. Does it start again?</summary><p>Yes. A new employer starts CPP and EI from zero, even if you already reached the maximum at your last job. You get the extra back when you file your return.</p></details>
+      <p class="tools-more">Got a raise in January? See <a href="raise-calculator.html">how much of it you keep</a>. Is enough tax coming off your pay? The <a href="paycheque-check.html">paycheque check</a> tells you from one pay stub.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government. The amounts on your pay stub depend on your employer's payroll. Quebec figures are approximate.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/tax-data-2027.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/january.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+</body>
+</html>

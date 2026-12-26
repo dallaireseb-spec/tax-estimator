@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-need-auth data-no-holiday>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NorthRefund</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#d52b1e">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <style>body.hide-until-admin { visibility: hidden; }</style>
+</head>
+<body class="hide-until-admin">
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <span class="tag">Admin</span>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html">Free tools</a>
+        <a href="pro.html">Pro</a>
+        <a href="account.html" data-account-link>Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero compact">
+    <div class="wrap">
+      <span class="eyebrow"><i data-icon="chart"></i>Owner only</span>
+      <h1>Site <em>analytics</em></h1>
+      <p class="lead">Visitors, sales and how many people come back. Only accounts marked as admin in the database can load these numbers.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift admin">
+    <p id="state" class="card muted" hidden></p>
+
+    <div id="dash" hidden>
+      <div class="admin-bar card">
+        <div class="seg range" role="tablist" aria-label="Period">
+          <button role="tab" data-days="7">7 days</button>
+          <button role="tab" data-days="30" aria-selected="true">30 days</button>
+          <button role="tab" data-days="90">90 days</button>
+        </div>
+        <label class="notrack"><input type="checkbox" id="notrack"> Don't count my own visits on this browser</label>
+      </div>
+
+      <section class="card" id="maintCard">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="shield"></i></span>Maintenance mode</h2>
+        <p class="muted">Closes the site to everyone but you: visitors see a "We'll be right back" screen and the Stripe checkout links are switched off. Tabs that are already open get the screen within about a minute. You keep seeing the site in this browser, with an orange bar on top.</p>
+        <p class="maint-switch">The site is <span id="mtPill" class="maint-pill">…</span></p>
+        <label>Extra message for visitors (optional)<input id="mtText" type="text" maxlength="300" placeholder="e.g. Back around 9 pm Eastern"></label>
+        <button type="button" id="mtGo" class="btn" disabled>…</button>
+        <p id="mtMsg" class="muted" role="status"></p>
+      </section>
+
+      <section class="card" id="payCard">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="wallet"></i></span>Payments</h2>
+        <p class="muted">Turn payments off when you want people to try the site without anyone buying. All the Stripe checkout links are switched off, including the code packs, and visitors see a short notice instead of a sale. The free tools, accounts, your free codes and codes already bought keep working.</p>
+        <p class="maint-switch">Payments are <span id="payPill" class="maint-pill">…</span></p>
+        <button type="button" id="payGo" class="btn" disabled>…</button>
+        <p id="payMsg" class="muted" role="status"></p>
+      </section>
+
+      <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+      <section class="card">
+        <h2 class="card-title"><span class="badge-ic blue"><i data-icon="users"></i></span>Visitors per day</h2>
+        <div class="vchart" id="chart" role="img"></div>
+        <details class="tview"><summary>Show as table</summary><table id="chartTable"></table></details>
+      </section>
+
+      <div class="grid2">
+        <section class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="file"></i></span>Most visited pages</h2>
+          <p class="muted rank-help"><b>People</b> = different visitors. <b>Opened</b> = total times the page was loaded (one person can open it many times).</p>
+          <div class="rank" id="pages"></div>
+        </section>
+        <section class="card">
+          <h2 class="card-title"><span class="badge-ic green"><i data-icon="search"></i></span>How people found the site</h2>
+          <p class="muted rank-help">Where each visitor was right before they landed on NorthRefund.</p>
+          <div class="rank" id="refs"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="coins"></i></span>Recent sales</h2>
+        <table class="atable" id="sales"></table>
+        <p class="muted">Revenue here uses the full prices in Canadian dollars, before sales and Stripe fees. Exact amounts, refunds and payouts are in
+          <a href="https://dashboard.stripe.com/" target="_blank" rel="noopener">Stripe</a>. Test-mode purchases are marked and not counted.</p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="receipt"></i></span>Refund check</h2>
+        <p class="muted">Purchases from the last 60 days. Policy: full refund within 14 days if that product wasn't used after buying. Pro: answers, scenarios, yearly summary or budget saved.
+          Budget Planner: a budget saved. Freelancer Kit: anything saved in the kit. Bundles: either of those. Anything broken that we can't fix is refunded either way. The plan switches off by itself.</p>
+        <h3>Requests from customers</h3>
+        <table class="atable" id="refundAsks"></table>
+        <p id="raMsg" class="muted" role="status"></p>
+        <div class="auto-sales">
+          <label class="q deco-toggle"><input type="checkbox" id="arOn"> <span><b>Automatic refunds</b>: when a request is inside the policy (14 days, not used, first refund), refund it right away. Everything else waits here for you, and you get an email. At most 5 automatic refunds a day.</span></label>
+          <p id="arMsg" class="muted" role="status"></p>
+        </div>
+        <h3>All purchases</h3>
+        <table class="atable" id="refunds"></table>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="shield"></i></span>Possible account sharing</h2>
+        <table class="atable" id="sharing"></table>
+        <p class="muted">Paid accounts with 3+ devices pushed out by the device limit, or 6+ devices, in the selected period.
+          Each account works on 2 devices at once. Nothing is blocked automatically: the Terms let you suspend a shared account.</p>
+      </section>
+
+      <section class="card" id="codesCard">
+        <h2 class="card-title"><span class="badge-ic green"><i data-icon="sparkles"></i></span>Free lifetime codes</h2>
+        <p class="muted">Send a code to a friend. Once they've created an account, they enter it on their Account page under "Have a code?" Codes never expire unless you revoke them. Revoking a used code takes the plan back from that account (anything they paid for stays).</p>
+        <div class="seg" role="radiogroup" aria-label="Kind of code" id="cmKind">
+          <button type="button" aria-selected="true" data-kind="one">One per person</button>
+          <button type="button" aria-selected="false" data-kind="multi">Reusable (one code for everyone)</button>
+        </div>
+        <form id="codeMake" class="fields three">
+          <label>Plan <small>every tax year</small><select id="cmPlan"><option value="pro">Pro</option></select></label>
+          <label data-kind-one>How many<input id="cmCount" type="number" min="1" max="25" value="1" inputmode="numeric"></label>
+          <label data-kind-multi hidden>Code <small>leave empty for a random one</small><input id="cmCode" maxlength="30" placeholder="e.g. FRIENDS-2026" autocapitalize="characters"></label>
+          <label>Note (who it's for)<input id="cmNote" maxlength="80" placeholder="e.g. Marc"></label>
+        </form>
+        <p class="muted small" data-kind-multi hidden>A reusable code works once per account, for as many accounts as use it. You'll see how many people used it and who. Pick something hard to guess: anyone who learns it can use it.</p>
+        <button class="btn primary" id="cmGo" form="codeMake" type="submit">Make code</button>
+        <div id="cmNew" class="newcodes" hidden></div>
+        <p id="cmMsg" class="muted" role="status"></p>
+        <table class="atable" id="codeList"></table>
+      </section>
+
+      <section class="card" id="salesCard">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="coins"></i></span>Sales</h2>
+        <p class="muted">Pick a discount and dates. While the sale runs, the site shows a banner and crossed-out prices, and the checkout page charges the sale price (Stripe applies the discount). It switches off by itself at the end.</p>
+        <form id="saleMake" class="fields three">
+          <label>Discount<div class="money pct"><input id="smPct" type="number" min="5" max="90" value="25" inputmode="numeric"></div></label>
+          <label>Starts<input id="smStart" type="datetime-local"></label>
+          <label>Ends<input id="smEnd" type="datetime-local"></label>
+        </form>
+        <div class="sm-plans">
+          <label class="q"><input type="checkbox" value="pro" checked> Pro ($9.99)</label>
+          <label class="q"><input type="checkbox" value="budget" checked> Budget Planner ($4.99)</label>
+          <label class="q"><input type="checkbox" value="freelance" checked> Freelancer Kit ($14.99)</label>
+          <label class="q"><input type="checkbox" value="pro_kit" checked> Pro + kit ($19.99)</label>
+        </div>
+        <button class="btn primary" id="smGo" form="saleMake" type="submit">Schedule sale</button>
+        <p id="smMsg" class="muted" role="status"></p>
+        <table class="atable" id="saleList"></table>
+        <div class="auto-sales">
+          <label class="q deco-toggle"><input type="checkbox" id="asOn"> <span><b>Automatic holiday sales</b>: 25% off everything during each holiday (New Year, Valentine's, St. Patrick's, Easter, Saint-Jean, Canada Day, Thanksgiving, Halloween, Christmas). Each sale is made once, about 3 days before it starts, and shows in the list above, where you can end it early.</span></label>
+          <p id="asMsg" class="muted" role="status"></p>
+        </div>
+      </section>
+
+      <section class="card" id="backupCard">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="shield"></i></span>Backups</h2>
+        <p class="muted">A copy of every account, purchase, code and saved return is made each Sunday (the last 8 are kept). Download one now and then and keep it somewhere only you can open. It holds customer emails, so don't share it, and delete each copy after about eight weeks (the privacy policy promises that).</p>
+        <div id="bupList"></div>
+        <button type="button" id="bupNow" class="btn">Make a backup now</button>
+        <p id="bupMsg" class="muted small" role="status"></p>
+      </section>
+
+      <section class="card" id="feedbackCard">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="bulb"></i></span>Support and feedback</h2>
+        <p class="muted">Messages sent with the Feedback button, sorted by topic. People who leave an email get an automatic "we got it" and a help text when one fits. Answer here, or tick a message off once you've dealt with it. Emails sent to support@northrefund.ca still arrive in your own inbox. <span id="remindCount"></span></p>
+        <div id="fbList"></div>
+      </section>
+
+      <section class="card" id="holidayCard">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="sparkles"></i></span>Holiday decorations</h2>
+        <p class="muted">Decorations and a greeting bar across the site (snow at Christmas, maple leaves on Canada Day...). Visitors can hide them, and people who ask their device for less motion get a still version.</p>
+        <div class="hd-modes" role="radiogroup" aria-label="Decoration mode">
+          <label class="q"><input type="radio" name="hdMode" value="auto"> <span><b>Automatic</b>: follow the holiday calendar below, every year</span></label>
+          <label class="q"><input type="radio" name="hdMode" value="manual"> <span><b>Pick one</b>: show one theme between two dates (use this for Lunar New Year, Diwali, Hanukkah, whose dates move)</span></label>
+          <label class="q"><input type="radio" name="hdMode" value="off"> <span><b>Off</b>: no decorations</span></label>
+        </div>
+        <div id="hdManual" class="fields three" hidden>
+          <label>Theme<select id="hdTheme"></select></label>
+          <label>Starts<input id="hdStart" type="datetime-local"></label>
+          <label>Ends<input id="hdEnd" type="datetime-local"></label>
+        </div>
+        <div class="btns">
+          <button class="btn primary" id="hdSave" type="button">Save</button>
+          <a class="btn" id="hdPreview" href="index.html?holiday=christmas" target="_blank" rel="noopener">Preview theme</a>
+        </div>
+        <p id="hdMsg" class="muted" role="status"></p>
+        <h3 class="bp-sub">Showing now: <span id="hdNow">…</span></h3>
+        <table class="atable" id="hdSchedule"></table>
+      </section>
+
+      <section class="card" id="blockCard">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="shield"></i></span>Blocked accounts</h2>
+        <p class="muted">Block an email address that's spamming you or abusing the site. If it has an account, it's signed out everywhere and can't sign in again. Either way, that address can't create a new account. You can unblock it any time.</p>
+        <form id="blockMake" class="fields three">
+          <label>Email<input id="bkEmail" type="email" required placeholder="spammer@example.com" autocomplete="off"></label>
+          <label>Reason (only you see it)<input id="bkReason" type="text" maxlength="200" placeholder="optional"></label>
+        </form>
+        <button class="btn danger" id="bkGo" form="blockMake" type="submit">Block</button>
+        <p id="bkMsg" class="muted" role="status"></p>
+        <table class="atable" id="blockList"></table>
+        <p class="muted small">Spam sent to support@northrefund.ca goes through Gmail: open the email and use Gmail's "Block sender".</p>
+      </section>
+
+      <p class="muted admin-foot">Visits are counted without cookies and without personal details. Browsers that send "Do Not Track" or Global Privacy Control aren't counted, so real traffic is a little higher.
+        Database: <a href="https://supabase.com/dashboard/project/thfpjbhuokhqqlrzpvhs" target="_blank" rel="noopener">Supabase</a>.</p>
+    </div>
+  </main>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+  <script src="js/admin.js?v=20270101c"></script>
+</body>
+</html>

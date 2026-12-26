@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.bankofcanada.ca https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculateur de douane et de tarifs, États-Unis vers Canada (2026) | NorthRefund</title>
+  <meta name="description" content="Calculateur gratuit pour les commandes expédiées des États-Unis au Canada. Voyez les droits, le contre-tarif, les taxes et les frais avant d'acheter, pour Postes Canada, UPS, FedEx et DHL.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Combien coûtera vraiment cette commande américaine à la porte?">
+  <meta property="og:description" content="Calculateur gratuit pour les commandes expédiées des États-Unis au Canada. Voyez les droits, le contre-tarif, les taxes et les frais avant d'acheter, pour Postes Canada, UPS, FedEx et DHL.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund : estimateur d'impôt canadien 2026 gratuit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/fr/us-package-cost.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/fr/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="../styles.css?v=20270101c">
+  <script src="../js/i18n.js?v=20270101c"></script>
+  <script src="../js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Colis des États-Unis", "url": "https://northrefund.ca/us-package-cost.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "fr-CA", "description": "Calculateur gratuit pour les commandes expédiées des États-Unis au Canada. Voyez les droits, le contre-tarif, les taxes et les frais avant d'acheter, pour Postes Canada, UPS, FedEx et DHL.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/us-package-cost.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/us-package-cost.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/us-package-cost.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="tax-refund-calculator.html">Remboursement</a>
+        <a href="free-tools.html" class="active">Outils gratuits</a>
+        <a href="pro-features.html" class="cta">Essayer Pro</a>
+        <a href="../us-package-cost.html" class="lang" lang="en" hreflang="en-CA" aria-label="English">EN</a>
+        <a href="account.html" data-account-link>Connexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Calculateur gratuit de colis des États-Unis</span>
+      <h1>Cette commande américaine, <em>combien coûte-t-elle vraiment</em>?</h1>
+      <p class="lead">Voyez les droits de douane, le contre-tarif, les taxes et les frais du transporteur avant d'acheter, et si un magasin canadien coûte moins cher.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="pkgForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="box"></i></span>Votre commande</h2>
+          <fieldset class="pk-who"><legend>Comment le magasin vend-il au Canada?</legend>
+            <label><input type="radio" name="who" value="us" checked><span><b>Des États-Unis</b>Prix en dollars américains, sans site ni entrepôt canadien</span></label>
+            <label><input type="radio" name="who" value="store"><span><b>Comme un magasin canadien</b>Expédie du Canada, ou droits de douane inclus dans le prix</span></label>
+          </fieldset>
+          <div id="lines"></div>
+          <button type="button" id="addLine" class="btn small pk-add">+ Ajouter un article</button>
+          <div class="fields two pk-rest">
+            <label>Les prix sont en<select id="currency"><option value="USD" selected>Dollars américains</option><option value="CAD">Dollars canadiens</option></select></label>
+            <label id="rateBox">Un dollar américain <small id="rateNote">en dollars canadiens</small><div class="money"><input id="rate" data-exact inputmode="decimal" value="1.43"></div></label>
+            <label>Province ou territoire<select id="province"></select></label>
+            <label id="shipBox">Expédié par<select id="ship"></select></label>
+            <label class="full" id="localBox">Prix dans un magasin canadien <small>facultatif, en dollars canadiens, avant taxes</small><div class="money"><input id="local" inputmode="decimal" placeholder="0"></div></label>
+          </div>
+          <details class="more"><summary>Prix de la livraison et frais de carte</summary>
+            <div class="fields two pk-opt">
+              <label>Prix de la livraison <small>ce que le magasin demande</small><div class="money"><input id="shipCost" inputmode="decimal" placeholder="0"></div></label>
+              <label id="cardBox">Frais de conversion de votre carte <small>2,5 % pour la plupart des cartes</small><select id="cardFee"><option value="0" selected>Ne pas compter</option><option value="2.5">2.5%</option><option value="3">3%</option></select></label>
+            </div>
+          </details>
+          <button type="button" id="peek" class="btn wide pay-peek" hidden></button>
+        </div>
+        <p class="muted privacy-line">Vos chiffres restent dans ce navigateur; nous ne les recevons pas. <a href="privacy.html">Confidentialité</a></p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <p id="pkgWarn" class="num-warn" role="status" hidden></p>
+        <div id="headline" class="headline empty"><span class="label">Entrez le prix de votre commande</span></div>
+        <div id="examples" class="pk-ex"><span>Essayez un exemple :</span><button type="button" data-ex="shoes">Espadrilles, 120 $</button><button type="button" data-ex="hoodie">Coton ouaté fait aux États-Unis, 70 $</button><button type="button" data-ex="skin">Soin de la peau, 25 $</button></div>
+        <div id="answer" hidden>
+          <div id="verdict" class="pk-verdict" hidden></div>
+          <div id="bar" class="pk-bar" aria-hidden="true"></div>
+          <dl id="breakdown" class="breakdown"></dl>
+          <details id="eachBox" class="more" hidden><summary>Coût de chaque article</summary><p class="muted small">Avec ses droits de douane, son contre-tarif et ses taxes, avant les frais du transporteur.</p><dl id="each" class="breakdown"></dl></details>
+          <div id="waysBox">
+          <h3 class="pk-h">Ce que coûterait chaque transporteur</h3>
+          <p class="muted small">Droits de douane, taxes et frais de dédouanement pour cette commande. Touchez-en un pour le choisir.</p>
+          <div id="ways" class="pk-ways"></div>
+          </div>
+          <ul id="advice" class="pay-advice"></ul>
+          <p class="muted small">C'est une estimation. La douane fixe le taux exact selon la matière et l'usage de l'article. Si le magasin a déjà facturé les droits et les taxes à la caisse, vous ne devriez pas les payer une deuxième fois.</p>
+        </div>
+      </section>
+    </div>
+
+    <template id="lineTpl"><div class="pk-line">
+      <button type="button" class="pk-x" data-f="remove" aria-label="Retirer cet article" title="Retirer cet article">×</button>
+      <div class="fields two">
+        <div class="full pk-pick"><label>Ce que vous achetez<input data-f="item" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Cherchez : chaussures, téléphone…"></label><ul data-f="list" role="listbox" aria-label="Articles" hidden></ul></div>
+        <label>Prix <small>sans la livraison</small><div class="money"><input data-f="price" inputmode="decimal" placeholder="100"></div></label>
+        <label>Lieu de fabrication <small>voir l'étiquette</small><select data-f="made"><option value="other" selected>Autre pays</option><option value="us">États-Unis</option><option value="na">Canada ou Mexique</option></select></label>
+      </div>
+      <div class="fields two" data-f="own" hidden>
+        <label>Taux de droits, en % <small>si fabriqué hors de l'Amérique du Nord</small><input data-f="ownDuty" inputmode="decimal" placeholder="6.5"></label>
+        <label>Contre-tarif <small>si fabriqué aux États-Unis</small><select data-f="ownSurtax"><option value="0" selected>Pas sur la liste</option><option value="15">15%</option><option value="25">25%</option><option value="50">50%</option></select></label>
+      </div>
+    </div></template>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <p class="tools-more">Envie d'en savoir plus? Lisez notre guide : <a href="duty-on-us-orders.html">Droits sur les commandes des États-Unis</a>.</p>
+      <details class="card"><summary>Le magasin a un site ou un entrepôt canadien. Dois-je quand même payer des droits?</summary><p>Habituellement non. Si le colis part du Canada, il ne traverse pas la frontière : vous payez seulement le prix et les taxes de vente. Certains magasins américains expédient aussi des États-Unis avec les droits inclus. Des prix en dollars canadiens sont un bon signe, mais pas une preuve : cherchez « droits inclus » sur la page de livraison ou à la caisse. Si le magasin dit que les clients paient les droits de douane, choisissez « Des États-Unis ».</p></details>
+      <details class="card"><summary>Y a-t-il un prix où je ne paie rien?</summary><p>Les commandes expédiées des États-Unis par messagerie sont sans droits ni taxes jusqu'à 40 $, et sans droits jusqu'à 150 $. Par la poste, la limite est de 20 $ pour les deux. Ces limites sont en dollars canadiens. Le contre-tarif sur les produits américains s'applique même en dessous, et les livres imprimés sont taxés à tout prix. <a href="https://www.cbsa-asfc.gc.ca/services/cusma-aceum/lvs-efv-fra.html">Voir les limites de l'ASFC</a></p></details>
+      <details class="card"><summary>Qu'est-ce que le contre-tarif?</summary><p>Depuis le 8 septembre 2026, le Canada impose une surtaxe de 15 %, 25 % ou 50 % sur une liste de produits fabriqués aux États-Unis. Pour les commandes personnelles, il s'agit des produits dont l'étiquette indique qu'ils sont fabriqués aux États-Unis. Les taxes de vente s'ajoutent par-dessus. <a href="https://www.canada.ca/fr/ministere-finances/programmes/politiques-finances-echanges-internationaux/reponse-canada-droits-douane-americains/liste-complete-produits-americains-assujettis-contre-mesures-tarifaires.html">Voir la liste complète</a></p></details>
+      <details class="card"><summary>L'article est fabriqué en Chine, mais vendu par un magasin américain. Qu'est-ce qui s'applique?</summary><p>Pas de contre-tarif, car il dépend du lieu de fabrication. Les droits de douane ordinaires s'appliquent si la commande dépasse 150 $ par messagerie ou 20 $ par la poste, en plus des taxes de vente.</p></details>
+      <details class="card"><summary>Mon article n'est pas dans la liste. Qu'est-ce que j'entre?</summary><p>Choisissez « Autre chose » et entrez les taux. Le taux de droits se trouve dans le <a href="https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/menu-fra.html">Tarif des douanes</a>, dans la colonne du tarif NPF.</p></details>
+      <details class="card"><summary>Je commande plusieurs articles. Comment ça marche?</summary><p>Les limites gratuites visent le total du colis, pas chaque article. Deux articles de 90 $ dans un même colis dépassent la limite de 150 $ sans droits de douane : les droits s'appliquent donc aux deux. Chaque article paie ensuite son propre taux.</p></details>
+      <details class="card"><summary>Et les cadeaux?</summary><p>Un cadeau d'un ami ou d'un proche est sans droits ni taxes jusqu'à 60 $. Au-delà, seule la partie qui dépasse 60 $ compte. Il doit être envoyé par une personne, pas par un magasin. Ce calculateur ne couvre pas les cadeaux.</p></details>
+      <details class="card"><summary>D'où viennent les frais des transporteurs?</summary><p>Des prix publiés par chaque transporteur, consultés le 22 décembre 2026 : Postes Canada, le guide 2027 d'UPS et les pages de frais de FedEx et de DHL. Les prix de FedEx et de DHL changent en janvier 2027, et le calculateur s'ajuste à ces dates. Les transporteurs peuvent ajouter d'autres frais, par exemple pour les aliments ou les produits de santé.</p></details>
+    </section>
+
+    <section class="section">
+      <h2 class="big">Autres outils gratuits</h2>
+      <div class="features three">
+        <a class="feature tool" href="budget-calculator.html"><span class="badge-ic green"><i data-icon="piggy"></i></span><h3>Calculateur de budget</h3><p>Transformez votre salaire en plan mensuel.</p></a>
+        <a class="feature tool" href="missed-credits.html"><span class="badge-ic amber"><i data-icon="search"></i></span><h3>Crédits oubliés</h3><p>Trouvez les crédits jamais demandés, jusqu'à 10 ans en arrière.</p></a>
+        <a class="feature tool" href="salary-after-tax.html"><span class="badge-ic green"><i data-icon="coins"></i></span><h3>Salaire après impôt</h3><p>Le salaire net, de 20 000 $ à 250 000 $.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Des outils canadiens pour l'impôt et le budget.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Fait au Canada, pour les Canadiens</div></div>
+        <nav aria-label="Pied de page"><a href="free-tools.html">Outils gratuits</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">Notre méthode</a><a href="about.html">À propos et contact</a><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimation seulement, pas un avis douanier ou fiscal.</strong> NorthRefund est un site indépendant, non affilié à l'Agence des services frontaliers du Canada, à l'Agence du revenu du Canada, à un gouvernement ni à un transporteur. Les taux et les frais peuvent changer. Le calculateur couvre les commandes personnelles expédiées des États-Unis, pas l'alcool, le tabac, le cannabis, les véhicules ni les produits destinés à la revente.</p>
+    </div>
+  </footer>
+
+  <script src="../js/ui.js?v=20270101c"></script>
+  <script src="../js/package.js?v=20270101c"></script>
+  <script src="../js/config.js?v=20270101c"></script>
+  <script src="../js/holiday.js?v=20270101c"></script>
+  <script src="../js/sale.js?v=20270101c"></script>
+  <script src="../js/track.js?v=20270101c"></script>
+  <script src="../js/auth.js?v=20270101c"></script>
+</body>
+</html>

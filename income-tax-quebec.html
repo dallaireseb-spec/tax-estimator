@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quebec Tax Brackets 2026: Rates and Calculator</title>
+  <meta name="description" content="Quebec tax brackets and rates for 2026 (14% to 25.75%), combined federal and Quebec marginal rates, and a free calculator for your take-home pay.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:title" content="Quebec Tax Brackets 2026: Rates and Calculator">
+  <meta property="og:description" content="Quebec tax brackets and rates for 2026 (14% to 25.75%), combined federal and Quebec marginal rates, and a free calculator for your take-home pay.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/income-tax-quebec.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Quebec Tax Brackets 2026: Rates and Calculator", "url": "https://northrefund.ca/income-tax-quebec.html", "description": "Quebec tax brackets and rates for 2026 (14% to 25.75%), combined federal and Quebec marginal rates, and a free calculator for your take-home pay.", "inLanguage": "en-CA"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the 2026 Quebec tax brackets?", "acceptedAnswer": {"@type": "Answer", "text": "Quebec taxes 2026 income at rates from 14% to 25.75%, on top of federal tax (14% to 33%). The province's basic personal amount is $18,952."}}, {"@type": "Question", "name": "What is the highest tax rate in Quebec?", "acceptedAnswer": {"@type": "Answer", "text": "53.31% in 2026, counting federal and provincial income tax. It applies only to taxable income over $258,482."}}, {"@type": "Question", "name": "How much tax do you pay on $60,000 in Quebec?", "acceptedAnswer": {"@type": "Answer", "text": "About $10,074 of income tax in 2026 ($4,427 federal and $5,647 Quebec), plus $3,560 QPP and $1,038 EI + QPIP. Take-home pay is about $45,329."}}, {"@type": "Question", "name": "What is the marginal tax rate on $100,000 in Quebec?", "acceptedAnswer": {"@type": "Answer", "text": "About 36.1% in 2026, counting federal and Quebec income tax. The average rate is about 24.2%."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NorthRefund", "item": "https://northrefund.ca/"}, {"@type": "ListItem", "position": 2, "name": "2026 tax brackets", "item": "https://northrefund.ca/tax-brackets-2026.html"}, {"@type": "ListItem", "position": 3, "name": "Quebec", "item": "https://northrefund.ca/income-tax-quebec.html"}]}]}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/income-tax-quebec.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/income-tax-quebec.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/income-tax-quebec.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html">Free tools</a>
+        <a href="pro-features.html" class="cta">Pro</a>
+        <a href="fr/income-tax-quebec.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero compact">
+    <div class="wrap">
+      <span class="eyebrow"><i data-icon="map"></i>2026 tax year</span>
+      <h1>Quebec tax brackets and rates <em>2026</em></h1>
+      <p class="lead">Quebec taxes income at <strong>14% to 25.75%</strong> in 2026. With federal tax, your combined rate runs from 25.69% to 53.31%. The first $18,952 is free of provincial tax.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <form class="card prov-calc" id="provCalc" data-prov="QC" autocomplete="off">
+      <h2>Quebec tax calculator 2026</h2>
+      <div class="pc-in"><label for="pcSalary">Your yearly salary, before tax</label><div class="money"><input id="pcSalary" inputmode="decimal" value="60,000"></div></div>
+      <div class="pc-out" aria-live="polite"><div class="pc-main"><span>Take-home pay</span><b data-out="take">$45,329</b><small><span data-out="month">$3,777</span> a month</small></div>
+        <dl><dt>Income tax</dt><dd data-out="tax">$10,074</dd><dt>Average tax rate</dt><dd data-out="avg">16.8%</dd><dt>Marginal tax rate</dt><dd data-out="marg">34.9%</dd></dl></div>
+      <p class="muted small">One job, basic credits only, after QPP, EI and QPIP. Have your T4? <a data-full href="tax-refund-calculator.html#prov=QC&amp;income=60000">See your refund for free</a>.</p>
+    </form>
+
+    <article class="card legal">
+      <h2>2026 Quebec tax brackets</h2>
+      <p>Quebec tax is charged on top of federal tax. Each rate applies only to the part of your taxable income inside that bracket.</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Quebec rate</th></tr></thead><tbody>
+<tr><td>Up to $54,345</td><td>14%</td></tr>
+<tr><td>$54,345 to $108,680</td><td>19%</td></tr>
+<tr><td>$108,680 to $132,245</td><td>24%</td></tr>
+<tr><td>Over $132,245</td><td>25.75%</td></tr>
+</tbody></table>
+      <p>The Quebec <strong>basic personal amount</strong> for 2026 is <strong>$18,952</strong>: roughly the first $18,952 of income is tax-free provincially.</p>
+
+      <h2>Federal and Quebec tax together</h2>
+      <p>This is the rate on your next dollar: the federal rate plus the Quebec rate.</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Combined marginal rate</th></tr></thead><tbody>
+<tr><td>Up to $54,345</td><td>25.69%</td></tr>
+<tr><td>$54,345 to $58,523</td><td>30.69%</td></tr>
+<tr><td>$58,523 to $108,680</td><td>36.12%</td></tr>
+<tr><td>$108,680 to $117,045</td><td>41.12%</td></tr>
+<tr><td>$117,045 to $132,245</td><td>45.71%</td></tr>
+<tr><td>$132,245 to $181,440</td><td>47.46%</td></tr>
+<tr><td>$181,440 to $258,482</td><td>50.21%</td></tr>
+<tr><td>Over $258,482</td><td>53.31%</td></tr>
+</tbody></table>
+      <p class="muted small">For salary, interest and other ordinary income. Above $181,440 the rate includes the shrinking basic personal amount. The federal part is after the 16.5% Quebec abatement. Low-income reductions, CPP and EI aren't included. On a salary under about $85,000 the calculator above shows a slightly lower rate, because paying more QPP also lowers your tax a little.</p>
+
+      <h2>What's different in Quebec</h2><ul><li>Quebec residents file a separate <strong>Quebec return (TP-1)</strong> with Revenu Québec, as well as the federal return.</li><li>Federal tax is cut by the <strong>Quebec abatement</strong> of 16.5%, shown in the federal column below.</li><li>Quebec workers pay <strong>QPP</strong> instead of CPP and <strong>QPIP</strong> (parental insurance) at 0.43%, with a lower EI rate.</li><li>Quebec has its own credits, so treat these figures as a close approximation.</li></ul>
+
+      <h2>How much you'd take home</h2>
+      <p>Estimates for one Quebec employee with only a T4 salary and the basic credits. Everything except the 2027 column is for 2026, and rates are income tax only.</p>
+      <div class="table-scroll"><table class="rate-table wide pin"><thead><tr><th>Salary</th><th>Take-home</th><th>Take-home 2027</th><th>Federal tax</th><th>Quebec tax</th><th>QPP</th><th>EI + QPIP</th><th>Average rate</th><th>Marginal rate</th></tr></thead><tbody>
+<tr><td>$40,000</td><td><strong>$32,088</strong></td><td>$32,236</td><td>$2,228</td><td>$2,693</td><td>$2,300</td><td>$692</td><td>12.3%</td><td>24.6%</td></tr>
+<tr><td>$60,000</td><td><strong>$45,329</strong></td><td>$45,615</td><td>$4,427</td><td>$5,647</td><td>$3,560</td><td>$1,038</td><td>16.8%</td><td>34.9%</td></tr>
+<tr><td>$80,000</td><td><strong>$57,012</strong></td><td>$57,253</td><td>$7,675</td><td>$9,378</td><td>$4,695</td><td>$1,240</td><td>21.3%</td><td>34.6%</td></tr>
+<tr><td>$100,000</td><td><strong>$69,585</strong></td><td>$69,765</td><td>$11,054</td><td>$13,140</td><td>$4,895</td><td>$1,326</td><td>24.2%</td><td>36.1%</td></tr>
+<tr><td>$150,000</td><td><strong>$97,851</strong></td><td>$98,410</td><td>$21,073</td><td>$24,843</td><td>$4,895</td><td>$1,339</td><td>30.6%</td><td>47.5%</td></tr>
+</tbody></table></div>
+      <p>On a $60,000 salary, take-home pay in Quebec is about <strong>$45,329</strong>, the 12th highest of the 13 provinces and territories. That's $2,556 less than in Yukon, the highest, and $603 more than in Nova Scotia, the lowest.</p>
+      <p><a href="tax-refund-calculator.html#prov=QC">Put in your own T4 numbers</a> to see your refund or balance owing. It's free, and the numbers you type stay in your browser.</p>
+
+      <h2>What changes in Quebec for 2027</h2>
+      <ul>
+        <li>The lowest bracket ends at $56,055, up from $54,345. The other limits go up too.</li>
+        <li>The basic personal amount goes from $18,952 to $19,549.</li>
+        <li>On a $60,000 salary you'd take home about $45,615, or $286 more than in 2026, counting the federal changes.</li>
+      </ul>
+      <p><a href="tax-brackets-2027.html#qc">See all the 2027 Quebec brackets</a> or <a href="tax-refund-calculator.html#prov=QC&amp;year=2027">estimate your 2027 pay</a>.</p>
+
+      <h2>2026 federal tax brackets</h2>
+      <p>Everyone in Canada also pays federal tax. The federal basic personal amount is $16,452 (less above $181,440).</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Federal rate</th></tr></thead><tbody>
+<tr><td>Up to $58,523</td><td>14%</td></tr>
+<tr><td>$58,523 to $117,045</td><td>20.5%</td></tr>
+<tr><td>$117,045 to $181,440</td><td>26%</td></tr>
+<tr><td>$181,440 to $258,482</td><td>29%</td></tr>
+<tr><td>Over $258,482</td><td>33%</td></tr>
+</tbody></table>
+
+      <h2>Questions</h2>
+      <h3>What are the 2026 Quebec tax brackets?</h3><p>Quebec taxes 2026 income at rates from 14% to 25.75%, on top of federal tax (14% to 33%). The province&#x27;s basic personal amount is $18,952.</p><h3>What is the highest tax rate in Quebec?</h3><p>53.31% in 2026, counting federal and provincial income tax. It applies only to taxable income over $258,482.</p><h3>How much tax do you pay on $60,000 in Quebec?</h3><p>About $10,074 of income tax in 2026 ($4,427 federal and $5,647 Quebec), plus $3,560 QPP and $1,038 EI + QPIP. Take-home pay is about $45,329.</p><h3>What is the marginal tax rate on $100,000 in Quebec?</h3><p>About 36.1% in 2026, counting federal and Quebec income tax. The average rate is about 24.2%.</p>
+
+      <h2>Make the most of your pay</h2>
+      <ul>
+        <li>Plan your month: the <a href="budget-calculator.html#prov=QC">free budget calculator</a> starts from your salary.</li>
+        <li>Not sure your employer takes off enough tax? The <a href="paycheque-check.html">paycheque check</a> tells you from one pay stub.</li>
+        <li>Extra income on the side? See <a href="freelance-tax-calculator.html">how much freelance tax to set aside</a>.</li>
+        <li>You may have <a href="missed-credits.html">missed tax credits</a> you can still claim, for up to 10 past years.</li>
+      </ul>
+
+      <h2>Take-home pay by salary in Quebec</h2>
+      <p class="prov-links"><a href="30000-after-tax-quebec.html">$30,000</a><a href="40000-after-tax-quebec.html">$40,000</a><a href="50000-after-tax-quebec.html">$50,000</a><a href="60000-after-tax-quebec.html">$60,000</a><a href="70000-after-tax-quebec.html">$70,000</a><a href="80000-after-tax-quebec.html">$80,000</a><a href="90000-after-tax-quebec.html">$90,000</a><a href="100000-after-tax-quebec.html">$100,000</a><a href="120000-after-tax-quebec.html">$120,000</a><a href="150000-after-tax-quebec.html">$150,000</a><a href="salary-after-tax.html">All salaries</a></p>
+
+      <h2>Other provinces and territories</h2>
+      <p class="prov-links"><a href="income-tax-alberta.html">Alberta</a><a href="income-tax-british-columbia.html">British Columbia</a><a href="income-tax-manitoba.html">Manitoba</a><a href="income-tax-new-brunswick.html">New Brunswick</a><a href="income-tax-newfoundland-labrador.html">Newfoundland and Labrador</a><a href="income-tax-northwest-territories.html">Northwest Territories</a><a href="income-tax-nova-scotia.html">Nova Scotia</a><a href="income-tax-nunavut.html">Nunavut</a><a href="income-tax-ontario.html">Ontario</a><a href="income-tax-pei.html">Prince Edward Island</a><a href="income-tax-saskatchewan.html">Saskatchewan</a><a href="income-tax-yukon.html">Yukon</a></p>
+      <p class="muted small">Source: Canada Revenue Agency 2026 rates, indexation and payroll figures, Revenu Québec. Estimates only; your actual tax depends on your whole return.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/prov-calc.js?v=20270101c"></script>
+</body>
+</html>

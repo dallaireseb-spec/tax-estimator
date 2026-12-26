@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we calculate your 2026 tax estimate | NorthRefund</title>
+  <meta name="description" content="The formula, a worked example, what is simplified and the official sources behind NorthRefund's 2026 Canadian tax estimates.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/how-we-calculate.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/how-we-calculate.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/how-we-calculate.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/how-we-calculate.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html">Free tools</a>
+        <a href="pro-features.html" class="cta">Pro</a>
+        <a href="fr/how-we-calculate.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero compact">
+    <div class="wrap">
+      <span class="eyebrow"><i data-icon="check"></i>How it works</span>
+      <h1>How we calculate</h1>
+      <p class="lead">The formula, an example you can check by hand, and where the numbers come from.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <article class="card legal">
+      <p class="muted small">Tax numbers last checked December 21, 2026</p>
+
+      <h2>The formula</h2>
+      <ol>
+        <li>Start with your income for the year, and subtract deductions such as workplace pension (T4 box 20) and RRSP contributions and the enhanced part of CPP or QPP. That's your taxable income.</li>
+        <li>Apply the 2026 federal brackets, and separately the brackets for the province or territory where you lived on December 31.</li>
+        <li>Take off the credits: the basic personal amount, the Canada employment amount, base CPP or QPP and EI, and any others you tell us about. Add provincial items such as the Ontario surtax and health premium.</li>
+        <li>The result is your income tax. Your refund is the income tax already deducted (T4 box 22, plus RL-1 box E in Quebec) minus that amount. If it's negative, you owe the difference.</li>
+      </ol>
+      <p>CPP and EI premiums are not added to your income tax. They only lower it, through a credit and a deduction.</p>
+
+      <h2>A worked example</h2>
+      <p>Someone in Ontario with a $60,000 T4, $9,500 of income tax deducted and nothing else:</p>
+      <div class="table-scroll"><table>
+        <tbody>
+          <tr><td>Employment income</td><td>$60,000.00</td></tr>
+          <tr><td>Enhanced CPP deduction</td><td>−$565.00</td></tr>
+          <tr><td>Taxable income</td><td>$59,435.00</td></tr>
+          <tr><td>Federal tax on that income</td><td>$8,380.18</td></tr>
+          <tr><td>Federal credits: 14% of $21,727.75</td><td>−$3,041.88</td></tr>
+          <tr><td>Federal tax</td><td>$5,338.30</td></tr>
+          <tr><td>Ontario tax after credits</td><td>$2,382.20</td></tr>
+          <tr><td>Ontario Health Premium</td><td>$600.00</td></tr>
+          <tr><td>Total income tax</td><td>$8,320.50</td></tr>
+          <tr><td>Income tax already deducted</td><td>$9,500.00</td></tr>
+          <tr><td>Estimated refund</td><td><strong>$1,179.50</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>The $21,727.75 is the basic personal amount ($16,452), the Canada employment amount ($1,501), base CPP ($2,796.75) and EI ($978).</p>
+
+      <h2>What's simplified or missing</h2>
+      <ul>
+        <li>Quebec is a little less precise. We use its brackets, basic amount, deduction for workers, QPP and QPIP, its own credits for age, living alone, retirement income, career extension, disability, medical expenses, tuition, union dues, volunteers, donations and a first home. We also add its refundable credit for child care, using family income: subsidized care doesn't count, and we can't tell which children are 14 or older, so leave their costs out. Not included: its refundable credits for caregivers and adoption, the amounts for other dependants and for single parents of an adult student, the health services fund (only our freelance tax calculator counts it) and the drug plan premium.</li>
+        <li>Provincial age, pension, disability, caregiver, spouse and eligible dependant amounts come from each province's 2026 TD1 form. The Ontario caregiver amount, and the provincial medical, volunteer and adoption amounts, are the 2025 amounts plus inflation where the province adjusts them. Not included: the refundable volunteer credits in Nova Scotia ($500) and Prince Edward Island ($1,000), and children's activity credits.</li>
+        <li>The 2027 option on the free estimate uses the brackets, basic amounts and CPP and EI rates published in December 2026. Spring 2027 budgets could still change some of them. Pro and the full estimator use 2026.</li>
+        <li>For a child approved for the Disability Tax Credit, we use the higher child care limit, the child's disability amounts claimed by a parent (assuming the child has no income to tax, and sharing child care costs evenly between the children) and the Child Disability Benefit. Provincial payments, such as Quebec's supplement for handicapped children, aren't included.</li>
+        <li>Couples: Pro works out one person's return. It counts your partner's net income for the spouse amount, low-income tax reductions and benefits, but it doesn't split pension income between you, move your partner's unused credits to you, or choose who should claim shared costs. Child care is normally claimed by the partner with the lower net income (form T778). A 17-year-old is counted in the child care limit, although form T778 leaves them out.</li>
+        <li>Large credits: federal credit amounts over $58,523 keep a 15% rate (the top-up tax credit, line 34990), and Alberta has its own version for amounts over $61,200. We also count the federal refundable medical expense supplement (line 45200, up to $1,534 for 2026) for people with income from work and a low family income. Quebec's own refundable credit for medical expenses isn't included.</li>
+        <li>The OAS repayment counts OAS only. The EI repayment applies only if you tell us you also had regular EI in the past 10 years.</li>
+        <li>In the Northwest Territories and Nunavut, employers also take a 2% payroll tax off wages. We take it off your take-home pay. It isn't part of your income tax or refund, and we don't include the territories' cost of living tax credits.</li>
+        <li>The full estimator's section for less common slips uses the CRA's 2025 rules where the 2026 ones aren't out: the northern residents deduction at $11 a day (half in an intermediate zone, up to 20% of net income), 25% of up to $1,000 of teaching supplies, up to $20,000 of home accessibility work and up to $50,000 for a second unit for a family member. In Quebec, we use the same northern deduction, and investment costs count only up to your investment income.</li>
+        <li>Not included: northern travel, lump sums for earlier years (form T1198), stock options, foreign tax credits, farm and fishing income, and minimum tax.</li>
+        <li>Benefits are federal only. Provincial benefits aren't included.</li>
+        <li>Dividend and donation credit rates match the CRA's 2025 forms, the latest published, and we found no announced change for 2026. The 2026 forms come out in early 2027.</li>
+        <li>The Canada Workers Benefit has its own version in Alberta, Nunavut and Quebec. Their 2026 dollar amounts aren't published yet, so we use the 2025 amounts plus inflation. The disability supplement isn't included.</li>
+        <li>Low-income tax reductions are included for Ontario (with the LIFT credit), British Columbia, Manitoba and the four Atlantic provinces. New Brunswick's amounts, and the part for children in Ontario, are the 2025 amounts plus inflation. For 2027 we use the 2026 amounts where the new ones aren't published.</li>
+        <li>Rarer situations aren't covered, such as alternative minimum tax, foreign income, or moving to or from Canada during the year.</li>
+      </ul>
+
+      <h2>How we check it</h2>
+      <p>Before each update we run a set of automated tests that compare the calculator with results worked out separately. We compare the main 2026 numbers with the official pages below. We haven't had the calculator reviewed by an accountant, and it isn't CRA-certified software.</p>
+
+      <h2>Official sources</h2>
+      <ul>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html" rel="noopener">CRA: 2026 tax rates and income brackets</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html" rel="noopener">CRA: indexed personal amounts for 2026</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html" rel="noopener">CRA: CPP contribution rates and maximums</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html" rel="noopener">CRA: EI premium rates and maximums</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas.html" rel="noopener">CRA: T4127 Payroll Deductions Formulas (provincial amounts, QPIP)</a></li>
+        <li><a href="https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/" rel="noopener">Revenu Québec: 2026 income tax rates</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-much.html" rel="noopener">CRA: Canada child benefit amounts</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-much-you-can-get.html" rel="noopener">CRA: Canada Workers Benefit amounts</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments.html" rel="noopener">CRA: income tax instalments</a></li>
+        <li><a href="https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates" rel="noopener">Government of British Columbia: personal tax rates</a></li>
+      </ul>
+
+      <h2>Found a mistake?</h2>
+      <p>Tell us what you entered and what you expected, and we'll check it: <a href="mailto:support@northrefund.ca">support@northrefund.ca</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+</body>
+</html>

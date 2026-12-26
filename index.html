@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Canadian Paycheque, Tax and Budget Calculators | NorthRefund</title>
+  <meta name="description" content="See what you really take home, if a tax refund is coming, where your pay should go and what a US order will cost. Free tools for Canadians, no sign-up.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Know where your money really goes">
+  <meta property="og:description" content="See what you really take home, if a tax refund is coming, where your pay should go and what a US order will cost. Free tools for Canadians, no sign-up.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free money and tax tools for Canadians">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "NorthRefund", "url": "https://northrefund.ca/", "inLanguage": "en-CA", "description": "See what you really take home, if a tax refund is coming, where your pay should go and what a US order will cost. Free tools for Canadians, no sign-up."}, {"@type": "Organization", "name": "NorthRefund", "url": "https://northrefund.ca/", "logo": "https://northrefund.ca/favicon.svg", "email": "support@northrefund.ca"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All the calculators on this page are free and need no account. The paid extras are one payment each and don't renew by themselves. Pro covers the 2026 tax year, the Freelancer Kit covers 2026 and 2027, and the Budget Planner has no end date."}}, {"@type": "Question", "name": "Can NorthRefund see my numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Not when you use the free calculators: they run in your browser and nothing you type is sent to us. If you create an account to save your work, it's stored on servers in the United States."}}, {"@type": "Question", "name": "Can I file my tax return here?", "acceptedAnswer": {"@type": "Answer", "text": "No. NorthRefund shows you what to expect. To file, use CRA-certified software or a tax preparer."}}, {"@type": "Question", "name": "How accurate is it?", "acceptedAnswer": {"@type": "Answer", "text": "The tax tools use the published 2026 rates for every province and territory. The results are still estimates, because your credits and deductions change the answer."}}]}]}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html">Free tools</a>
+        <a href="pro-features.html" class="cta">Try Pro</a>
+        <a href="fr/" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero front">
+    <div class="wrap front-grid">
+      <div>
+        <h1>Know where your money <em>really goes</em></h1>
+        <p class="lead">Free tools for your pay, your taxes, your budget and your US orders. Made for Canadians.</p>
+        <ul class="trust"><li>Free, no sign-up</li><li>Runs in your browser</li><li>All 13 provinces and territories</li></ul>
+      </div>
+      <form id="payCalc" class="card pay-calc" autocomplete="off">
+        <h2>What do you really take home?</h2>
+        <div class="pay-in">
+          <label>Salary before tax <div class="money"><input id="paySalary" inputmode="decimal" value="60,000" aria-describedby="payNote"></div></label>
+          <label>Province or territory <select id="payProv"></select></label>
+        </div>
+        <div class="pay-out" aria-live="polite">
+          <div class="pay-main"><span>You take home</span><b data-out="year">—</b><small>a year</small></div>
+          <dl><dt>Every month</dt><dd data-out="month">—</dd><dt>Every two weeks</dt><dd data-out="two">—</dd><dt>Kept from a $1,000 raise</dt><dd data-out="raise">—</dd></dl>
+        </div>
+        <div id="payBar" class="money-chart"></div>
+        <p id="payNote" class="muted small">One job, 2026 rates, basic credits only. <a href="tax-refund-calculator.html" data-full>Have your T4? See your refund</a></p>
+      </form>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="section front-ask">
+      <h2 class="big">What do you want to figure out?</h2>
+      <div class="features three">
+        <a class="feature tool" href="tax-refund-calculator.html"><span class="badge-ic "><i data-icon="receipt"></i></span><h3>Will I get a tax refund?</h3><p>Two numbers from your T4, or the PDF itself.</p></a>
+        <a class="feature tool" href="paycheque-check.html"><span class="badge-ic green"><i data-icon="wallet"></i></span><h3>Is enough tax coming off my pay?</h3><p>See from one pay stub if you'll owe tax in April.</p></a>
+        <a class="feature tool" href="budget-calculator.html"><span class="badge-ic green"><i data-icon="piggy"></i></span><h3>Where should my pay go?</h3><p>Turn your salary into a monthly plan.</p></a>
+        <a class="feature tool" href="us-package-cost.html"><span class="badge-ic blue"><i data-icon="box"></i></span><h3>What will this US order really cost?</h3><p>Duty, counter-tariff, tax and courier fee, before you order.</p></a>
+        <a class="feature tool" href="freelance-tax-calculator.html"><span class="badge-ic violet"><i data-icon="coins"></i></span><h3>How much should I save from freelance work?</h3><p>What to set aside from each payment, and when to register for GST/HST.</p></a>
+        <a class="feature tool" href="missed-credits.html"><span class="badge-ic amber"><i data-icon="search"></i></span><h3>Did I miss any tax credits?</h3><p>Find credits you never claimed, up to 10 years back.</p></a>
+      </div>
+      <p class="front-mil"><i data-icon="shield"></i><span><b>In the Forces, the RCMP or the public service?</b> Pick your rank or type your salary to see your tax refund for the year, even with a deployment. <a href="pro.html#military">See how it works</a> <small>(Pro)</small></span></p>
+      <p class="tools-more">Looking for something else? <a href="free-tools.html">See every free tool, guide and tax table</a>.</p>
+
+      <h2 class="big">When you want to go further</h2>
+      <p class="sub-lead">Pay once for what you need. Nothing renews by itself.</p>
+      <div class="features three">
+        <a class="feature tool paid" href="pro-features.html">
+          <h3>Pro</h3><p>Plan your RRSP, see your benefits and test what-ifs.</p>
+          <div class="fx-art" aria-hidden="true"><div class="fx-line"><span>Put in your RRSP</span><b>$5,000</b></div><div class="fx-line"><span>Tax saved</span><b class="good">$1,940</b></div><div class="fx-line"><span>Real cost to you</span><b>$2,135</b></div></div>
+          <span class="paid-price"><b data-price="pro">$9.99</b> <small class="covers">for the 2026 tax year</small></span>
+        </a>
+        <a class="feature tool paid" href="budget-features.html">
+          <h3>Budget Planner</h3><p>Follow your spending and savings, month by month.</p>
+          <div class="fx-art" aria-hidden="true"><div class="fx-line"><span>Groceries</span><b>$540 of $600</b></div><div class="fx-line"><span>Dining out</span><b>$185 of $200</b></div><div class="fx-line"><span>TFSA</span><b class="good">$300 of $300</b></div></div>
+          <span class="paid-price"><b data-price="budget">$4.99</b> <small class="covers">no end date</small></span>
+        </a>
+        <a class="feature tool paid" href="freelance-features.html">
+          <h3>Freelancer Kit</h3><p>Track what you earn, spend and owe all year.</p>
+          <div class="fx-art" aria-hidden="true"><div class="fx-line"><span>Billed</span><b>$42,000</b></div><div class="fx-line"><span>Spent</span><b>$7,000</b></div><div class="fx-line"><span>Set aside for tax and CPP</span><b class="good">$7,043</b></div></div>
+          <span class="paid-price"><b data-price="freelance">$14.99</b> <small class="covers">for the 2026 and 2027 tax years</small></span>
+        </a>
+      </div>
+
+      <div class="card front-trust">
+        <div class="fx-glance">
+          <div><span class="badge-ic green"><i data-icon="shield"></i></span><div><b>Private</b><span class="small">The free calculators run in your browser. We never see your numbers.</span></div></div>
+          <div><span class="badge-ic blue"><i data-icon="search"></i></span><div><b>We show the math</b><span class="small">Our sources are listed, and so is what we leave out. <a href="how-we-calculate.html">See how we calculate</a></span></div></div>
+          <div><span class="badge-ic amber"><i data-icon="map"></i></span><div><b>Made in Canada</b><span class="small">For every province and territory, in English and French.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <details class="card"><summary>Is it really free?</summary><p>Yes. All the calculators on this page are free and need no account. The paid extras are one payment each and don't renew by themselves. Pro covers the 2026 tax year, the Freelancer Kit covers 2026 and 2027, and the Budget Planner has no end date.</p></details>
+      <details class="card"><summary>Can NorthRefund see my numbers?</summary><p>Not when you use the free calculators: they run in your browser and nothing you type is sent to us. If you create an account to save your work, it's stored on servers in the United States.</p></details>
+      <details class="card"><summary>Can I file my tax return here?</summary><p>No. NorthRefund shows you what to expect. To file, use CRA-certified software or a tax preparer.</p></details>
+      <details class="card"><summary>How accurate is it?</summary><p>The tax tools use the published 2026 rates for every province and territory. The results are still estimates, because your credits and deductions change the answer.</p></details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government. Check your actual return or a tax professional before you make decisions.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/home.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+</body>
+</html>

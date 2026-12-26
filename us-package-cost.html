@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.bankofcanada.ca https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>US to Canada Duty and Tariff Calculator (2026) | NorthRefund</title>
+  <meta name="description" content="Free calculator for orders shipped from the US to Canada. See the duty, counter-tariff, sales tax and courier fee before you buy, for Canada Post, UPS, FedEx and DHL.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="What will that US order really cost at the door?">
+  <meta property="og:description" content="Free calculator for orders shipped from the US to Canada. See the duty, counter-tariff, sales tax and courier fee before you buy, for Canada Post, UPS, FedEx and DHL.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/us-package-cost.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "US package cost", "url": "https://northrefund.ca/us-package-cost.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-CA", "description": "Free calculator for orders shipped from the US to Canada. See the duty, counter-tariff, sales tax and courier fee before you buy, for Canada Post, UPS, FedEx and DHL.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/us-package-cost.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/us-package-cost.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/us-package-cost.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html" class="active">Free tools</a>
+        <a href="pro-features.html" class="cta">Try Pro</a>
+        <a href="fr/us-package-cost.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Free US package calculator</span>
+      <h1>What will that US order <em>really cost</em>?</h1>
+      <p class="lead">See the duty, counter-tariff, sales tax and courier fee before you buy, and whether a Canadian store is cheaper.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="pkgForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="box"></i></span>Your order</h2>
+          <fieldset class="pk-who"><legend>How does the store sell to Canada?</legend>
+            <label><input type="radio" name="who" value="us" checked><span><b>From the US</b>Prices in US dollars, no Canadian site or warehouse</span></label>
+            <label><input type="radio" name="who" value="store"><span><b>As a Canadian store</b>Ships from Canada, or duty is included in the price</span></label>
+          </fieldset>
+          <div id="lines"></div>
+          <button type="button" id="addLine" class="btn small pk-add">+ Add another item</button>
+          <div class="fields two pk-rest">
+            <label>Prices are in<select id="currency"><option value="USD" selected>US dollars</option><option value="CAD">Canadian dollars</option></select></label>
+            <label id="rateBox">One US dollar <small id="rateNote">in Canadian dollars</small><div class="money"><input id="rate" data-exact inputmode="decimal" value="1.43"></div></label>
+            <label>Province or territory<select id="province"></select></label>
+            <label id="shipBox">Shipped by<select id="ship"></select></label>
+            <label class="full" id="localBox">Price in a Canadian store <small>optional, in Canadian dollars, before tax</small><div class="money"><input id="local" inputmode="decimal" placeholder="0"></div></label>
+          </div>
+          <details class="more"><summary>Shipping price and card fee</summary>
+            <div class="fields two pk-opt">
+              <label>Shipping price <small>what the store charges</small><div class="money"><input id="shipCost" inputmode="decimal" placeholder="0"></div></label>
+              <label id="cardBox">Your card's foreign fee <small>most cards charge 2.5%</small><select id="cardFee"><option value="0" selected>Don't count it</option><option value="2.5">2.5%</option><option value="3">3%</option></select></label>
+            </div>
+          </details>
+          <button type="button" id="peek" class="btn wide pay-peek" hidden></button>
+        </div>
+        <p class="muted privacy-line">Your numbers stay in this browser; we don't receive them. <a href="privacy.html">Privacy</a></p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <p id="pkgWarn" class="num-warn" role="status" hidden></p>
+        <div id="headline" class="headline empty"><span class="label">Enter the price of your order</span></div>
+        <div id="examples" class="pk-ex"><span>Try an example:</span><button type="button" data-ex="shoes">Sneakers, $120</button><button type="button" data-ex="hoodie">Hoodie made in the US, $70</button><button type="button" data-ex="skin">Skin care, $25</button></div>
+        <div id="answer" hidden>
+          <div id="verdict" class="pk-verdict" hidden></div>
+          <div id="bar" class="pk-bar" aria-hidden="true"></div>
+          <dl id="breakdown" class="breakdown"></dl>
+          <details id="eachBox" class="more" hidden><summary>Cost of each item</summary><p class="muted small">With its duty, counter-tariff and sales tax, before the carrier's fee.</p><dl id="each" class="breakdown"></dl></details>
+          <div id="waysBox">
+          <h3 class="pk-h">What each carrier would cost you</h3>
+          <p class="muted small">Duty, taxes and customs fee for this order. Tap one to use it.</p>
+          <div id="ways" class="pk-ways"></div>
+          </div>
+          <ul id="advice" class="pay-advice"></ul>
+          <p class="muted small">This is an estimate. Customs decides the exact rate from the item's material and use. If the store already charged duties and taxes at checkout, you shouldn't pay them again.</p>
+        </div>
+      </section>
+    </div>
+
+    <template id="lineTpl"><div class="pk-line">
+      <button type="button" class="pk-x" data-f="remove" aria-label="Remove this item" title="Remove this item">×</button>
+      <div class="fields two">
+        <div class="full pk-pick"><label>What you're buying<input data-f="item" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search: shoes, phone, coat…"></label><ul data-f="list" role="listbox" aria-label="Items" hidden></ul></div>
+        <label>Price <small>without shipping</small><div class="money"><input data-f="price" inputmode="decimal" placeholder="100"></div></label>
+        <label>Where it was made <small>see the label</small><select data-f="made"><option value="other" selected>Another country</option><option value="us">United States</option><option value="na">Canada or Mexico</option></select></label>
+      </div>
+      <div class="fields two" data-f="own" hidden>
+        <label>Duty rate, in % <small>if made outside North America</small><input data-f="ownDuty" inputmode="decimal" placeholder="6.5"></label>
+        <label>Counter-tariff <small>if made in the US</small><select data-f="ownSurtax"><option value="0" selected>Not on the list</option><option value="15">15%</option><option value="25">25%</option><option value="50">50%</option></select></label>
+      </div>
+    </div></template>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <p class="tools-more">Want the full story? Read our guide: <a href="duty-on-us-orders.html">Duty on orders from the US</a>.</p>
+      <details class="card"><summary>The store has a Canadian website or warehouse. Do I still pay duty?</summary><p>Usually not. If the parcel ships from Canada, it doesn't cross the border, so you only pay the price and sales tax. Some US stores also ship from the US with duty included. Prices in Canadian dollars are a good sign, but not proof: look for "duties included" on the shipping page or at checkout. If the store says customers pay customs duties, choose "From the US".</p></details>
+      <details class="card"><summary>Is there a price where I pay nothing?</summary><p>Orders shipped from the US by courier are free of duty and tax up to $40, and free of duty up to $150. By mail, the limit is $20 for both. These limits are in Canadian dollars. The counter-tariff on US-made goods applies even below them, and printed books are taxed at any price. <a href="https://www.cbsa-asfc.gc.ca/services/cusma-aceum/lvs-efv-eng.html">See the CBSA's limits</a></p></details>
+      <details class="card"><summary>What is the counter-tariff?</summary><p>Since September 8, 2026, Canada has charged an extra 15%, 25% or 50% on a list of goods made in the US. For personal orders, that means goods marked as made in the US. Sales tax is charged on top of it. <a href="https://www.canada.ca/en/department-finance/programs/international-trade-finance-policy/canadas-response-us-tariffs/complete-list-us-products-subject-to-counter-tariffs.html">See the full list</a></p></details>
+      <details class="card"><summary>The item was made in China but sold by a US store. What applies?</summary><p>No counter-tariff, because it depends on where the item was made. Regular duty applies if the order is above $150 by courier or above $20 by mail, plus sales tax.</p></details>
+      <details class="card"><summary>My item isn't in the list. What do I enter?</summary><p>Choose "Something else" and enter the rates. The duty rate is in the <a href="https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/menu-eng.html">Customs Tariff</a>, in the column called MFN Tariff.</p></details>
+      <details class="card"><summary>I'm ordering several things. How does it work?</summary><p>The free limits look at the total of the parcel, not at each item. Two $90 items in one parcel are over the $150 duty-free limit, so duty applies to both. Each item then pays its own rate.</p></details>
+      <details class="card"><summary>What about gifts?</summary><p>A gift from a friend or relative is free of duty and tax up to $60. Above that, only the part over $60 counts. It has to be sent by a person, not a store. This calculator doesn't cover gifts.</p></details>
+      <details class="card"><summary>Where do the carrier fees come from?</summary><p>From each carrier's published prices, read on December 22, 2026: Canada Post, the UPS 2027 guide, and the FedEx and DHL fee pages. The FedEx and DHL prices change in January 2027, and the calculator switches on those dates. Carriers can add other charges, for example for food or health products.</p></details>
+    </section>
+
+    <section class="section">
+      <h2 class="big">More free tools</h2>
+      <div class="features three">
+        <a class="feature tool" href="budget-calculator.html"><span class="badge-ic green"><i data-icon="piggy"></i></span><h3>Budget calculator</h3><p>Turn your salary into a monthly plan.</p></a>
+        <a class="feature tool" href="missed-credits.html"><span class="badge-ic amber"><i data-icon="search"></i></span><h3>Missed credits check</h3><p>Find credits you never claimed, up to 10 years back.</p></a>
+        <a class="feature tool" href="salary-after-tax.html"><span class="badge-ic green"><i data-icon="coins"></i></span><h3>Salary after tax</h3><p>Take-home pay from $20,000 to $250,000.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not customs or tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Border Services Agency, the Canada Revenue Agency, any government or any carrier. Rates and fees can change. The calculator covers personal orders shipped from the US, not alcohol, tobacco, cannabis, vehicles or goods for resale.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/package.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+</body>
+</html>

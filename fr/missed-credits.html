@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crédits d'impôt oubliés : que pouvez-vous encore demander? | NorthRefund</title>
+  <meta name="description" content="Vérification gratuite des crédits d'impôt et prestations oubliés au Canada. Cochez ce qui s'applique, voyez ce que ça vaut et comment le demander, jusqu'à 10 ans en arrière.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Avez-vous oublié des crédits d'impôt? Vérification gratuite">
+  <meta property="og:description" content="Vérification gratuite des crédits d'impôt et prestations oubliés au Canada. Cochez ce qui s'applique, voyez ce que ça vaut et comment le demander, jusqu'à 10 ans en arrière.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund : estimateur d'impôt canadien 2026 gratuit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/fr/missed-credits.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/fr/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="../styles.css?v=20270101c">
+  <script src="../js/i18n.js?v=20270101c"></script>
+  <script src="../js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crédits oubliés", "url": "https://northrefund.ca/missed-credits.html", "inLanguage": "fr-CA", "description": "Vérification gratuite des crédits d'impôt et prestations oubliés au Canada. Cochez ce qui s'applique, voyez ce que ça vaut et comment le demander, jusqu'à 10 ans en arrière.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/missed-credits.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/missed-credits.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/missed-credits.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="tax-refund-calculator.html">Remboursement</a>
+        <a href="free-tools.html" class="active">Outils gratuits</a>
+        <a href="pro-features.html" class="cta">Essayer Pro</a>
+        <a href="../missed-credits.html" class="lang" lang="en" hreflang="en-CA" aria-label="English">EN</a>
+        <a href="account.html" data-account-link>Connexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Vérification gratuite des crédits oubliés</span>
+      <h1>Avez-vous oublié des <em>crédits d'impôt</em>?</h1>
+      <p class="lead">Cochez ce qui s'applique à vous. Voyez ce que ça vaut et comment le récupérer, jusqu'à 10 ans en arrière.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="missForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="users"></i></span>À propos de vous</h2>
+          <div class="fields two">
+            <label>Province ou territoire <small>où vous habitez le 31 décembre</small><select id="province"></select></label>
+            <label>Votre revenu de l'année <small>avant impôt</small><div class="money"><input id="income" inputmode="decimal" placeholder="60 000"></div></label>
+            <label>Enfants de moins de 6 ans<input id="kids6" type="number" min="0" max="12" value="0"></label>
+            <label>Enfants de 6 à 17 ans<input id="kids17" type="number" min="0" max="12" value="0"></label>
+          </div>
+          <div class="finder">
+            <label class="q"><input type="checkbox" id="couple"> J'ai un conjoint ou une conjointe (marié ou de fait)</label>
+            <label class="sub" id="partnerBox" hidden>Son revenu pour l'année<div class="money"><input id="partnerIncome" inputmode="decimal" placeholder="0"></div></label>
+            <label class="q"><input type="checkbox" id="age65"> J'ai 65 ans ou plus</label>
+            <label class="q"><input type="checkbox" id="pension"> La plus grande partie de mon revenu vient d'une pension privée ou d'un FERR</label>
+          </div>
+        </div>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic green"><i data-icon="family"></i></span>Famille</summary>
+          <div class="finder">
+            <label class="q" data-kids hidden><input type="checkbox" id="care"> J'ai payé des frais de garde <small>garderie, camp de jour, gardienne</small></label>
+            <label class="sub" data-sub="care" hidden>Payé dans l'année<div class="money"><input id="careAmt" inputmode="decimal"></div></label>
+            <label class="q" data-kids hidden><input type="checkbox" id="childDtc"> Mon enfant a un crédit d'impôt pour personnes handicapées approuvé</label>
+            <label class="q"><input type="checkbox" id="relative"> Je subviens aux besoins d'un proche adulte ayant une déficience physique ou mentale</label>
+            <label class="q" id="aloneBox" hidden><input type="checkbox" id="alone"> J'ai vécu seul(e), ou seulement avec mes enfants de moins de 18 ans, toute l'année <small>crédit du Québec</small></label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic "><i data-icon="shield"></i></span>Santé</summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" id="medical"> J'ai payé pour le dentiste, des lunettes, des médicaments, une thérapie ou une assurance maladie</label>
+            <label class="sub" data-sub="medical" hidden>Payé dans l'année, pour vous, votre conjoint et vos enfants<div class="money"><input id="medicalAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="limits"> Un problème de santé limite mon quotidien ou demande beaucoup de soins <small>depuis plus d'un an</small></label>
+            <label class="q"><input type="checkbox" id="dtc"> J'ai droit au crédit d'impôt pour personnes handicapées (T2201)</label>
+            <label class="q"><input type="checkbox" id="noDental"> Je n'ai pas d'assurance dentaire</label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic blue"><i data-icon="briefcase"></i></span>Travail et études</summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" id="loan"> Je paie des intérêts sur un prêt étudiant du gouvernement</label>
+            <label class="sub" data-sub="loan" hidden>Intérêts payés dans l'année<div class="money"><input id="loanAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="tuition"> J'ai payé des frais de scolarité <small>études postsecondaires, T2202</small></label>
+            <label class="sub" data-sub="tuition" hidden>Frais de scolarité de l'année<div class="money"><input id="tuitionAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="moving"> J'ai déménagé à 40 km ou plus pour le travail ou les études</label>
+            <label class="sub" data-sub="moving" hidden>Frais de déménagement<div class="money"><input id="movingAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="office"> Mon employeur exige que je travaille à la maison <small>formulaire T2200 signé</small></label>
+            <label class="sub" data-sub="office" hidden>Frais de bureau à domicile<div class="money"><input id="officeAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="dues"> J'ai payé des cotisations syndicales ou professionnelles</label>
+            <label class="sub" data-sub="dues" hidden>Payé dans l'année<div class="money"><input id="duesAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="teacher"> J'enseigne ou je travaille en petite enfance, et j'ai acheté des fournitures</label>
+            <label class="sub" data-sub="teacher" hidden>Payé dans l'année<div class="money"><input id="teacherAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="volunteer"> J'ai fait plus de 200 heures comme pompier volontaire ou bénévole en recherche et sauvetage</label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic amber"><i data-icon="home"></i></span>Maison et dons</summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" id="home"> J'ai acheté ma première habitation</label>
+            <label class="q" id="rentBox" hidden><input type="checkbox" id="rent"> J'ai loué mon logement pendant au moins 6 mois</label>
+            <label class="q"><input type="checkbox" id="access"> J'ai rendu ma maison plus sûre pour une personne de 65 ans ou plus ou handicapée</label>
+            <label class="sub" data-sub="access" hidden>Coût des travaux<div class="money"><input id="accessAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="north"> J'habite dans le Nord ou dans une région éloignée</label>
+            <label class="q"><input type="checkbox" id="donations"> J'ai fait des dons à des organismes de bienfaisance enregistrés</label>
+            <label class="sub" data-sub="donations" hidden>Total des dons<div class="money"><input id="donationsAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="unfiled"> Je n'ai pas produit ma déclaration pour une ou plusieurs années passées</label>
+          </div>
+        </details>
+
+        <p class="muted privacy-line">Vos chiffres restent dans ce navigateur; nous ne les recevons pas. <a href="privacy.html">Confidentialité</a></p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <div id="headline" class="headline empty"><span class="label">Entrez votre revenu pour voir quoi vérifier</span></div>
+        <div id="missOut" class="miss" hidden></div>
+        <p class="muted small">Ce sont des estimations pour vous aider à savoir quoi vérifier. C'est l'ARC ou Revenu Québec qui décide de ce que vous recevez.</p>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="cta-band">
+        <div><h3>Vous voulez voir votre remboursement complet, avec les crédits trouvés?</h3><p>Ajoutez-les dans l'estimateur complet. C'est gratuit.</p></div>
+        <a class="btn light" href="pro.html">Ouvrir l'estimateur complet</a>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <p class="tools-more">Envie d'en savoir plus? Lisez notre guide : <a href="claim-missed-tax-credits.html">Comment réclamer des crédits oubliés</a>.</p>
+      <details class="card"><summary>Jusqu'où puis-je remonter?</summary><p>Vous pouvez demander à l'ARC de modifier une déclaration de l'une des 10 années civiles précédentes. Attendez d'abord votre avis de cotisation. Quelques crédits ont une limite plus courte, et nous l'indiquons à côté.</p></details>
+      <details class="card"><summary>Comment savoir si je l'ai déjà demandé?</summary><p>Regardez le numéro de ligne dans votre déclaration, ou dans votre compte de l'ARC sous Déclarations de revenus. Si la ligne est vide, il n'a pas été demandé.</p></details>
+      <details class="card"><summary>Est-ce qu'une demande de modification entraîne une vérification?</summary><p>Pas à elle seule. L'ARC traite ces demandes tous les jours, mais elle peut demander des reçus. Demandez seulement ce que vous pouvez prouver.</p></details>
+      <details class="card"><summary>Est-ce que tous les crédits sont ici?</summary><p>Non. Nous avons choisi ceux que les gens oublient souvent. Les provinces ont aussi leurs propres petits crédits, et certaines règles ont des exceptions que nous ne demandons pas. <a href="how-we-calculate.html">Voir notre méthode de calcul</a></p></details>
+    </section>
+
+    <section class="section">
+      <h2 class="big">Autres outils gratuits</h2>
+      <div class="features three">
+        <a class="feature tool" href="paycheque-check.html"><span class="badge-ic green"><i data-icon="wallet"></i></span><h3>Vérification de paie</h3><p>Voyez avec un seul talon de paie si vous devrez de l'impôt en avril.</p></a>
+        <a class="feature tool" href="budget-calculator.html"><span class="badge-ic green"><i data-icon="piggy"></i></span><h3>Calculateur de budget</h3><p>Transformez votre salaire en plan mensuel.</p></a>
+        <a class="feature tool" href="us-package-cost.html"><span class="badge-ic blue"><i data-icon="box"></i></span><h3>Colis des États-Unis</h3><p>Droits de douane, contre-tarif, taxes et frais de messagerie, avant de commander.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Des outils canadiens pour l'impôt et le budget.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Fait au Canada, pour les Canadiens</div></div>
+        <nav aria-label="Pied de page"><a href="free-tools.html">Outils gratuits</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">Notre méthode</a><a href="about.html">À propos et contact</a><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimation seulement, pas un conseil fiscal.</strong> NorthRefund est un site indépendant, non affilié à l'Agence du revenu du Canada, à Revenu Québec ni à aucun gouvernement. La vérification de paie suppose que votre paie reste la même jusqu'à la fin de l'année. Elle couvre jusqu'à deux emplois, un revenu d'appoint et les crédits indiqués sur cette page, mais pas tous les crédits ni toutes les prestations. Les montants du Québec sont approximatifs. Vérifiez votre vraie déclaration ou consultez un fiscaliste avant de prendre des décisions.</p>
+    </div>
+  </footer>
+
+  <script src="../js/ui.js?v=20270101c"></script>
+  <script src="../js/tax-data-2026.js?v=20270101c"></script>
+  <script src="../js/tax-data-2027.js?v=20270101c"></script>
+  <script src="../js/engine.js?v=20270101c"></script>
+  <script src="../js/missed.js?v=20270101c"></script>
+  <script src="../js/config.js?v=20270101c"></script>
+  <script src="../js/holiday.js?v=20270101c"></script>
+  <script src="../js/sale.js?v=20270101c"></script>
+  <script src="../js/track.js?v=20270101c"></script>
+  <script src="../js/auth.js?v=20270101c"></script>
+</body>
+</html>

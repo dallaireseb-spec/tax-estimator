@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelance Tax Calculator Canada: How Much to Set Aside | NorthRefund</title>
+  <meta name="description" content="Free Canadian freelance tax calculator. See how much of each payment to set aside for income tax and CPP, and whether it's time to register for GST/HST.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="How much should you set aside from freelance work?">
+  <meta property="og:description" content="Free Canadian freelance tax calculator. See how much of each payment to set aside for income tax and CPP, and whether it's time to register for GST/HST.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/freelance-tax-calculator.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance tax calculator", "url": "https://northrefund.ca/freelance-tax-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-CA", "description": "Free Canadian freelance tax calculator. See how much of each payment to set aside for income tax and CPP, and whether it's time to register for GST/HST.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/freelance-tax-calculator.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/freelance-tax-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/freelance-tax-calculator.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html" class="active">Free tools</a>
+        <a href="pro-features.html" class="cta">Try Pro</a>
+        <a href="fr/freelance-tax-calculator.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Free freelance tax calculator</span>
+      <h1>How much should you <em>set aside</em>?</h1>
+      <p class="lead">No one takes tax off freelance or gig income. See what to keep from each payment, and when you have to register for GST/HST.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="freeForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="briefcase"></i></span>Your freelance year</h2>
+          <div class="fields two">
+            <label>Province or territory <small>where you live on Dec 31</small><select id="province"></select></label>
+            <label>Year<select id="year"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+            <label>Freelance income <small>best guess for the whole year, without GST/HST</small><div class="money"><input id="income" inputmode="decimal" placeholder="40,000"></div></label>
+            <label>Business expenses <small>for the whole year (optional)</small><div class="money"><input id="expenses" inputmode="decimal" placeholder="5,000"></div></label>
+            <label>Pay from a job <small>before deductions, for the whole year (optional)</small><div class="money"><input id="salary" inputmode="decimal"></div></label>
+            <label>Already set aside <small>with any instalments paid (optional)</small><div class="money"><input id="saved" inputmode="decimal"></div></label>
+          </div>
+          <button type="button" id="peek" class="btn wide pay-peek" hidden></button>
+        </div>
+        <p class="muted privacy-line">Your numbers stay in this browser; we don't receive them. <a href="privacy.html">Privacy</a></p>
+      </form>
+
+      <section class="card result" id="taxResult" aria-live="polite">
+        <p id="freeWarn" class="num-warn" role="status" hidden></p>
+        <div id="headline" class="headline empty"><span class="label">Enter your freelance income</span></div>
+        <dl id="breakdown" class="breakdown" hidden></dl>
+        <ul id="advice" class="pay-advice" hidden></ul>
+        <p id="fine" class="muted small" hidden>This is an estimate with the basic credits only. An RRSP, children, a spouse or other income will change it: the <a href="pro.html">full estimator</a> covers them for free.</p>
+      </section>
+    </div>
+
+    <section class="section" id="gst">
+      <h2 class="big">Do you have to register for GST/HST?</h2>
+      <div class="grid">
+        <form id="gstForm" autocomplete="off">
+          <div class="card">
+            <h3 class="card-title"><span class="badge-ic amber"><i data-icon="receipt"></i></span>What you billed, before expenses</h3>
+            <div class="fields two">
+              <label><span id="q0Name">First quarter</span><div class="money"><input id="q0" inputmode="decimal"></div></label>
+              <label><span id="q1Name">Second quarter</span><div class="money"><input id="q1" inputmode="decimal"></div></label>
+              <label><span id="q2Name">Third quarter</span><div class="money"><input id="q2" inputmode="decimal"></div></label>
+              <label><span id="q3Name">Fourth quarter</span><div class="money"><input id="q3" inputmode="decimal"></div></label>
+              <label><span id="q4Name">This quarter</span> <small>so far</small><div class="money"><input id="q4" inputmode="decimal"></div></label>
+            </div>
+            <label class="q"><input type="checkbox" id="taxi"> I drive a taxi or for a ride-share app</label>
+            <p class="muted small">Count all your businesses together, in Canada and abroad, without the sales tax. Leave out anything exempt from GST/HST, such as most health care, child care and long-term rent.</p>
+          </div>
+        </form>
+        <section class="card result" aria-live="polite">
+          <p id="gstWarn" class="num-warn" role="status" hidden></p>
+          <div id="gstHead" class="headline empty"><span class="label">Enter what you billed in each quarter</span></div>
+          <ul id="gstAdvice" class="pay-advice" hidden></ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-band">
+        <div><h3>Want this kept up to date all year?</h3><p>The Freelancer Kit tracks your income and expenses, updates what to set aside, and gets your tax form totals ready.</p></div>
+        <a class="btn light" href="freelance-features.html">See the Freelancer Kit</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-band">
+        <div><h3>Not sure what to do with a good month?</h3><p>Pro shows what an RRSP, an FHSA or more freelance work does to your tax before you decide.</p></div>
+        <a class="btn light" href="pro-features.html">See what Pro includes</a>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <p class="tools-more">Want the full story? Read our guide: <a href="freelance-tax-how-much-to-save.html">How much to save for freelance tax</a>.</p>
+      <details class="card"><summary>Why is it more than the tax on a salary?</summary><p>An employer pays half of your CPP or QPP. When you work for yourself, you pay both halves with your tax return. Part of it comes back as a deduction and a credit, and this calculator counts that.</p></details>
+      <details class="card"><summary>What counts as a business expense?</summary><p>What you spend to earn the income: software, supplies, advertising, professional fees, and the business share of your phone, car and home office. Only half of most meals counts. Big purchases such as a computer or a car are usually deducted over several years.</p></details>
+      <details class="card"><summary>Is a side gig taxed even if it's small?</summary><p>Yes. Freelance, gig and online sales income goes on your return from the first dollar, even without a slip. The $30,000 limit is only about charging GST/HST.</p></details>
+      <details class="card"><summary>Do I need to set money aside for EI?</summary><p>No, not unless you signed up for EI special benefits as a self-employed person. If you did, add that premium to the total.</p></details>
+      <details class="card"><summary>Is it accurate?</summary><p>It uses the same calculator as our tax estimate, with the official rates for each province and territory. The GST/HST answer follows the government's small supplier rules. <a href="how-we-calculate.html">See how we calculate</a></p></details>
+    </section>
+
+    <section class="section">
+      <h2 class="big">More free tools</h2>
+      <div class="features three">
+        <a class="feature tool" href="paycheque-check.html"><span class="badge-ic green"><i data-icon="wallet"></i></span><h3>Paycheque check</h3><p>See from one pay stub if you'll owe tax in April.</p></a>
+        <a class="feature tool" href="budget-calculator.html"><span class="badge-ic green"><i data-icon="piggy"></i></span><h3>Budget calculator</h3><p>Turn your salary into a monthly plan.</p></a>
+        <a class="feature tool" href="missed-credits.html"><span class="badge-ic amber"><i data-icon="search"></i></span><h3>Missed credits check</h3><p>Find credits you never claimed, up to 10 years back.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government. This page assumes your income and expenses match what you enter for the whole year. It covers one person's freelance income, a job and the basic credits, not every credit, benefit or sales tax rule. Quebec figures are approximate. Check your actual return or a tax professional before you make decisions.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/tax-data-2027.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/freelance.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raise Calculator Canada 2027: How Much Will You Keep? | NorthRefund</title>
+  <meta name="description" content="Free Canadian raise calculator for 2027. See how much of your raise you keep after tax, CPP and EI, and what it does to your child benefit. Every province.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Is my raise worth it? See what you keep">
+  <meta property="og:description" content="Free Canadian raise calculator for 2027. See how much of your raise you keep after tax, CPP and EI, and what it does to your child benefit. Every province.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/raise-calculator.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Raise calculator", "url": "https://northrefund.ca/raise-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-CA", "description": "Free Canadian raise calculator for 2027. See how much of your raise you keep after tax, CPP and EI, and what it does to your child benefit. Every province.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/raise-calculator.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/raise-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/raise-calculator.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html" class="active">Free tools</a>
+        <a href="pro-features.html" class="cta">Try Pro</a>
+        <a href="fr/raise-calculator.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Free raise calculator</span>
+      <h1>Is my raise <em>worth it?</em></h1>
+      <p class="lead">See how much of a raise you really keep in 2027, after tax, CPP, EI and any change to your benefits.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="raiseForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic green"><i data-icon="chart"></i></span>Your raise</h2>
+          <div class="fields two">
+            <label>Salary now <small>for the year, before deductions</small><div class="money"><input id="salary" inputmode="decimal" placeholder="60,000"></div></label>
+            <label>Province or territory<select id="province"></select></label>
+            <label>Your raise<input id="raise" inputmode="decimal" placeholder="3,000"></label>
+            <label>Raise is in<select id="unit"><option value="1" selected>Dollars a year</option><option value="2">Percent (%)</option><option value="3">Dollars an hour, 40 hours a week</option></select></label>
+            <label>How often you're paid<select id="freq"><option value="52">Every week</option><option value="26" selected>Every 2 weeks</option><option value="24">Twice a month</option><option value="12">Once a month</option></select></label>
+            <label>Workplace pension, % of pay <small>(optional)</small><input id="rate" inputmode="decimal" placeholder="0"></label>
+          </div>
+        </div>
+        <details class="card group" open>
+          <summary><span class="badge-ic amber"><i data-icon="family"></i></span>Partner and children</summary>
+          <div class="fields two">
+            <label>Children under 6<input id="kids5" inputmode="numeric" placeholder="0"></label>
+            <label>Children 6 to 17<input id="kids17" inputmode="numeric" placeholder="0"></label>
+          </div>
+          <label class="q"><input type="checkbox" id="hasPartner"> I have a spouse or partner</label>
+          <label class="sub" id="partnerBox" hidden>Their pay for the year<div class="money"><input id="partner" inputmode="decimal" placeholder="0"></div></label>
+        </details>
+        <p class="muted privacy-line">Your numbers stay in this browser; we don't receive them. <a href="privacy.html">Privacy</a></p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <p id="raiseWarn" class="num-warn" role="status" hidden></p>
+        <div id="headline" class="headline empty"><span class="label">Enter your salary and your raise</span></div>
+        <dl id="breakdown" class="breakdown" hidden></dl>
+        <div id="raiseBar" hidden></div>
+        <ul id="notes" class="pay-advice" hidden></ul>
+        <p id="fine" class="muted small" hidden>This is an estimate for a full year at the new salary, with 2027 tax rates. Benefits are federal only and use the latest published amounts. It assumes no other income or deductions. The amount on each pay follows payroll rules, so it can differ a little from the yearly result.</p>
+      </section>
+    </div>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <details class="card" open><summary>Can a raise put me in a higher tax bracket and leave me with less?</summary><p>Not because of the bracket. Only the dollars above the line are taxed at the higher rate, and the rest of your pay is taxed as before. Benefits are what can take a bigger bite, so add your children and partner to see it.</p></details>
+      <details class="card"><summary>Why does a raise lower my child benefit?</summary><p>The Canada Child Benefit is based on your family's net income. As it goes up, the benefit goes down a little at a time. It is worked out again every July from your last tax return, so the change comes well after the raise.</p></details>
+      <details class="card"><summary>How can I keep more of a raise?</summary><p>Putting part of it in an RRSP lowers your taxable income, and that can also protect your child benefit. If your employer matches RRSP or pension contributions, that is extra money on top.</p></details>
+      <details class="card"><summary>Is a bonus taxed more than a raise?</summary><p>No. Your employer may take more tax off a bonus that day, but it is taxed as regular income on your return. If too much came off, you get it back.</p></details>
+      <p class="tools-more">Pay smaller since the new year? See <a href="january-paycheque.html">why January pay drops</a>. To compare a raise with a side gig or an RRSP, <a href="pro-features.html">see what Pro does</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government. Provincial benefits aren't included. Quebec figures are approximate. Check your actual return or a tax professional before you make decisions.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/tax-data-2027.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/raise.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+</body>
+</html>

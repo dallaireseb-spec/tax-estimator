@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Newfoundland (NL) Tax Brackets 2026: Rates and Calculator</title>
+  <meta name="description" content="NL tax brackets and rates for 2026 (8.7% to 21.8%), combined federal and NL marginal rates, and a free calculator for your take-home pay.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:title" content="Newfoundland (NL) Tax Brackets 2026: Rates and Calculator">
+  <meta property="og:description" content="NL tax brackets and rates for 2026 (8.7% to 21.8%), combined federal and NL marginal rates, and a free calculator for your take-home pay.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/income-tax-newfoundland-labrador.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Newfoundland (NL) Tax Brackets 2026: Rates and Calculator", "url": "https://northrefund.ca/income-tax-newfoundland-labrador.html", "description": "NL tax brackets and rates for 2026 (8.7% to 21.8%), combined federal and NL marginal rates, and a free calculator for your take-home pay.", "inLanguage": "en-CA"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the 2026 Newfoundland and Labrador tax brackets?", "acceptedAnswer": {"@type": "Answer", "text": "Newfoundland and Labrador taxes 2026 income at rates from 8.7% to 21.8%, on top of federal tax (14% to 33%). The province's basic personal amount is $13,094."}}, {"@type": "Question", "name": "What is the highest tax rate in Newfoundland and Labrador?", "acceptedAnswer": {"@type": "Answer", "text": "54.8% in 2026, counting federal and provincial income tax. It applies only to taxable income over $1,141,275."}}, {"@type": "Question", "name": "How much tax do you pay on $60,000 in Newfoundland and Labrador?", "acceptedAnswer": {"@type": "Answer", "text": "About $9,897 of income tax in 2026 ($5,338 federal and $4,559 Newfoundland and Labrador), plus $3,362 CPP and $978 EI. Take-home pay is about $45,763."}}, {"@type": "Question", "name": "What is the marginal tax rate on $100,000 in Newfoundland and Labrador?", "acceptedAnswer": {"@type": "Answer", "text": "About 36.3% in 2026, counting federal and Newfoundland and Labrador income tax. The average rate is about 23.6%."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NorthRefund", "item": "https://northrefund.ca/"}, {"@type": "ListItem", "position": 2, "name": "2026 tax brackets", "item": "https://northrefund.ca/tax-brackets-2026.html"}, {"@type": "ListItem", "position": 3, "name": "Newfoundland and Labrador", "item": "https://northrefund.ca/income-tax-newfoundland-labrador.html"}]}]}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/income-tax-newfoundland-labrador.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/income-tax-newfoundland-labrador.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/income-tax-newfoundland-labrador.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html">Free tools</a>
+        <a href="pro-features.html" class="cta">Pro</a>
+        <a href="fr/income-tax-newfoundland-labrador.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero compact">
+    <div class="wrap">
+      <span class="eyebrow"><i data-icon="map"></i>2026 tax year</span>
+      <h1>Newfoundland (NL) tax brackets and rates <em>2026</em></h1>
+      <p class="lead">Newfoundland and Labrador taxes income at <strong>8.7% to 21.8%</strong> in 2026. With federal tax, your combined rate runs from 22.7% to 54.8%. The first $13,094 is free of provincial tax.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <form class="card prov-calc" id="provCalc" data-prov="NL" autocomplete="off">
+      <h2>NL tax calculator 2026</h2>
+      <div class="pc-in"><label for="pcSalary">Your yearly salary, before tax</label><div class="money"><input id="pcSalary" inputmode="decimal" value="60,000"></div></div>
+      <div class="pc-out" aria-live="polite"><div class="pc-main"><span>Take-home pay</span><b data-out="take">$45,763</b><small><span data-out="month">$3,814</span> a month</small></div>
+        <dl><dt>Income tax</dt><dd data-out="tax">$9,897</dd><dt>Average tax rate</dt><dd data-out="avg">16.5%</dd><dt>Marginal tax rate</dt><dd data-out="marg">33.2%</dd></dl></div>
+      <p class="muted small">One job, basic credits only, after CPP and EI. Have your T4? <a data-full href="tax-refund-calculator.html#prov=NL&amp;income=60000">See your refund for free</a>.</p>
+    </form>
+
+    <article class="card legal">
+      <h2>2026 Newfoundland and Labrador tax brackets</h2>
+      <p>Newfoundland and Labrador tax is charged on top of federal tax. Each rate applies only to the part of your taxable income inside that bracket.</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Newfoundland and Labrador rate</th></tr></thead><tbody>
+<tr><td>Up to $44,678</td><td>8.7%</td></tr>
+<tr><td>$44,678 to $89,354</td><td>14.5%</td></tr>
+<tr><td>$89,354 to $159,528</td><td>15.8%</td></tr>
+<tr><td>$159,528 to $223,340</td><td>17.8%</td></tr>
+<tr><td>$223,340 to $285,319</td><td>19.8%</td></tr>
+<tr><td>$285,319 to $570,638</td><td>20.8%</td></tr>
+<tr><td>$570,638 to $1,141,275</td><td>21.3%</td></tr>
+<tr><td>Over $1,141,275</td><td>21.8%</td></tr>
+</tbody></table>
+      <p>The Newfoundland and Labrador <strong>basic personal amount</strong> for 2026 is <strong>$13,094</strong>: roughly the first $13,094 of income is tax-free provincially.</p>
+
+      <h2>Federal and Newfoundland and Labrador tax together</h2>
+      <p>This is the rate on your next dollar: the federal rate plus the Newfoundland and Labrador rate.</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Combined marginal rate</th></tr></thead><tbody>
+<tr><td>Up to $44,678</td><td>22.7%</td></tr>
+<tr><td>$44,678 to $58,523</td><td>28.5%</td></tr>
+<tr><td>$58,523 to $89,354</td><td>35%</td></tr>
+<tr><td>$89,354 to $117,045</td><td>36.3%</td></tr>
+<tr><td>$117,045 to $159,528</td><td>41.8%</td></tr>
+<tr><td>$159,528 to $181,440</td><td>43.8%</td></tr>
+<tr><td>$181,440 to $223,340</td><td>47.09%</td></tr>
+<tr><td>$223,340 to $258,482</td><td>49.09%</td></tr>
+<tr><td>$258,482 to $285,319</td><td>52.8%</td></tr>
+<tr><td>$285,319 to $570,638</td><td>53.8%</td></tr>
+<tr><td>$570,638 to $1,141,275</td><td>54.3%</td></tr>
+<tr><td>Over $1,141,275</td><td>54.8%</td></tr>
+</tbody></table>
+      <p class="muted small">For salary, interest and other ordinary income. Above $181,440 the rate includes the shrinking basic personal amount. Low-income reductions, CPP and EI aren't included. On a salary under about $85,000 the calculator above shows a slightly lower rate, because paying more CPP and EI also lowers your tax a little.</p>
+
+      <h2>What's different in Newfoundland and Labrador</h2><ul><li>Newfoundland and Labrador has <strong>eight brackets</strong>, more than any other province, and the highest combined top rate in Canada: 54.8% above $1,141,275.</li><li>Lower incomes get the province's <strong>low-income tax reduction</strong>: up to $842 for a single person, shrinking once net income passes $24,191.</li></ul>
+
+      <h2>How much you'd take home</h2>
+      <p>Estimates for one Newfoundland and Labrador employee with only a T4 salary and the basic credits. Everything except the 2027 column is for 2026, and rates are income tax only.</p>
+      <div class="table-scroll"><table class="rate-table wide pin"><thead><tr><th>Salary</th><th>Take-home</th><th>Take-home 2027</th><th>Federal tax</th><th>Newfoundland and Labrador tax</th><th>CPP</th><th>EI</th><th>Average rate</th><th>Marginal rate</th></tr></thead><tbody>
+<tr><td>$40,000</td><td><strong>$32,390</strong></td><td>$32,717</td><td>$2,691</td><td>$2,095</td><td>$2,172</td><td>$652</td><td>12%</td><td>21%</td></tr>
+<tr><td>$60,000</td><td><strong>$45,763</strong></td><td>$46,264</td><td>$5,338</td><td>$4,559</td><td>$3,362</td><td>$978</td><td>16.5%</td><td>33.2%</td></tr>
+<tr><td>$80,000</td><td><strong>$57,857</strong></td><td>$58,360</td><td>$9,243</td><td>$7,331</td><td>$4,446</td><td>$1,123</td><td>20.7%</td><td>33.6%</td></tr>
+<tr><td>$100,000</td><td><strong>$70,603</strong></td><td>$71,082</td><td>$13,302</td><td>$10,326</td><td>$4,646</td><td>$1,123</td><td>23.6%</td><td>36.3%</td></tr>
+<tr><td>$150,000</td><td><strong>$100,702</strong></td><td>$101,351</td><td>$25,302</td><td>$18,226</td><td>$4,646</td><td>$1,123</td><td>29%</td><td>41.8%</td></tr>
+</tbody></table></div>
+      <p>On a $60,000 salary, take-home pay in Newfoundland and Labrador is about <strong>$45,763</strong>, the 10th highest of the 13 provinces and territories. That's $2,122 less than in Yukon, the highest, and $1,037 more than in Nova Scotia, the lowest.</p>
+      <p><a href="tax-refund-calculator.html#prov=NL">Put in your own T4 numbers</a> to see your refund or balance owing. It's free, and the numbers you type stay in your browser.</p>
+
+      <h2>What changes in Newfoundland and Labrador for 2027</h2>
+      <ul>
+        <li>The lowest bracket ends at $46,152, up from $44,678. The other limits go up too.</li>
+        <li>The basic personal amount goes from $13,094 to $15,495.</li>
+        <li>On a $60,000 salary you'd take home about $46,264, or $501 more than in 2026, counting the federal changes.</li>
+      </ul>
+      <p><a href="tax-brackets-2027.html#nl">See all the 2027 Newfoundland and Labrador brackets</a> or <a href="tax-refund-calculator.html#prov=NL&amp;year=2027">estimate your 2027 pay</a>.</p>
+
+      <h2>2026 federal tax brackets</h2>
+      <p>Everyone in Canada also pays federal tax. The federal basic personal amount is $16,452 (less above $181,440).</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Federal rate</th></tr></thead><tbody>
+<tr><td>Up to $58,523</td><td>14%</td></tr>
+<tr><td>$58,523 to $117,045</td><td>20.5%</td></tr>
+<tr><td>$117,045 to $181,440</td><td>26%</td></tr>
+<tr><td>$181,440 to $258,482</td><td>29%</td></tr>
+<tr><td>Over $258,482</td><td>33%</td></tr>
+</tbody></table>
+
+      <h2>Questions</h2>
+      <h3>What are the 2026 Newfoundland and Labrador tax brackets?</h3><p>Newfoundland and Labrador taxes 2026 income at rates from 8.7% to 21.8%, on top of federal tax (14% to 33%). The province&#x27;s basic personal amount is $13,094.</p><h3>What is the highest tax rate in Newfoundland and Labrador?</h3><p>54.8% in 2026, counting federal and provincial income tax. It applies only to taxable income over $1,141,275.</p><h3>How much tax do you pay on $60,000 in Newfoundland and Labrador?</h3><p>About $9,897 of income tax in 2026 ($5,338 federal and $4,559 Newfoundland and Labrador), plus $3,362 CPP and $978 EI. Take-home pay is about $45,763.</p><h3>What is the marginal tax rate on $100,000 in Newfoundland and Labrador?</h3><p>About 36.3% in 2026, counting federal and Newfoundland and Labrador income tax. The average rate is about 23.6%.</p>
+
+      <h2>Make the most of your pay</h2>
+      <ul>
+        <li>Plan your month: the <a href="budget-calculator.html#prov=NL">free budget calculator</a> starts from your salary.</li>
+        <li>Not sure your employer takes off enough tax? The <a href="paycheque-check.html">paycheque check</a> tells you from one pay stub.</li>
+        <li>Extra income on the side? See <a href="freelance-tax-calculator.html">how much freelance tax to set aside</a>.</li>
+        <li>You may have <a href="missed-credits.html">missed tax credits</a> you can still claim, for up to 10 past years.</li>
+      </ul>
+
+      <h2>Take-home pay by salary in Newfoundland and Labrador</h2>
+      <p class="prov-links"><a href="30000-after-tax-newfoundland-labrador.html">$30,000</a><a href="40000-after-tax-newfoundland-labrador.html">$40,000</a><a href="50000-after-tax-newfoundland-labrador.html">$50,000</a><a href="60000-after-tax-newfoundland-labrador.html">$60,000</a><a href="70000-after-tax-newfoundland-labrador.html">$70,000</a><a href="80000-after-tax-newfoundland-labrador.html">$80,000</a><a href="90000-after-tax-newfoundland-labrador.html">$90,000</a><a href="100000-after-tax-newfoundland-labrador.html">$100,000</a><a href="120000-after-tax-newfoundland-labrador.html">$120,000</a><a href="150000-after-tax-newfoundland-labrador.html">$150,000</a><a href="salary-after-tax.html">All salaries</a></p>
+
+      <h2>Other provinces and territories</h2>
+      <p class="prov-links"><a href="income-tax-alberta.html">Alberta</a><a href="income-tax-british-columbia.html">British Columbia</a><a href="income-tax-manitoba.html">Manitoba</a><a href="income-tax-new-brunswick.html">New Brunswick</a><a href="income-tax-northwest-territories.html">Northwest Territories</a><a href="income-tax-nova-scotia.html">Nova Scotia</a><a href="income-tax-nunavut.html">Nunavut</a><a href="income-tax-ontario.html">Ontario</a><a href="income-tax-pei.html">Prince Edward Island</a><a href="income-tax-quebec.html">Quebec</a><a href="income-tax-saskatchewan.html">Saskatchewan</a><a href="income-tax-yukon.html">Yukon</a></p>
+      <p class="muted small">Source: Canada Revenue Agency 2026 rates, indexation and payroll figures. Estimates only; your actual tax depends on your whole return.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/prov-calc.js?v=20270101c"></script>
+</body>
+</html>

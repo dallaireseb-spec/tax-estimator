@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-need-auth>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account — NorthRefund</title>
+  <meta name="description" content="Sign in to save your tax estimates, scenarios and history across devices.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d52b1e">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/account.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/account.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/account.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html">Free tools</a>
+        <a href="pro-features.html" class="cta">Pro</a>
+        <a href="fr/account.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" class="active" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero compact">
+    <div class="wrap">
+      <span class="eyebrow"><i data-icon="lock"></i>Your account</span>
+      <h1 id="title">Save your <em>estimates</em> everywhere</h1>
+      <p class="lead">An account keeps your Pro answers, saved scenarios and year-over-year history, so you can pick up on any device. We never ask for your SIN.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift account">
+    <p id="loading" class="card muted">Loading…</p>
+
+    <!-- Order review: ?buy=pro|budget|freelance|pro_kit. Signed out: shown above the sign-in form. Signed in: the button goes to Stripe. -->
+    <section id="orderCard" class="card auth" hidden>
+      <div class="order" data-order="pro" hidden>
+        <h2>NorthRefund Pro, 2026 tax year</h2>
+        <p class="order-price"><span data-price="pro">$9.99</span> <small>CAD, one payment</small></p>
+        <ul><li>RRSP and FHSA planner, benefits and instalments</li><li>What-if scenarios and PDF report</li><li>Budget Planner included</li></ul>
+        <p>This covers your 2026 taxes only. It doesn't renew by itself, and later tax years are sold separately. The price shown is the total: nothing is added at checkout. Full refund within 14 days, as long as you haven't entered your own numbers since buying. <a href="terms.html#refunds">Refund policy</a></p>
+      </div>
+      <div class="order" data-order="budget" hidden>
+        <h2>Budget Planner</h2>
+        <p class="order-price"><span data-price="budget">$4.99</span> <small>CAD, one payment</small></p>
+        <ul><li>Monthly budget, money log and bank import</li><li>Your whole year at a glance</li><li>Also included with Pro, so skip this if you plan to buy it</li></ul>
+        <p>No subscription. The price shown is the total: nothing is added at checkout. Full refund within 14 days, as long as you haven't entered your own numbers since buying. <a href="terms.html#refunds">Refund policy</a></p>
+      </div>
+      <div class="order" data-order="freelance" hidden>
+        <h2>Freelancer Kit, 2026 and 2027 tax years</h2>
+        <p class="order-price"><span data-price="freelance">$14.99</span> <small>CAD, one payment</small></p>
+        <ul><li>Income, expenses and bank import</li><li>What to set aside, and your GST/HST limit</li><li>Car and home office share, and totals for form T2125</li><li>Not included with Pro, and Pro isn't included with it</li></ul>
+        <p>This covers the 2026 and 2027 tax years. It doesn't renew by itself, and later tax years are sold separately. The price shown is the total: nothing is added at checkout. Full refund within 14 days, as long as you haven't entered your own numbers in the kit since buying. <a href="terms.html#refunds">Refund policy</a></p>
+      </div>
+      <div class="order" data-order="pro_kit" hidden>
+        <h2>Pro + Freelancer Kit</h2>
+        <p class="order-price"><span data-price="pro_kit">$19.99</span> <small>CAD, one payment</small></p>
+        <ul><li>Pro and the Budget Planner, 2026 tax year</li><li>Freelancer Kit, 2026 and 2027 tax years</li></ul>
+        <p>Each part covers the tax years listed above. Nothing renews by itself, and later tax years are sold separately. The price shown is the total: nothing is added at checkout. Full refund within 14 days, as long as you haven't entered your own numbers in any of these tools since buying. A bundle is refunded as a whole. <a href="terms.html#refunds">Refund policy</a></p>
+      </div>
+      <div class="order" data-order="codes" hidden>
+        <h2 id="packName"></h2>
+        <p class="order-price"><span id="packPrice"></span> <small>CAD, one payment</small></p>
+        <ul><li>Each code unlocks Pro for the 2026 tax year on one account, for family, friends or yourself</li><li>Budget Planner included</li><li>The codes have no expiry date</li></ul>
+        <p>No subscription. The price shown is the total: nothing is added at checkout, and other discounts don't apply. Full refund within 14 days, as long as none of the codes has been used. <a href="terms.html#codes">Rules for codes</a></p>
+      </div>
+      <p class="order-steps" id="orderNext">Next: sign in or create a free account below, then review and pay.</p>
+      <div id="orderPay" hidden>
+        <p class="small">Your purchase appears on your account right after paying. Nothing is shipped. We email you a copy of your order.</p>
+        <p class="small">Sold by NorthRefund, <span data-seller>Ottawa, Ontario</span>, <a href="mailto:support@northrefund.ca">support@northrefund.ca</a>.</p>
+        <p class="small">By continuing, you agree to the <a href="terms.html">terms of use</a>, including the refund policy. You can still change your mind on the payment page.</p>
+        <button type="button" id="orderGo" class="btn primary wide">Continue to payment</button>
+        <a class="link order-cancel" href="account.html">Not now</a>
+        <p id="orderMsg" class="msg" role="status" aria-live="polite"></p>
+      </div>
+      <p class="small order-fr" lang="fr" data-en-only>Vous préférez le français? <a href="#" id="orderFr">Voir cette commande et les conditions en français</a>.</p>
+    </section>
+
+    <!-- Signed out -->
+    <section id="authCard" class="card auth" hidden>
+      <div class="seg" role="tablist" aria-label="Account">
+        <button type="button" role="tab" data-mode="signin" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" data-mode="signup" aria-selected="false">Create account</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label>Email<input id="email" type="email" autocomplete="email" required></label>
+        <label id="pwWrap">Password<input id="password" type="password" autocomplete="current-password" minlength="10" required>
+          <small id="pwHint" class="muted" hidden>At least 10 characters, with letters and numbers.</small></label>
+        <div id="captcha" class="captcha"></div>
+        <p id="signupTerms" class="muted small" hidden>By creating an account, you agree to the <a href="terms.html">terms of use</a> and to how we handle your information in the <a href="privacy.html">privacy policy</a>. What you save is stored in the United States.</p>
+        <button type="submit" id="authSubmit" class="btn primary wide">Sign in</button>
+        <button type="button" id="forgotBtn" class="link">Forgot your password?</button>
+      </form>
+      <div id="checkEmail" class="check-email" hidden role="status">
+        <span class="badge-ic green"><i data-icon="check"></i></span>
+        <h2>Check your email</h2>
+        <p>Your account is created. We sent a confirmation link to <strong id="checkEmailTo"></strong>. Click it to finish. It can take a minute.</p>
+        <p class="spam-note"><b>Don't see it? Check your spam or junk folder.</b> We're a new website, so our emails sometimes land there. Look for NorthRefund (hello@northrefund.ca) and mark it as "not spam".</p>
+        <p class="muted small">The link brings you back here, signed in.</p>
+        <button type="button" class="btn" id="checkEmailBack">Back to sign in</button>
+      </div>
+      <p id="authMsg" class="msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Setting a new password after a reset link -->
+    <section id="resetCard" class="card auth" hidden>
+      <h2 class="card-title"><span class="badge-ic"><i data-icon="lock"></i></span>Choose a new password</h2>
+      <form id="resetForm" novalidate>
+        <label>New password<input id="newPassword" type="password" autocomplete="new-password" minlength="10" required><small class="muted">At least 10 characters, with letters and numbers.</small></label>
+        <button type="submit" class="btn primary wide">Save new password</button>
+      </form>
+      <p id="resetMsg" class="msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Signed in with password, authenticator code still needed -->
+    <section id="codeCard" class="card auth" hidden>
+      <h2 class="card-title"><span class="badge-ic"><i data-icon="shield"></i></span>Enter your 6-digit code</h2>
+      <p class="muted">Open your authenticator app and enter the code for NorthRefund.</p>
+      <form id="codeForm" novalidate>
+        <label>Code<input id="codeInput" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+        <button type="submit" class="btn primary wide">Continue</button>
+      </form>
+      <details class="pw">
+        <summary>Lost your phone?</summary>
+        <p class="muted small">If you kept your setup key, enter it in an authenticator app on another device. If not, email <a href="mailto:support@northrefund.ca">support@northrefund.ca</a> from the address on this account. We make sure it's you before turning two-step sign-in off.</p>
+      </details>
+      <button type="button" id="codeSignOut" class="link">Sign out</button>
+      <p id="codeMsg" class="msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Signed in -->
+    <div id="manage" class="grid even" hidden>
+      <section class="card">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="users"></i></span>Account</h2>
+        <dl class="breakdown">
+          <div><dt>Email</dt><dd id="meEmail"></dd></div>
+          <div><dt>Plan</dt><dd id="mePlan"></dd></div>
+          <div><dt>Member since</dt><dd id="meSince"></dd></div>
+        </dl>
+        <div id="devicesBox" class="devices" hidden>
+          <p class="small"><strong>Signed-in devices</strong> <span class="muted" id="devLimit"></span></p>
+          <ul id="devList" class="small"></ul>
+          <p class="muted small">Signing in on another device signs out the one you used least recently. Your account is for you only.</p>
+        </div>
+        <div class="btns">
+          <a href="pro.html" class="btn primary"><i data-icon="sparkles"></i>Open Pro</a>
+          <button type="button" id="signOutBtn" class="btn">Sign out</button>
+        </div>
+        <details class="pw" id="redeemBox">
+          <summary>Have a code?</summary>
+          <form id="redeemForm" novalidate>
+            <label>Gift code<input id="redeemInput" placeholder="NR-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" required></label>
+            <button type="submit" class="btn primary">Unlock</button>
+          </form>
+          <p id="redeemMsg" class="msg" role="status" aria-live="polite"></p>
+        </details>
+      </section>
+
+      <section class="card" id="securityCard">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="lock"></i></span>Sign-in security</h2>
+        <details class="pw">
+          <summary>Change password</summary>
+          <form id="pwForm" novalidate>
+            <label>Current password<input id="pwCurrent" type="password" autocomplete="current-password" required></label>
+            <label>New password<input id="pwNew" type="password" autocomplete="new-password" minlength="10" required><small class="muted">At least 10 characters, with letters and numbers.</small></label>
+            <button type="submit" class="btn">Update password</button>
+          </form>
+          <p id="pwMsg" class="msg" role="status" aria-live="polite"></p>
+        </details>
+        <details class="pw" id="mfaBox">
+          <summary>Two-step sign-in: <span id="mfaState">Off</span></summary>
+          <p class="muted">Ask for a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…) every time you sign in, so a stolen password isn't enough.</p>
+          <button type="button" id="mfaStart" class="btn">Turn on two-step sign-in</button>
+          <div id="mfaSetup" hidden>
+            <p>1. Scan this with your authenticator app:</p>
+            <img id="mfaQr" alt="QR code for your authenticator app" width="180" height="180">
+            <p class="muted small">Can't scan? Enter this key instead: <code id="mfaSecret"></code></p>
+            <p class="muted small">Keep a copy of this key somewhere safe. If you lose your phone, enter it in an authenticator app on your new one.</p>
+            <form id="mfaForm" novalidate>
+              <label>2. Enter the 6-digit code it shows<input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+              <button type="submit" class="btn primary">Confirm and turn on</button>
+            </form>
+          </div>
+          <button type="button" id="mfaOff" class="btn danger" hidden>Turn off two-step sign-in</button>
+          <p id="mfaMsg" class="msg" role="status" aria-live="polite"></p>
+        </details>
+      </section>
+
+      <section class="card" id="buysCard" hidden>
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="receipt"></i></span>Your purchases</h2>
+        <ul id="buysList" class="buys"></ul>
+        <form id="rfForm" class="auth" hidden>
+          <p><strong id="rfWhat"></strong></p>
+          <p class="muted small" id="rfNote"></p>
+          <label>Why do you want a refund? (optional)<textarea id="rfReason" rows="3" maxlength="1000"></textarea></label>
+          <div class="actions"><button type="submit" class="btn primary">Send my request</button><button type="button" id="rfCancel" class="btn">Cancel</button></div>
+        </form>
+        <p id="rfMsg" class="msg" role="status"></p>
+        <p class="muted small">Full refund within 14 days if you haven't used it since buying. See the <a href="terms.html#refunds">refund policy</a>.</p>
+      </section>
+
+      <section class="card" id="codesCard" hidden>
+        <h2 class="card-title"><span class="badge-ic green"><i data-icon="users"></i></span>Codes you bought</h2>
+        <p id="codesMsg" class="small" role="status"></p>
+        <ul id="codesList" class="buys"></ul>
+        <p class="muted small">Send one code to each person. They create a free account, open their Account page, choose "Have a code?" and enter it. The link fills it in for them. <a href="gift-codes.html">Buy more codes</a></p>
+      </section>
+
+      <section class="card" id="refCard" hidden>
+        <h2 class="card-title"><span class="badge-ic green"><i data-icon="users"></i></span>Refer a friend</h2>
+        <p class="muted">Share your link and your friends get <strong>20% off</strong> Pro, the Budget Planner, the Freelancer Kit or the bundle.</p>
+        <button type="button" id="refGet" class="btn primary">Get my friend link</button>
+        <div id="refBox" hidden>
+          <div class="ref-link"><input id="refLink" readonly aria-label="Your friend link"><button type="button" id="refCopy" class="btn">Copy</button></div>
+          <p class="muted small">Your code: <strong id="refCode"></strong> · <span id="refUses"></span></p>
+        </div>
+        <p id="refMsg" class="muted small" role="status"></p>
+      </section>
+
+      <section class="card" id="appCard" hidden>
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="home"></i></span>NorthRefund app</h2>
+        <p class="muted">Add NorthRefund to your home screen or desktop. It opens like an app, and the free estimate works without internet.</p>
+        <button type="button" id="appGo" class="btn">Install the app</button>
+      </section>
+
+      <section class="card" id="themeCard">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="moon"></i></span>Appearance</h2>
+        <p class="muted">Choose how NorthRefund looks on this device.</p>
+        <div class="theme-pick" role="radiogroup" aria-label="Appearance">
+          <label class="q"><input type="radio" name="theme" value="light"> <span>Light</span></label>
+          <label class="q"><input type="radio" name="theme" value="dark"> <span>Dark</span></label>
+          <label class="q"><input type="radio" name="theme" value="auto"> <span>Match my device</span></label>
+        </div>
+        <label class="check deco-toggle"><input type="checkbox" id="decoToggle" checked> Show holiday decorations</label>
+      </section>
+
+      <section class="card" id="remindCard" hidden>
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="calendar"></i></span>Email reminders</h2>
+        <p class="muted">A short email before the RRSP deadline (March 1) and before taxes are due (April 30). Two emails a year, nothing else. You can unsubscribe from any email.</p>
+        <p class="muted small">Sent by NorthRefund, <span data-seller>Ottawa, Ontario</span>, <a href="mailto:support@northrefund.ca">support@northrefund.ca</a>. You can withdraw your consent at any time.</p>
+        <label class="check deco-toggle"><input type="checkbox" id="remindToggle"> Email me tax deadline reminders</label>
+        <p id="remindMsg" class="muted small" role="status"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span class="badge-ic green"><i data-icon="shield"></i></span>Your data</h2>
+        <ul id="dataList" class="tips"></ul>
+        <div class="btns">
+          <button type="button" id="exportBtn" class="btn"><i data-icon="file"></i>Download my data</button>
+          <button type="button" id="wipeBtn" class="btn">Delete saved data</button>
+        </div>
+        <button type="button" id="deleteBtn" class="btn danger">Delete my account</button>
+        <p id="dataMsg" class="msg" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>What we store when you sign in:</strong> your email, the numbers you type into Pro, saved scenarios and yearly summaries. No SIN, no bank details. You can download or delete it all from this page at any time. NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+  <script src="js/turnstile.js?v=20270101c"></script>
+  <script src="js/account.js?v=20270101c"></script>
+</body>
+</html>

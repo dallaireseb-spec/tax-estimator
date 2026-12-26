@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget Calculator Canada: Plan Your Take-Home Pay | NorthRefund</title>
+  <meta name="description" content="Free Canadian budget calculator. Turn your salary into monthly take-home pay for your province, then plan needs, wants and savings. No sign-up.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Where should your paycheque go?">
+  <meta property="og:description" content="Free Canadian budget calculator. Turn your salary into monthly take-home pay for your province, then plan needs, wants and savings. No sign-up.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/budget-calculator.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Budget calculator", "url": "https://northrefund.ca/budget-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-CA", "description": "Free Canadian budget calculator. Turn your salary into monthly take-home pay for your province, then plan needs, wants and savings. No sign-up.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/budget-calculator.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/budget-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/budget-calculator.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html" class="active">Free tools</a>
+        <a href="pro-features.html" class="cta">Try Pro</a>
+        <a href="fr/budget-calculator.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Free budget calculator</span>
+      <h1>Where should your <em>paycheque</em> go?</h1>
+      <p class="lead">Start with your salary. See your real take-home pay in your province, then plan your month around it.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid tool">
+      <form id="budForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic green"><i data-icon="wallet"></i></span>Money coming in</h2>
+          <div class="fields two">
+            <label>Province or territory <small>where you live on Dec 31</small><select id="province"></select></label>
+            <label>Year<select id="year"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+            <label>Yearly salary <small>before tax</small><div class="money"><input id="salary" inputmode="decimal" placeholder="60,000"></div></label>
+            <label>Or take-home pay <small>per month, if you know it</small><div class="money"><input id="net" inputmode="decimal"></div></label>
+            <label>Other money each month <small>child benefit, side work, a partner's share (optional)</small><div class="money"><input id="extra" inputmode="decimal"></div></label>
+          </div>
+          <button type="button" id="peek" class="btn wide pay-peek" hidden></button>
+        </div>
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic blue"><i data-icon="home"></i></span>Needs, per month</h2>
+          <div class="fields two">
+            <label>Rent or mortgage<div class="money"><input id="rent" data-g="needs" inputmode="decimal" placeholder="1,500"></div></label>
+            <label>Hydro, heat and water<div class="money"><input id="utilities" data-g="needs" inputmode="decimal" placeholder="150"></div></label>
+            <label>Groceries<div class="money"><input id="groceries" data-g="needs" inputmode="decimal" placeholder="500"></div></label>
+            <label>Transport <small>car, gas, insurance or transit</small><div class="money"><input id="transport" data-g="needs" inputmode="decimal" placeholder="300"></div></label>
+            <label>Phone and internet<div class="money"><input id="phone" data-g="needs" inputmode="decimal" placeholder="130"></div></label>
+            <label>Other needs <small>child care, prescriptions, insurance</small><div class="money"><input id="needsOther" data-g="needs" inputmode="decimal" placeholder="100"></div></label>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic amber"><i data-icon="sparkles"></i></span>Wants, per month</h2>
+          <div class="fields two">
+            <label>Eating out<div class="money"><input id="dining" data-g="wants" inputmode="decimal" placeholder="200"></div></label>
+            <label>Entertainment and streaming<div class="money"><input id="fun" data-g="wants" inputmode="decimal" placeholder="100"></div></label>
+            <label>Shopping and gifts<div class="money"><input id="shopping" data-g="wants" inputmode="decimal" placeholder="150"></div></label>
+            <label>Travel and other wants<div class="money"><input id="travel" data-g="wants" inputmode="decimal" placeholder="100"></div></label>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic violet"><i data-icon="piggy"></i></span>Savings and debt, per month</h2>
+          <div class="fields two">
+            <label>Savings <small>TFSA, FHSA, RRSP or emergency fund</small><div class="money"><input id="savings" data-g="save" inputmode="decimal" placeholder="200"></div></label>
+            <label>Extra debt payments<div class="money"><input id="debt" data-g="save" inputmode="decimal" placeholder="100"></div></label>
+          </div>
+        </div>
+        <p class="muted privacy-line">Your numbers stay in this browser; we don't receive them. <a href="privacy.html">Privacy</a></p>
+      </form>
+
+      <section class="card result" id="budResult" aria-live="polite">
+        <p id="budWarn" class="num-warn" role="status" hidden></p>
+        <div id="headline" class="headline empty"><span class="label">Enter your salary or your take-home pay</span></div>
+        <div id="bar" class="fx-split" aria-hidden="true" hidden></div>
+        <dl id="breakdown" class="breakdown" hidden></dl>
+        <ul id="advice" class="pay-advice" hidden></ul>
+        <p id="fine" class="muted small" hidden>Take-home pay is an estimate for one job with the basic credits. A workplace pension, health plan or union dues lower it, so use the amount on your pay stub if you have one.</p>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="cta-band">
+        <div><h3>Want to check if you're sticking to it?</h3><p>The Budget Planner tracks what you really spend each month, with your bank's CSV file if you like. One payment, no subscription.</p></div>
+        <a class="btn light" href="budget-features.html">See the Budget Planner</a>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <details class="card"><summary>What is the 50/30/20 rule?</summary><p>It's a simple guide for take-home pay: about 50% for needs, 30% for wants, and 20% for savings and debt. It's a starting point, not a test. In an expensive city, needs often take more.</p></details>
+      <details class="card"><summary>Should I budget with my salary or my take-home pay?</summary><p>Your take-home pay, because that's what lands in your account. On a $60,000 salary in Ontario, about $3,945 a month is left in 2026 after income tax, CPP and EI. See <a href="salary-after-tax.html">take-home pay for other salaries</a>.</p></details>
+      <details class="card"><summary>I'm paid every two weeks. How do I plan by month?</summary><p>Most years have 26 pays, so multiply one pay by 26 and divide by 12. Many people plan on two pays a month and save the two extra ones.</p></details>
+      <details class="card"><summary>My income changes every month. What do I enter?</summary><p>Use a low month, or your average from the last six months. If you freelance, take out the tax money first: the <a href="freelance-tax-calculator.html">freelance tax calculator</a> shows how much.</p></details>
+      <details class="card"><summary>Where do RRSP and TFSA amounts go?</summary><p>Under savings. If your employer already takes RRSP contributions off your pay, enter your take-home pay from your stub and don't count them again.</p></details>
+    </section>
+
+    <section class="section">
+      <h2 class="big">More free tools</h2>
+      <div class="features three">
+        <a class="feature tool" href="paycheque-check.html"><span class="badge-ic green"><i data-icon="wallet"></i></span><h3>Paycheque check</h3><p>See from one pay stub if you'll owe tax in April.</p></a>
+        <a class="feature tool" href="salary-after-tax.html"><span class="badge-ic green"><i data-icon="coins"></i></span><h3>Salary after tax</h3><p>Take-home pay from $20,000 to $250,000.</p></a>
+        <a class="feature tool" href="us-package-cost.html"><span class="badge-ic blue"><i data-icon="box"></i></span><h3>US package cost</h3><p>Duty, counter-tariff, tax and courier fee, before you order.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government. This page works out take-home pay for one person with one job and the basic credits. Quebec figures are approximate. The 50/30/20 guide is a general rule, not advice for your situation.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/tax-data-2027.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/budget-free.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+</body>
+</html>

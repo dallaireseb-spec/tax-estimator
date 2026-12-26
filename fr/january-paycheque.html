@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pourquoi ma paie de janvier est plus basse? Calculateur 2027 | NorthRefund</title>
+  <meta name="description" content="Voyez pourquoi votre paie de janvier 2027 est plus basse qu'en décembre : ce que prennent le RPC ou le RRQ et l'AE, et le mois où votre paie remonte. Gratuit.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Pourquoi ma paie de janvier est-elle plus basse?">
+  <meta property="og:description" content="Voyez pourquoi votre paie de janvier 2027 est plus basse qu'en décembre : ce que prennent le RPC ou le RRQ et l'AE, et le mois où votre paie remonte. Gratuit.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund : estimateur d'impôt canadien 2026 gratuit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/fr/january-paycheque.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/fr/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="../styles.css?v=20270101c">
+  <script src="../js/i18n.js?v=20270101c"></script>
+  <script src="../js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur de la paie de janvier", "url": "https://northrefund.ca/january-paycheque.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "fr-CA", "description": "Voyez pourquoi votre paie de janvier 2027 est plus basse qu'en décembre : ce que prennent le RPC ou le RRQ et l'AE, et le mois où votre paie remonte. Gratuit.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/january-paycheque.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/january-paycheque.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/january-paycheque.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="tax-refund-calculator.html">Remboursement</a>
+        <a href="free-tools.html" class="active">Outils gratuits</a>
+        <a href="pro-features.html" class="cta">Essayer Pro</a>
+        <a href="../january-paycheque.html" class="lang" lang="en" hreflang="en-CA" aria-label="English">EN</a>
+        <a href="account.html" data-account-link>Connexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Paie de janvier, gratuit</span>
+      <h1>Pourquoi ma <em>paie de janvier</em> est-elle plus basse?</h1>
+      <p class="lead">Le RPC (ou le RRQ) et l'AE recommencent chaque janvier. Voyez combien ils prennent sur votre paie en 2027, et quand elle remonte.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="janForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="calendar"></i></span>Votre paie</h2>
+          <div class="fields">
+            <label>Salaire annuel <small>avant les retenues</small><div class="money"><input id="salary" inputmode="decimal" placeholder="90 000"></div></label>
+            <label>Province ou territoire<select id="province"></select></label>
+            <label>Fréquence de paie<select id="freq"><option value="52">Chaque semaine</option><option value="26" selected>Toutes les 2 semaines</option><option value="24">Deux fois par mois</option><option value="12">Une fois par mois</option></select></label>
+            <label>Régime de retraite, par paie <small>(facultatif, sur votre talon de paie)</small><div class="money"><input id="rpp" inputmode="decimal"></div></label>
+          </div>
+        </div>
+        <p class="muted privacy-line">Vos chiffres restent dans ce navigateur; nous ne les recevons pas. <a href="privacy.html">Confidentialité</a></p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <p id="janWarn" class="num-warn" role="status" hidden></p>
+        <div id="headline" class="headline empty"><span class="label">Entrez votre salaire annuel</span></div>
+        <dl id="breakdown" class="breakdown" hidden></dl>
+        <div id="back" hidden>
+          <div id="backTable">
+            <h3 class="jan-back">Quand votre paie remonte</h3>
+            <div class="table-scroll"><table class="rate-table fit"><thead><tr><th>Vers</th><th>Ce qui change</th><th>Votre paie</th></tr></thead><tbody id="backRows"></tbody></table></div>
+          </div>
+          <p id="backNote" class="muted small"></p>
+          <p id="yearNote"></p>
+        </div>
+        <p id="fine" class="muted small" hidden>Ceci est une estimation. Elle suppose le même emploi et le même salaire toute l'année en 2026 et en 2027, sans tenir compte d'un régime de retraite, d'assurances ou d'une prime.</p>
+      </section>
+    </div>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <details class="card" open><summary>Pourquoi ma paie baisse-t-elle en janvier?</summary><p>Le RPC et l'AE ont un maximum pour chaque année. Une fois ce maximum atteint, on ne les retient plus, et vos dernières paies de l'année sont plus élevées. Le 1er janvier, le compte repart à zéro et les retenues recommencent. Au Québec, c'est la même chose pour le RRQ, l'AE et le RQAP.</p></details>
+      <details class="card"><summary>Est-ce que je paie plus que l'an dernier?</summary><p>En général, à peine. Au Québec, le maximum pour le RRQ, l'AE et le RQAP est d'environ 6 409 $ en 2027, contre 6 234 $ en 2026. Hors Québec, le maximum pour le RPC et l'AE est d'environ 5 798 $, contre 5 770 $, et les gens qui gagnent moins que les limites paient un peu moins qu'avant.</p></details>
+      <details class="card"><summary>Quelles sont les limites de 2027?</summary><p>Au Québec, le RRQ est de 6,3 % de votre paie entre 3 500 $ et 76 700 $ (le RPC, ailleurs au Canada, est de 5,75 %). Une deuxième cotisation de 4 % s'applique de 76 700 $ à 87 400 $. L'AE est de 1,29 % de votre paie jusqu'à 70 800 $ au Québec, et de 1,64 % ailleurs. Si vous gagnez moins que ces montants, les retenues restent sur chaque paie toute l'année.</p></details>
+      <details class="card"><summary>Ma paie a baissé, mais je gagne moins que les limites. Pourquoi?</summary><p>Comparez les deux talons de paie ligne par ligne. Les raisons fréquentes : des primes d'assurance plus élevées, un nouveau montant pour le régime de retraite ou le REER collectif, une prime ou des heures supplémentaires en décembre, moins d'heures pendant les Fêtes, ou un formulaire TD1 ou TP-1015.3 qui a changé vos crédits d'impôt. Si une ligne semble fausse, demandez au service de la paie.</p></details>
+      <details class="card"><summary>J'ai changé d'emploi. Est-ce que ça recommence?</summary><p>Oui. Un nouvel employeur repart à zéro pour le RPC (ou le RRQ) et l'AE, même si vous aviez déjà atteint le maximum à votre dernier emploi. Vous récupérez le surplus dans votre déclaration.</p></details>
+      <p class="tools-more">Une augmentation en janvier? Voyez <a href="raise-calculator.html">combien vous en gardez</a>. Retient-on assez d'impôt sur votre paie? La <a href="paycheque-check.html">vérification de paie</a> vous le dit à partir d'un seul talon.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Des outils canadiens pour l'impôt et le budget.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Fait au Canada, pour les Canadiens</div></div>
+        <nav aria-label="Pied de page"><a href="free-tools.html">Outils gratuits</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">Notre méthode</a><a href="about.html">À propos et contact</a><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimation seulement, pas un conseil fiscal.</strong> NorthRefund est un site indépendant, sans lien avec l'Agence du revenu du Canada, Revenu Québec ou un gouvernement. Les montants sur votre talon dépendent du service de paie de votre employeur. Les chiffres du Québec sont approximatifs.</p>
+    </div>
+  </footer>
+
+  <script src="../js/ui.js?v=20270101c"></script>
+  <script src="../js/tax-data-2026.js?v=20270101c"></script>
+  <script src="../js/tax-data-2027.js?v=20270101c"></script>
+  <script src="../js/engine.js?v=20270101c"></script>
+  <script src="../js/january.js?v=20270101c"></script>
+  <script src="../js/config.js?v=20270101c"></script>
+  <script src="../js/holiday.js?v=20270101c"></script>
+  <script src="../js/sale.js?v=20270101c"></script>
+  <script src="../js/track.js?v=20270101c"></script>
+  <script src="../js/auth.js?v=20270101c"></script>
+</body>
+</html>

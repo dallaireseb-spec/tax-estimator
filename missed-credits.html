@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missed Tax Credits Check: What Can You Still Claim? | NorthRefund</title>
+  <meta name="description" content="Free Canadian check for missed tax credits and benefits. Tick what applies to you, see what it's worth, and learn how to claim it for up to 10 past years.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Did you miss any tax credits? Free check">
+  <meta property="og:description" content="Free Canadian check for missed tax credits and benefits. Tick what applies to you, see what it's worth, and learn how to claim it for up to 10 past years.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/missed-credits.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Missed credits check", "url": "https://northrefund.ca/missed-credits.html", "inLanguage": "en-CA", "description": "Free Canadian check for missed tax credits and benefits. Tick what applies to you, see what it's worth, and learn how to claim it for up to 10 past years.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/missed-credits.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/missed-credits.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/missed-credits.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html" class="active">Free tools</a>
+        <a href="pro-features.html" class="cta">Try Pro</a>
+        <a href="fr/missed-credits.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Free missed credits check</span>
+      <h1>Did you miss any <em>tax credits</em>?</h1>
+      <p class="lead">Tick what applies to you. See what it's worth, and how to get it back for up to 10 past years.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="missForm" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="users"></i></span>About you</h2>
+          <div class="fields two">
+            <label>Province or territory <small>where you live on Dec 31</small><select id="province"></select></label>
+            <label>Your income for the year <small>before tax</small><div class="money"><input id="income" inputmode="decimal" placeholder="60,000"></div></label>
+            <label>Children under 6<input id="kids6" type="number" min="0" max="12" value="0"></label>
+            <label>Children 6 to 17<input id="kids17" type="number" min="0" max="12" value="0"></label>
+          </div>
+          <div class="finder">
+            <label class="q"><input type="checkbox" id="couple"> I'm married or have a common-law partner</label>
+            <label class="sub" id="partnerBox" hidden>Their income for the year<div class="money"><input id="partnerIncome" inputmode="decimal" placeholder="0"></div></label>
+            <label class="q"><input type="checkbox" id="age65"> I'm 65 or older</label>
+            <label class="q"><input type="checkbox" id="pension"> Most of my income is from a private pension or RRIF</label>
+          </div>
+        </div>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic green"><i data-icon="family"></i></span>Family</summary>
+          <div class="finder">
+            <label class="q" data-kids hidden><input type="checkbox" id="care"> I paid for child care <small>daycare, day camp, babysitter</small></label>
+            <label class="sub" data-sub="care" hidden>Paid in the year<div class="money"><input id="careAmt" inputmode="decimal"></div></label>
+            <label class="q" data-kids hidden><input type="checkbox" id="childDtc"> My child has an approved Disability Tax Credit</label>
+            <label class="q"><input type="checkbox" id="relative"> I support an adult relative with a physical or mental impairment</label>
+            <label class="q" id="aloneBox" hidden><input type="checkbox" id="alone"> I lived alone, or only with my children under 18, all year <small>Quebec credit</small></label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic "><i data-icon="shield"></i></span>Health</summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" id="medical"> I paid for dental, glasses, prescriptions, therapy or health insurance</label>
+            <label class="sub" data-sub="medical" hidden>Paid in the year, for you, your partner and children<div class="money"><input id="medicalAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="limits"> A health condition limits my daily life, or takes a lot of care <small>more than a year</small></label>
+            <label class="q"><input type="checkbox" id="dtc"> I have an approved Disability Tax Credit (T2201)</label>
+            <label class="q"><input type="checkbox" id="noDental"> I have no dental insurance</label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic blue"><i data-icon="briefcase"></i></span>Work and school</summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" id="loan"> I pay interest on a government student loan</label>
+            <label class="sub" data-sub="loan" hidden>Interest paid in the year<div class="money"><input id="loanAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="tuition"> I paid tuition <small>post-secondary, T2202</small></label>
+            <label class="sub" data-sub="tuition" hidden>Tuition for the year<div class="money"><input id="tuitionAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="moving"> I moved 40 km or more for work or school</label>
+            <label class="sub" data-sub="moving" hidden>Moving costs<div class="money"><input id="movingAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="office"> My employer requires me to work from home <small>signed form T2200</small></label>
+            <label class="sub" data-sub="office" hidden>Home office costs<div class="money"><input id="officeAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="dues"> I paid union or professional dues</label>
+            <label class="sub" data-sub="dues" hidden>Paid in the year<div class="money"><input id="duesAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="teacher"> I'm a teacher or early childhood educator and bought supplies</label>
+            <label class="sub" data-sub="teacher" hidden>Paid in the year<div class="money"><input id="teacherAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="volunteer"> I did 200+ hours as a volunteer firefighter or search-and-rescue volunteer</label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic amber"><i data-icon="home"></i></span>Home and giving</summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" id="home"> I bought my first home</label>
+            <label class="q" id="rentBox" hidden><input type="checkbox" id="rent"> I rented my home for at least 6 months</label>
+            <label class="q"><input type="checkbox" id="access"> I made my home safer for someone 65 or older or with a disability</label>
+            <label class="sub" data-sub="access" hidden>Cost of the work<div class="money"><input id="accessAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="north"> I live in the North or a remote area</label>
+            <label class="q"><input type="checkbox" id="donations"> I gave to registered charities</label>
+            <label class="sub" data-sub="donations" hidden>Total donations<div class="money"><input id="donationsAmt" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" id="unfiled"> I skipped filing in one or more past years</label>
+          </div>
+        </details>
+
+        <p class="muted privacy-line">Your numbers stay in this browser; we don't receive them. <a href="privacy.html">Privacy</a></p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <div id="headline" class="headline empty"><span class="label">Enter your income to see what to look for</span></div>
+        <div id="missOut" class="miss" hidden></div>
+        <p class="muted small">These are estimates to help you know what to look for. The CRA or Revenu Québec decides what you get.</p>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="cta-band">
+        <div><h3>Want your whole refund, with the credits you found?</h3><p>Add them to the full estimator. It's free.</p></div>
+        <a class="btn light" href="pro.html">Open the full estimator</a>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <p class="tools-more">Want the full story? Read our guide: <a href="claim-missed-tax-credits.html">How to claim credits you missed</a>.</p>
+      <details class="card"><summary>How far back can I claim?</summary><p>You can ask the CRA to change a return from any of the 10 previous calendar years. Wait for your notice of assessment first. A few credits have a shorter limit, and we say so beside them.</p></details>
+      <details class="card"><summary>How do I know if I already claimed it?</summary><p>Look at the line number on your return, or in your CRA account under Tax returns. If the line is blank, it wasn't claimed.</p></details>
+      <details class="card"><summary>Will asking for a change get me audited?</summary><p>Not by itself. The CRA handles these requests every day, but it may ask for receipts. Only claim what you can show.</p></details>
+      <details class="card"><summary>Is every credit in here?</summary><p>No. We picked the ones people often miss. Provinces have smaller credits of their own, and some rules have exceptions we don't ask about. <a href="how-we-calculate.html">See how we calculate</a></p></details>
+    </section>
+
+    <section class="section">
+      <h2 class="big">More free tools</h2>
+      <div class="features three">
+        <a class="feature tool" href="paycheque-check.html"><span class="badge-ic green"><i data-icon="wallet"></i></span><h3>Paycheque check</h3><p>See from one pay stub if you'll owe tax in April.</p></a>
+        <a class="feature tool" href="budget-calculator.html"><span class="badge-ic green"><i data-icon="piggy"></i></span><h3>Budget calculator</h3><p>Turn your salary into a monthly plan.</p></a>
+        <a class="feature tool" href="us-package-cost.html"><span class="badge-ic blue"><i data-icon="box"></i></span><h3>US package cost</h3><p>Duty, counter-tariff, tax and courier fee, before you order.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government. The paycheque check assumes your pay stays the same for the rest of the year. It covers up to two jobs, side income and the credits listed on this page, not every credit or benefit. Quebec figures are approximate. Check your actual return or a tax professional before you make decisions.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/tax-data-2027.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/missed.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+</body>
+</html>

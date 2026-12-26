@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ontario Tax Brackets 2026: Rates and Calculator</title>
+  <meta name="description" content="Ontario tax brackets and rates for 2026 (5.05% to 13.16%), combined federal and Ontario marginal rates, and a free calculator for your take-home pay.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:title" content="Ontario Tax Brackets 2026: Rates and Calculator">
+  <meta property="og:description" content="Ontario tax brackets and rates for 2026 (5.05% to 13.16%), combined federal and Ontario marginal rates, and a free calculator for your take-home pay.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/income-tax-ontario.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Ontario Tax Brackets 2026: Rates and Calculator", "url": "https://northrefund.ca/income-tax-ontario.html", "description": "Ontario tax brackets and rates for 2026 (5.05% to 13.16%), combined federal and Ontario marginal rates, and a free calculator for your take-home pay.", "inLanguage": "en-CA"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the 2026 Ontario tax brackets?", "acceptedAnswer": {"@type": "Answer", "text": "Ontario taxes 2026 income at rates from 5.05% to 13.16%, on top of federal tax (14% to 33%). The province's basic personal amount is $12,989."}}, {"@type": "Question", "name": "What is the highest tax rate in Ontario?", "acceptedAnswer": {"@type": "Answer", "text": "53.53% in 2026, counting federal and provincial income tax. It applies only to taxable income over $258,482."}}, {"@type": "Question", "name": "How much tax do you pay on $60,000 in Ontario?", "acceptedAnswer": {"@type": "Answer", "text": "About $8,320 of income tax in 2026 ($5,338 federal and $2,982 Ontario), plus $3,362 CPP and $978 EI. Take-home pay is about $47,340."}}, {"@type": "Question", "name": "What is the marginal tax rate on $100,000 in Ontario?", "acceptedAnswer": {"@type": "Answer", "text": "About 31.5% in 2026, counting federal and Ontario income tax. The average rate is about 20%."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NorthRefund", "item": "https://northrefund.ca/"}, {"@type": "ListItem", "position": 2, "name": "2026 tax brackets", "item": "https://northrefund.ca/tax-brackets-2026.html"}, {"@type": "ListItem", "position": 3, "name": "Ontario", "item": "https://northrefund.ca/income-tax-ontario.html"}]}]}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/income-tax-ontario.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/income-tax-ontario.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/income-tax-ontario.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html">Free tools</a>
+        <a href="pro-features.html" class="cta">Pro</a>
+        <a href="fr/income-tax-ontario.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero compact">
+    <div class="wrap">
+      <span class="eyebrow"><i data-icon="map"></i>2026 tax year</span>
+      <h1>Ontario tax brackets and rates <em>2026</em></h1>
+      <p class="lead">Ontario taxes income at <strong>5.05% to 13.16%</strong> in 2026. With federal tax, your combined rate runs from 19.05% to 53.53%. The first $12,989 is free of provincial tax.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <form class="card prov-calc" id="provCalc" data-prov="ON" autocomplete="off">
+      <h2>Ontario tax calculator 2026</h2>
+      <div class="pc-in"><label for="pcSalary">Your yearly salary, before tax</label><div class="money"><input id="pcSalary" inputmode="decimal" value="60,000"></div></div>
+      <div class="pc-out" aria-live="polite"><div class="pc-main"><span>Take-home pay</span><b data-out="take">$47,340</b><small><span data-out="month">$3,945</span> a month</small></div>
+        <dl><dt>Income tax</dt><dd data-out="tax">$8,320</dd><dt>Average tax rate</dt><dd data-out="avg">13.9%</dd><dt>Marginal tax rate</dt><dd data-out="marg">28.1%</dd></dl></div>
+      <p class="muted small">One job, basic credits only, after CPP and EI. Have your T4? <a data-full href="tax-refund-calculator.html#prov=ON&amp;income=60000">See your refund for free</a>.</p>
+    </form>
+
+    <article class="card legal">
+      <h2>2026 Ontario tax brackets</h2>
+      <p>Ontario tax is charged on top of federal tax. Each rate applies only to the part of your taxable income inside that bracket.</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Ontario rate</th></tr></thead><tbody>
+<tr><td>Up to $53,891</td><td>5.05%</td></tr>
+<tr><td>$53,891 to $107,785</td><td>9.15%</td></tr>
+<tr><td>$107,785 to $150,000</td><td>11.16%</td></tr>
+<tr><td>$150,000 to $220,000</td><td>12.16%</td></tr>
+<tr><td>Over $220,000</td><td>13.16%</td></tr>
+</tbody></table>
+      <p>The Ontario <strong>basic personal amount</strong> for 2026 is <strong>$12,989</strong>: roughly the first $12,989 of income is tax-free provincially.</p>
+
+      <h2>Federal and Ontario tax together</h2>
+      <p>This is the rate on your next dollar: the federal rate plus the Ontario rate.</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Combined marginal rate</th></tr></thead><tbody>
+<tr><td>Up to $53,891</td><td>19.05%</td></tr>
+<tr><td>$53,891 to $58,523</td><td>23.15%</td></tr>
+<tr><td>$58,523 to $94,901</td><td>29.65%</td></tr>
+<tr><td>$94,901 to $107,785</td><td>31.48%</td></tr>
+<tr><td>$107,785 to $111,810</td><td>33.89%</td></tr>
+<tr><td>$111,810 to $117,045</td><td>37.91%</td></tr>
+<tr><td>$117,045 to $150,000</td><td>43.41%</td></tr>
+<tr><td>$150,000 to $181,440</td><td>44.97%</td></tr>
+<tr><td>$181,440 to $220,000</td><td>48.26%</td></tr>
+<tr><td>$220,000 to $258,482</td><td>49.82%</td></tr>
+<tr><td>Over $258,482</td><td>53.53%</td></tr>
+</tbody></table>
+      <p class="muted small">For salary, interest and other ordinary income. Above $181,440 the rate includes the shrinking basic personal amount. The Ontario surtax is counted for someone with only the basic credits. The Ontario Health Premium and the Ontario tax reduction aren't. Low-income reductions, CPP and EI aren't included. On a salary under about $85,000 the calculator above shows a slightly lower rate, because paying more CPP and EI also lowers your tax a little.</p>
+
+      <h2>What's different in Ontario</h2><ul><li>Ontario adds a <strong>surtax</strong>: 20% of Ontario tax above $5,818, plus another 36% of Ontario tax above $7,446.</li><li>The <strong>Ontario Health Premium</strong> adds up to $900 a year once taxable income passes $20,000.</li><li>Lower incomes get the <strong>Ontario tax reduction</strong>, which can cut Ontario tax to zero.</li></ul>
+
+      <h2>How much you'd take home</h2>
+      <p>Estimates for one Ontario employee with only a T4 salary and the basic credits. Everything except the 2027 column is for 2026, and rates are income tax only.</p>
+      <div class="table-scroll"><table class="rate-table wide pin"><thead><tr><th>Salary</th><th>Take-home</th><th>Take-home 2027</th><th>Federal tax</th><th>Ontario tax</th><th>CPP</th><th>EI</th><th>Average rate</th><th>Marginal rate</th></tr></thead><tbody>
+<tr><td>$40,000</td><td><strong>$33,332</strong></td><td>$33,467</td><td>$2,691</td><td>$1,153</td><td>$2,172</td><td>$652</td><td>9.6%</td><td>22.6%</td></tr>
+<tr><td>$60,000</td><td><strong>$47,340</strong></td><td>$47,611</td><td>$5,338</td><td>$2,982</td><td>$3,362</td><td>$978</td><td>13.9%</td><td>28.1%</td></tr>
+<tr><td>$80,000</td><td><strong>$60,303</strong></td><td>$60,575</td><td>$9,243</td><td>$4,885</td><td>$4,446</td><td>$1,123</td><td>17.7%</td><td>28.5%</td></tr>
+<tr><td>$100,000</td><td><strong>$74,206</strong></td><td>$74,437</td><td>$13,302</td><td>$6,723</td><td>$4,646</td><td>$1,123</td><td>20%</td><td>31.5%</td></tr>
+<tr><td>$150,000</td><td><strong>$104,320</strong></td><td>$104,882</td><td>$25,302</td><td>$14,608</td><td>$4,646</td><td>$1,123</td><td>26.6%</td><td>43.4%</td></tr>
+</tbody></table></div>
+      <p>On a $60,000 salary, take-home pay in Ontario is about <strong>$47,340</strong>, the 5th highest of the 13 provinces and territories. That's $545 less than in Yukon, the highest, and $2,614 more than in Nova Scotia, the lowest.</p>
+      <p><a href="tax-refund-calculator.html#prov=ON">Put in your own T4 numbers</a> to see your refund or balance owing. It's free, and the numbers you type stay in your browser.</p>
+
+      <h2>What changes in Ontario for 2027</h2>
+      <ul>
+        <li>The lowest bracket ends at $55,023, up from $53,891. The $150,000 and $220,000 limits won't change.</li>
+        <li>The basic personal amount goes from $12,989 to $13,261.</li>
+        <li>On a $60,000 salary you'd take home about $47,611, or $271 more than in 2026, counting the federal changes.</li>
+      </ul>
+      <p><a href="tax-brackets-2027.html#on">See all the 2027 Ontario brackets</a> or <a href="tax-refund-calculator.html#prov=ON&amp;year=2027">estimate your 2027 pay</a>.</p>
+
+      <h2>2026 federal tax brackets</h2>
+      <p>Everyone in Canada also pays federal tax. The federal basic personal amount is $16,452 (less above $181,440).</p>
+      <table class="rate-table"><thead><tr><th>2026 taxable income</th><th>Federal rate</th></tr></thead><tbody>
+<tr><td>Up to $58,523</td><td>14%</td></tr>
+<tr><td>$58,523 to $117,045</td><td>20.5%</td></tr>
+<tr><td>$117,045 to $181,440</td><td>26%</td></tr>
+<tr><td>$181,440 to $258,482</td><td>29%</td></tr>
+<tr><td>Over $258,482</td><td>33%</td></tr>
+</tbody></table>
+
+      <h2>Questions</h2>
+      <h3>What are the 2026 Ontario tax brackets?</h3><p>Ontario taxes 2026 income at rates from 5.05% to 13.16%, on top of federal tax (14% to 33%). The province&#x27;s basic personal amount is $12,989.</p><h3>What is the highest tax rate in Ontario?</h3><p>53.53% in 2026, counting federal and provincial income tax. It applies only to taxable income over $258,482.</p><h3>How much tax do you pay on $60,000 in Ontario?</h3><p>About $8,320 of income tax in 2026 ($5,338 federal and $2,982 Ontario), plus $3,362 CPP and $978 EI. Take-home pay is about $47,340.</p><h3>What is the marginal tax rate on $100,000 in Ontario?</h3><p>About 31.5% in 2026, counting federal and Ontario income tax. The average rate is about 20%.</p>
+
+      <h2>Make the most of your pay</h2>
+      <ul>
+        <li>Plan your month: the <a href="budget-calculator.html#prov=ON">free budget calculator</a> starts from your salary.</li>
+        <li>Not sure your employer takes off enough tax? The <a href="paycheque-check.html">paycheque check</a> tells you from one pay stub.</li>
+        <li>Extra income on the side? See <a href="freelance-tax-calculator.html">how much freelance tax to set aside</a>.</li>
+        <li>You may have <a href="missed-credits.html">missed tax credits</a> you can still claim, for up to 10 past years.</li>
+      </ul>
+
+      <h2>Take-home pay by salary in Ontario</h2>
+      <p class="prov-links"><a href="30000-after-tax-ontario.html">$30,000</a><a href="40000-after-tax-ontario.html">$40,000</a><a href="50000-after-tax-ontario.html">$50,000</a><a href="60000-after-tax-ontario.html">$60,000</a><a href="70000-after-tax-ontario.html">$70,000</a><a href="80000-after-tax-ontario.html">$80,000</a><a href="90000-after-tax-ontario.html">$90,000</a><a href="100000-after-tax-ontario.html">$100,000</a><a href="120000-after-tax-ontario.html">$120,000</a><a href="150000-after-tax-ontario.html">$150,000</a><a href="salary-after-tax.html">All salaries</a></p>
+
+      <h2>Other provinces and territories</h2>
+      <p class="prov-links"><a href="income-tax-alberta.html">Alberta</a><a href="income-tax-british-columbia.html">British Columbia</a><a href="income-tax-manitoba.html">Manitoba</a><a href="income-tax-new-brunswick.html">New Brunswick</a><a href="income-tax-newfoundland-labrador.html">Newfoundland and Labrador</a><a href="income-tax-northwest-territories.html">Northwest Territories</a><a href="income-tax-nova-scotia.html">Nova Scotia</a><a href="income-tax-nunavut.html">Nunavut</a><a href="income-tax-pei.html">Prince Edward Island</a><a href="income-tax-quebec.html">Quebec</a><a href="income-tax-saskatchewan.html">Saskatchewan</a><a href="income-tax-yukon.html">Yukon</a></p>
+      <p class="muted small">Source: Canada Revenue Agency 2026 rates, indexation and payroll figures. Estimates only; your actual tax depends on your whole return.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/prov-calc.js?v=20270101c"></script>
+</body>
+</html>

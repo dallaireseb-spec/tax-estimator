@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 Canadian Tax Refund Calculator | NorthRefund</title>
+  <meta name="description" content="Free 2026 Canadian income tax calculator. Enter your T4 to see your refund or balance owing, take-home pay and tax rates for any province.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Will you get a tax refund? Free 2026 Canadian tax estimator">
+  <meta property="og:description" content="See your 2026 refund or balance owing, take-home pay and tax rates for every province and territory. Free, private, no sign-up.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/tax-refund-calculator.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Canadian Tax Refund Calculator", "url": "https://northrefund.ca/tax-refund-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-CA", "description": "Free 2026 Canadian income tax calculator. Enter your T4 to see your refund or balance owing, take-home pay and tax rates for any province.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is my 2026 refund worked out?", "acceptedAnswer": {"@type": "Answer", "text": "We take your employment income, subtract your workplace pension and RRSP contributions and the deductible part of your CPP or QPP, and apply the 2026 federal and provincial brackets. Then we take off the basic credits, including the ones for CPP and EI. That gives your income tax. We compare it with the income tax already deducted on your T4 (box 22): if more was deducted, the difference is your refund. CPP and EI premiums are shown separately and aren't added to your tax."}}, {"@type": "Question", "name": "Is it accurate?", "acceptedAnswer": {"@type": "Answer", "text": "For a T4 employee with no other income or credits, it should land close to your actual return. It's an estimate: credits, deductions and other income change the result, and the full estimator covers many of those for free. Always check your real return."}}, {"@type": "Question", "name": "Do I need to sign up?", "acceptedAnswer": {"@type": "Answer", "text": "No. The free estimate runs in your browser and the numbers you type aren't sent to us. An account is only needed to save your work across devices or to buy Pro."}}, {"@type": "Question", "name": "Does it work for Quebec?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with Quebec's own tax brackets, QPP and QPIP. Pro also includes Quebec's own credits, such as age, living alone, medical and tuition. Of its refundable credits, only the one for child care is included."}}]}]}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/tax-refund-calculator.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/tax-refund-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/tax-refund-calculator.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html" class="active">Tax refund</a>
+        <a href="free-tools.html">Free tools</a>
+        <a href="pro-features.html" class="cta">Try Pro</a>
+        <a href="fr/tax-refund-calculator.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero home">
+    <div class="wrap">
+      <h1>Will you get a <em>tax refund</em> this year?</h1>
+      <p class="lead">Enter two numbers from your T4 and see your refund, take-home pay and tax rates in seconds.</p>
+      <ul class="trust"><li>Free, no sign-up</li><li>Runs in your browser</li><li>All 13 provinces and territories</li></ul>
+      <nav class="quick" aria-label="Free tools"><a href="paycheque-check.html"><i data-icon="wallet"></i>Paycheque check</a><a href="missed-credits.html"><i data-icon="search"></i>Missed credits</a><a href="us-package-cost.html"><i data-icon="box"></i>US package cost</a></nav>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="form" class="card" autocomplete="off">
+        <h2 class="card-title"><span class="badge-ic"><i data-icon="receipt"></i></span>Your T4 slip</h2>
+        <div id="yearSeg" class="seg year-seg" role="group" aria-label="Tax year">
+          <button type="button" data-year="2026" aria-pressed="true">2026</button>
+          <button type="button" data-year="2027" aria-pressed="false">2027</button>
+        </div>
+        <p id="yearNote" class="muted small year-note" hidden>2027 is the return you'll file in spring 2028. These are the rates published in December 2026, and a spring budget could still change them. Pro and the full estimator use 2026. <a href="tax-brackets-2027.html">See the 2027 brackets</a></p>
+        <div class="t4-read" data-t4="home">
+          <button type="button" class="btn"><i data-icon="file"></i>Fill in from a T4 PDF</button>
+          <small>Read on your device, never uploaded.</small>
+          <input type="file" accept="application/pdf,.pdf" multiple hidden aria-label="T4 PDF">
+          <div class="t4-out" role="status" aria-live="polite" hidden></div>
+        </div>
+        <label>Province or territory <small id="provHint">where you lived on Dec 31</small>
+          <select id="province"></select>
+        </label>
+        <label>Employment income <small id="incomeHint">(whole year, T4 box 14)</small>
+          <div class="money"><input id="income" inputmode="decimal" placeholder="60,000"></div>
+        </label>
+        <label>Income tax deducted <small id="withheldHint">(T4 box 22)</small>
+          <div class="money"><input id="withheld" inputmode="decimal" placeholder="9,000"></div>
+        </label>
+        <details class="more" id="more">
+        <summary>Add pension or RRSP <small>if you have any</small></summary>
+        <label>Workplace pension contributions <small id="rppHint">(optional, T4 box 20)</small>
+          <div class="money"><input id="rpp" inputmode="decimal" placeholder="0"></div>
+        </label>
+        <label>RRSP contributions you'll deduct <small>(optional)</small>
+          <div class="money"><input id="rrsp" inputmode="decimal" placeholder="0"></div>
+        </label>
+        </details>
+        <p class="muted privacy-line">Your numbers stay in this browser; we don't receive them. If you create an account to save your work, it's stored on servers in the United States. <a href="privacy.html">Privacy</a></p>
+      </form>
+
+      <section class="card result" aria-live="polite">
+        <div id="headline" class="headline empty">
+          <span class="label">Enter your income to see your estimate</span>
+        </div>
+
+        <p id="resultNote" class="year-compare" hidden></p>
+        <p id="yearCompare" class="year-compare" hidden></p>
+        <div id="moneyChart" class="money-chart" hidden></div>
+        <dl id="breakdown" class="breakdown" hidden></dl>
+
+        <div id="rates" class="rates" hidden>
+          <div><span id="avgRate">–</span><small>average tax rate</small></div>
+          <div><span id="margRate">–</span><small>marginal tax rate</small></div>
+        </div>
+        <details id="mathBox" class="more" hidden><summary>Show the math <small>every step, with form line numbers</small></summary>
+          <div class="math"></div>
+          <p class="muted small">Line numbers are from the 2025 tax forms, the latest published (form TP-1 for Quebec tax). <a href="how-we-calculate.html">See our sources and what we leave out</a></p>
+        </details>
+
+        <div id="rrspBox" class="rrsp" hidden>
+          <h2><i data-icon="piggy"></i>RRSP preview</h2>
+          <input id="rrspSlider" type="range" min="0" max="20000" step="500" value="5000" aria-label="RRSP contribution">
+          <p>Contributing <strong id="rrspAmt">$5,000</strong> saves about <strong id="rrspSave">$0</strong> in tax.</p>
+          <p class="muted small">You can only deduct up to your RRSP room, shown on your Notice of Assessment.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2 class="big">More free tools</h2>
+      <div class="features three tools-row">
+        <a class="feature tool" href="paycheque-check.html"><span class="badge-ic green"><i data-icon="wallet"></i></span><h3>Paycheque check</h3><p>See from one pay stub if you'll owe tax in April.</p></a>
+        <a class="feature tool" href="missed-credits.html"><span class="badge-ic amber"><i data-icon="search"></i></span><h3>Missed credits check</h3><p>Find credits you never claimed, up to 10 years back.</p></a>
+        <a class="feature tool" href="us-package-cost.html"><span class="badge-ic blue"><i data-icon="box"></i></span><h3>US package cost</h3><p>Duty, counter-tariff, tax and courier fee, before you order.</p></a>
+      </div>
+      <p class="tools-more">Freelancing? See <a href="freelance-tax-calculator.html">how much tax to set aside</a> from each payment. Planning your month? Try the <a href="budget-calculator.html">free budget calculator</a>.</p>
+      <h2 class="big">More than one T4?</h2>
+      <p class="sub-lead">Side income, investments, a rental, a pension? The <a href="pro.html">full estimator</a> covers them for free.</p>
+      <div class="features two">
+        <a class="feature tool" href="pro.html"><span class="badge-ic blue"><i data-icon="briefcase"></i></span><h3>Full estimator <span class="tier free">Free + Pro tools</span></h3><p>Self-employment, dividends, capital gains, rental, pension and EI, plus a checklist of common credits.</p></a>
+        <a class="feature tool" href="pro-features.html"><span class="badge-ic"><i data-icon="piggy"></i></span><h3>Planning tools <span class="tier">Pro</span></h3><p>RRSP and FHSA planner, benefits estimate, what-ifs and a PDF report.</p></a>
+      </div>
+      <div class="cta-band">
+        <div><h3>Pro for the 2026 tax year</h3><p>One payment covers your 2026 taxes. Nothing renews by itself, and later years are sold separately.</p></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px">
+          <span class="price"><span data-price="pro">$9.99</span> <small>once</small></span>
+          <a class="btn light" href="pro-features.html">See what Pro includes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <details class="card"><summary>How is my 2026 refund worked out?</summary><p>We take your employment income, subtract your workplace pension and RRSP contributions and the deductible part of your CPP or QPP, and apply the 2026 federal and provincial brackets. Then we take off the basic credits, including the ones for CPP and EI. That gives your income tax. We compare it with the income tax already deducted on your T4 (box 22): if more was deducted, the difference is your refund. CPP and EI premiums are shown separately and aren't added to your tax. <a href="how-we-calculate.html">See the method, a worked example and our sources</a></p></details>
+      <details class="card"><summary>Is it accurate?</summary><p>For a T4 employee with no other income or credits, it should land close to your actual return. It's an estimate: credits, deductions and other income change the result, and the full estimator covers many of those for free. Always check your real return.</p></details>
+      <details class="card"><summary>Do I need to sign up?</summary><p>No. The free estimate runs in your browser and the numbers you type aren't sent to us. An account is only needed to save your work across devices or to buy Pro.</p></details>
+      <details class="card"><summary>Does it work for Quebec?</summary><p>Yes, with Quebec's own tax brackets, QPP and QPIP. Pro also includes Quebec's own credits, such as age, living alone, medical and tuition. Of its refundable credits, only the one for child care is included.</p></details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government. Covers employment income with the basic personal amount, CPP/QPP, EI, the Canada employment amount and main provincial adjustments (Ontario surtax, health premium and tax reduction; BC tax reduction). It does not include other credits, deductions or benefits. Quebec figures are approximate. Check your actual return or a tax professional before you make decisions.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/tax-data-2027.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/math.js?v=20270101c"></script>
+  <script src="js/app.js?v=20270101c"></script>
+  <script src="js/t4-reader.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+</body>
+</html>

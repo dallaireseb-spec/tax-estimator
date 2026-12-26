@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pro Tax Estimator 2026: Income, Credits &amp; RRSP | NorthRefund</title>
+  <meta name="description" content="Pro 2026 tax estimator for Canada: the common income types, a credit finder, RRSP and FHSA planner, benefits, and military and federal pay by rank.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Pro tax estimator 2026: the common income types, credit finder, RRSP & FHSA planner">
+  <meta property="og:description" content="Self-employment, investments, rental and pension income, plus a credit finder and RRSP/FHSA planner for the 2026 Canadian tax year.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/pro.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <script src="js/theme.js?v=20270101c"></script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/pro.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/pro.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/pro.html">
+</head>
+<body data-plan="pro">
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <span class="tag">Pro preview</span>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html">Free tools</a>
+        <a href="pro-features.html" class="cta">Pro</a>
+        <a href="fr/pro.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero compact">
+    <div class="wrap">
+      <span class="eyebrow"><i data-icon="sparkles"></i>Full estimator · 2026 tax year</span>
+      <h1>Your <em>full</em> 2026 tax picture</h1>
+      <p class="lead">Fill in only what applies. The common income types and the credit finder are free; Pro adds the planning tools. Your answers stay in this browser unless you sign in to save them to your account.</p>
+      <p class="lead">In the Forces, the RCMP or the public service? <a href="#military">Fill in your year from your rank or salary</a>.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="form" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="map"></i></span>Where you lived on Dec 31</h2>
+          <label style="margin:0">Province or territory
+            <select id="province"></select>
+          </label>
+          <div class="t4-read" data-t4="pro">
+            <button type="button" class="btn"><i data-icon="file"></i>Fill in from a T4 PDF</button>
+            <small>Read on your device, never uploaded.</small>
+            <input type="file" accept="application/pdf,.pdf" multiple hidden aria-label="T4 PDF">
+            <div class="t4-out" role="status" aria-live="polite" hidden></div>
+          </div>
+        </div>
+
+        <details class="card group" id="military">
+          <summary><span class="badge-ic amber"><i data-icon="shield"></i></span>Military and federal pay <span class="pro-chip">Pro</span></summary>
+          <p class="muted small">For the Forces, the RCMP and the federal public service. Pick your rank or type your salary, and we fill in your pay, pension and tax for the whole year.</p>
+          <div id="milBox">
+            <div class="fields">
+              <label>You work for <small>public service: when your pension plan started</small><select id="milPlan"><option value="1">Canadian Armed Forces, full-time</option><option value="2">RCMP</option><option value="3">Public service, before 2013</option><option value="4">Public service, 2013 or later</option></select></label>
+              <label id="milRankBox">Rank<select id="milRank"></select></label>
+              <label id="milTradeBox">Trade group or pay level<select id="milTrade"></select></label>
+              <label id="milStepBox">Pay increment <small>monthly pay</small><select id="milStep"></select></label>
+              <label id="milSalaryBox" hidden>Yearly salary <small>before deductions</small><div class="money"><input id="milSalary" inputmode="decimal"></div></label>
+              <label id="milServiceBox">Years of service <small>for Military Service Pay</small><select id="milService"><option value="0">Less than 5</option><option value="1">5 to 10</option><option value="2">11 to 15</option><option value="3">16 to 20</option><option value="4">21 or more</option></select></label>
+              <label>Taxable allowances, each month <small>(optional, from your pay statement)</small><div class="money"><input id="milAllow" inputmode="decimal"></div></label>
+              <label>Where you work or are posted<select id="milWork"><option value="">Same as where I live</option></select></label>
+              <label id="milMonthsBox">Months deployed this year <small>named operations outside Canada</small><input id="milMonths" inputmode="decimal"></label>
+              <label id="milExtraBox" hidden>Extra taxable allowances, each month <small>paid only while deployed</small><div class="money"><input id="milExtra" inputmode="decimal"></div></label>
+              <label>How should we count your pay?<select id="milWay"><option value="0">My pay is the same all year</option><option value="1">I'll type in numbers from my pay statement</option></select></label>
+            </div>
+            <div id="milSheet" hidden>
+              <p class="muted small">Open your latest statement yourself and type in its Year to Date amounts. There's no file to send us, and we never need its password.</p>
+              <div class="fields">
+                <label id="milMonthBox">Month on the statement <small>mid or end of month, both work</small><select id="milMonth"></select></label>
+                <label id="milLastBox">Last month you'll be paid this year<select id="milLast"></select></label>
+                <label id="milLeftBox" hidden>Pays left this year, after this one<input id="milLeft" inputmode="numeric"></label>
+                <label>Regular pay<div class="money"><input id="milYPay" inputmode="decimal"></div></label>
+                <label>Taxable allowances <small>(optional)</small><div class="money"><input id="milYAllow" inputmode="decimal"></div></label>
+                <label>Income tax <small>federal and provincial together</small><div class="money"><input id="milYTax" inputmode="decimal"></div></label>
+                <label>Pension <small>called superannuation</small><div class="money"><input id="milYRpp" inputmode="decimal"></div></label>
+                <label>CPP or QPP <small>(optional)</small><div class="money"><input id="milYCpp" inputmode="decimal"></div></label>
+              </div>
+            </div>
+            <div id="milOut" aria-live="polite"></div>
+            <button type="button" class="btn primary" id="milUse">Use these numbers</button>
+            <p id="milDone" class="msg ok" role="status" hidden>Filled in. Your estimate now uses these numbers. Add kids, RRSP and credits below.</p>
+            <p class="muted small">Forces pay is by rank as of April 1, 2025, the newest published rates. Part-time Reserve pay isn't covered. Add severance and refunded pension contributions in the section below. <a href="https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/pay/regular.html" rel="noopener">See the Regular Force pay rates</a></p>
+          </div>
+          <p class="mil-pitch">This section is part of Pro. <a href="#unlockCard">See what you get</a></p>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic blue"><i data-icon="briefcase"></i></span>Income</summary>
+          <div class="fields">
+            <label>Employment <small>T4 box 14</small><div class="money"><input data-k="income.employment" inputmode="decimal"></div></label>
+            <label>Self-employment, net <small>T2125 profit</small><div class="money"><input data-k="income.selfEmployment" inputmode="decimal"></div></label>
+            <label>Interest &amp; other investment <small>T5 box 13</small><div class="money"><input data-k="income.interest" inputmode="decimal"></div></label>
+            <label>Pension &amp; RRIF <small>T4A box 16, T4RIF</small><div class="money"><input data-k="income.pension" inputmode="decimal"></div></label>
+          </div>
+          <details class="more" id="moreIncome">
+          <summary>Add other income <small>dividends, capital gains, rental, CPP, OAS, EI</small></summary>
+          <div class="fields">
+            <label>Eligible dividends <small>actual amount, T5 box 24</small><div class="money"><input data-k="income.eligibleDividends" inputmode="decimal"></div></label>
+            <label>Other dividends <small>actual amount, T5 box 10</small><div class="money"><input data-k="income.nonEligibleDividends" inputmode="decimal"></div></label>
+            <label>Capital gains, net <small>after losses</small><div class="money"><input data-k="income.capitalGains" inputmode="decimal"></div></label>
+            <label>Rental, net <small>can be negative</small><div class="money"><input data-k="income.rental" inputmode="decimal"></div></label>
+            <label>CPP/QPP benefits <small>T4A(P)</small><div class="money"><input data-k="income.governmentPensions" inputmode="decimal"></div></label>
+            <label>Old Age Security <small>T4A(OAS)</small><div class="money"><input data-k="income.oas" inputmode="decimal"></div></label>
+            <label>EI benefits <small>T4E box 14</small><div class="money"><input data-k="income.eiBenefits" inputmode="decimal"></div></label>
+            <label>Other income <small>anything taxable that has no box here</small><div class="money"><input data-k="income.other" inputmode="decimal"></div></label>
+          </div>
+          <label class="q" id="eiRepeatBox" hidden><input type="checkbox" data-k="credits.eiRepeat"> My EI was regular benefits, and I also got regular EI in the past 10 years <small>(part of it may have to be paid back)</small></label>
+          </details>
+        </details>
+
+        <details class="card group" id="moreSlips">
+          <summary><span class="badge-ic violet"><i data-icon="coins"></i></span>Left a job, lump sums and less common slips <span class="pro-chip">Pro</span></summary>
+          <p class="muted small">Severance, pension contributions paid back to you, RRSP withdrawals and the deductions people often forget. Fill in only what applies.</p>
+          <div id="moreBox">
+            <h3 class="more-h">Money you received</h3>
+            <div class="fields">
+              <label>Severance <small>T4 boxes 66 and 67</small><div class="money"><input data-k="income.severance" inputmode="decimal"></div></label>
+              <label>Pension contributions refunded to you <small>T4A box 18, interest included. Leave out anything sent straight to an RRSP</small><div class="money"><input data-k="income.pensionRefund" inputmode="decimal"></div></label>
+              <label>RRSP withdrawals <small>T4RSP box 22. Not the Home Buyers' Plan</small><div class="money"><input data-k="income.rrspOut" inputmode="decimal"></div></label>
+              <label>Taxable support received <small>spousal support, usually not child support</small><div class="money"><input data-k="income.support" inputmode="decimal"></div></label>
+              <label>Workers' compensation or social assistance <small>T5007. Not taxed, but it affects credits and benefits</small><div class="money"><input data-k="income.nontaxable" inputmode="decimal"></div></label>
+            </div>
+            <p id="lumpOut" class="lump-note" hidden></p>
+            <p class="muted small">Pay in lieu of notice and unused vacation are regular pay: they're already in T4 box 14.</p>
+            <h3 class="more-h">CPP and EI taken off your pay</h3>
+            <p class="muted small">If you worked only part of the year or had more than one job, too much may have come off. We'll add the extra to your refund. Leave these empty if you turned 18 or 70 this year, or started or stopped paying into CPP while working.</p>
+            <div class="fields">
+              <label>CPP or QPP, all T4s added up <small>boxes 16 and 16A, or 17 and 17A</small><div class="money"><input data-k="paidCpp" inputmode="decimal"></div></label>
+              <label>EI, all T4s added up <small>box 18</small><div class="money"><input data-k="paidEi" inputmode="decimal"></div></label>
+            </div>
+            <h3 class="more-h">Deductions</h3>
+            <div class="fields">
+              <label>Legal fees to collect pay or severance <small>minus anything paid back to you</small><div class="money"><input data-k="deductions.legal" inputmode="decimal"></div></label>
+              <label>Deductible support paid <small>court order or written agreement</small><div class="money"><input data-k="deductions.support" inputmode="decimal"></div></label>
+              <label>Investment costs <small>loan interest and advice fees, not for an RRSP or TFSA</small><div class="money"><input data-k="deductions.carrying" inputmode="decimal"></div></label>
+              <label>Net capital losses from earlier years <small>from your Notice of Assessment; needs capital gains this year</small><div class="money"><input data-k="deductions.capLoss" inputmode="decimal"></div></label>
+              <label>Days lived in a northern zone <small>Zone A, 6 months in a row or more</small><input data-k="deductions.northA" inputmode="decimal"></label>
+              <label>Days lived in an intermediate zone <small>Zone B, 6 months in a row or more</small><input data-k="deductions.northB" inputmode="decimal"></label>
+            </div>
+            <label class="q"><input type="checkbox" data-k="credits.northSole"> I lived in a northern or intermediate zone, and nobody else in my home claims those days</label>
+            <h3 class="more-h">Credits</h3>
+            <div class="fields">
+              <label>Student loan interest <small>government loans only, up to 5 years back</small><div class="money"><input data-k="credits.studentLoan" inputmode="decimal"></div></label>
+              <label>Teaching supplies you paid for <small>certified teachers and early childhood educators</small><div class="money"><input data-k="credits.educator" inputmode="decimal"></div></label>
+              <label>Canada training credit limit <small>from your Notice of Assessment; needs tuition in the credit finder</small><div class="money"><input data-k="credits.trainingLimit" inputmode="decimal"></div></label>
+              <label>Home accessibility renovations <small>for someone 65 or older, or with the Disability Tax Credit</small><div class="money"><input data-k="credits.homeAccess" inputmode="decimal"></div></label>
+              <label>Building a second unit for a family member <small>65 or older, or an adult with the Disability Tax Credit</small><div class="money"><input data-k="credits.multigen" inputmode="decimal"></div></label>
+            </div>
+            <p class="muted small">Not covered: northern travel, T1198 lump sums for earlier years, stock options, foreign tax credits, farm and fishing income, and minimum tax. If one of these applies to you, use tax software or an accountant.</p>
+          </div>
+          <p class="mil-pitch">This section is part of Pro. <a href="#unlockCard">See what you get</a></p>
+        </details>
+
+        <details class="card group">
+          <summary><span class="badge-ic amber"><i data-icon="family"></i></span>Family <small>for tax credits and benefits</small></summary>
+          <label class="q"><input type="checkbox" data-reveal="sp" data-k="partner.on"> I was married or living common-law on December 31</label>
+          <div class="fields" id="partnerBox" hidden>
+            <label data-show="sp">Partner's net income <small>line 23600 of their return, or your best guess; 0 if none</small><div class="money"><input data-k="partner.net" inputmode="decimal"></div></label>
+            <label data-show="sp">How much of it is from work <small>pay and self-employment</small><div class="money"><input data-k="partner.work" inputmode="decimal"></div></label>
+          </div>
+          <label class="q" data-show="sp"><input type="checkbox" data-k="partner.age65"> My partner was 65 or older at the end of 2026</label>
+          <p id="partnerNote" class="muted small" hidden></p>
+          <div class="fields">
+            <label>Children under 6<input id="kidsUnder6" type="number" min="0" max="12" value="0"></label>
+            <label>Children 6 to 17<input id="kids6to17" type="number" min="0" max="12" value="0"></label>
+            <label id="disUnder6Box" hidden>Children under 6 with a disability <small>approved for the Disability Tax Credit (T2201)</small><input id="disUnder6" type="number" min="0" max="12" value="0"></label>
+            <label id="dis6to17Box" hidden>Children 6 to 17 with a disability <small>approved for the Disability Tax Credit (T2201)</small><input id="dis6to17" type="number" min="0" max="12" value="0"></label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic violet"><i data-icon="receipt"></i></span>Tax already paid</summary>
+          <div class="fields">
+            <label>Income tax deducted <small data-tax-hint>all slips, box 22</small><div class="money"><input data-k="withheld" inputmode="decimal"></div></label>
+            <label>Instalments paid<div class="money"><input data-k="instalments" inputmode="decimal"></div></label>
+          </div>
+        </details>
+
+        <details class="card group">
+          <summary><span class="badge-ic"><i data-icon="scissors"></i></span>Deductions</summary>
+          <div class="fields">
+            <label>Workplace pension contributions <small>T4 box 20, your part</small><div class="money"><input data-k="deductions.rpp" inputmode="decimal"></div></label>
+            <label>RRSP <small>contributions you'll deduct</small><div class="money"><input data-k="deductions.rrsp" inputmode="decimal"></div></label>
+            <label>FHSA <small>contributions you'll deduct</small><div class="money"><input data-k="deductions.fhsa" inputmode="decimal"></div></label>
+            <label>Child care expenses<div class="money"><input data-k="deductions.childcare" inputmode="decimal"></div></label>
+            <label id="kids6Box" hidden>How many of the children are 6? <small>higher child care limit</small><input id="kids6" type="number" min="0" max="12" value="0"></label>
+            <label data-qc-care hidden>Part Quebec doesn't count <small>subsidized (reduced-fee) daycare or school care, and children 14 or older all year with no disability</small><div class="money"><input data-k="credits.childcareSubsidized" inputmode="decimal"></div></label>
+            <label data-qc-care hidden>Quebec advance payments received <small>monthly payments of the child care credit, RL-19</small><div class="money"><input data-k="credits.childcareAdvance" inputmode="decimal"></div></label>
+            <label>Moving expenses <small>moved 40 km+ for work or school</small><div class="money"><input data-k="deductions.moving" inputmode="decimal"></div></label>
+            <label>Union &amp; professional dues<div class="money"><input data-k="deductions.unionDues" inputmode="decimal"></div></label>
+            <label>Employment expenses <small>e.g. home office, needs T2200</small><div class="money"><input data-k="deductions.employmentExpenses" inputmode="decimal"></div></label>
+            <label>Military or police mission pay <small>T4 box 43 · <a href="#military">work it out</a></small><div class="money"><input data-k="deductions.mission" inputmode="decimal"></div></label>
+            <label>Other deductions<div class="money"><input data-k="deductions.other" inputmode="decimal"></div></label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic green"><i data-icon="search"></i></span>Credit finder <small>tick anything that applies</small></summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" data-reveal="ed" data-k="credits.eligibleDependant"> I'm single and support a child under 18 (or a dependent parent) who lives with me</label>
+            <label class="sub" data-show="ed">Their net income <small>often 0. Only one person can claim this; shared custody and support payments have extra rules</small><div class="money"><input data-k="credits.dependantIncome" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" data-k="credits.age65"> I was 65 or older at the end of 2026</label>
+            <label class="q" id="qcAlone" hidden><input type="checkbox" data-k="credits.livesAlone"> I lived alone, or only with my children under 18, all year <small>Quebec credit</small></label>
+            <label class="q"><input type="checkbox" data-k="credits.disability"> I have an approved Disability Tax Credit (T2201)</label>
+            <label class="q"><input type="checkbox" data-reveal="cg" data-k="credits.caregiver"> I support an adult relative with a physical or mental impairment</label>
+            <label class="sub" data-show="cg">Their net income<div class="money"><input data-k="credits.caregiverDependantIncome" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" data-reveal="med"> I paid medical, dental, vision, prescription or travel-insurance costs</label>
+            <label class="sub" data-show="med">Total paid, for you, your spouse and children <small>tip: one spouse claims all</small><div class="money"><input data-k="credits.medical" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" data-reveal="don"> I gave to registered charities</label>
+            <label class="sub" data-show="don">Total donations <small>tip: couples pool on one return</small><div class="money"><input data-k="credits.donations" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" data-reveal="tui"> I paid post-secondary tuition (T2202)</label>
+            <label class="sub" data-show="tui">Eligible tuition<div class="money"><input data-k="credits.tuition" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" data-k="credits.homeBuyer"> I bought my first home in 2026</label>
+            <label class="q"><input type="checkbox" data-k="credits.volunteer"> I did 200+ hours as a volunteer firefighter or search-and-rescue volunteer</label>
+            <label class="q"><input type="checkbox" data-reveal="adp"> I finalised an adoption</label>
+            <label class="sub" data-show="adp">Adoption expenses<div class="money"><input data-k="credits.adoption" inputmode="decimal"></div></label>
+          </div>
+          <div id="found" class="found" hidden></div>
+        </details>
+      </form>
+
+      <div class="side">
+        <section class="card result" aria-live="polite">
+          <div id="headline" class="headline empty"><span class="label">Enter your income to see your estimate</span></div>
+          <div id="moneyChart" class="money-chart" hidden></div>
+          <dl id="breakdown" class="breakdown" hidden></dl>
+          <div id="rates" class="rates" hidden>
+            <div><span id="avgRate">–</span><small>average tax rate</small></div>
+            <div><span id="margRate">–</span><small>marginal tax rate</small></div>
+          </div>
+          <details id="mathBox" class="more" hidden><summary>Show the math <small>every step, with form line numbers</small></summary>
+            <div class="math"></div>
+            <p class="muted small">Line numbers are from the 2025 tax forms, the latest published (form TP-1 for Quebec tax). <a href="how-we-calculate.html">See our sources and what we leave out</a></p>
+          </details>
+        </section>
+
+        <section class="card unlock" id="unlockCard">
+          <h2><span class="badge-ic"><i data-icon="lock"></i></span>Unlock the Pro tools</h2>
+          <ul class="unlock-list"><li>RRSP &amp; FHSA planner</li><li>Military and federal pay, by rank</li><li>Severance, pension refunds and less common slips</li><li>Benefits you could get</li><li>2027 instalments</li><li>What-if scenarios</li><li>PDF report and year-by-year history</li><li><a href="budget.html">Budget planner</a> included free ($4.99 value)</li></ul>
+          <div class="unlock-buy">
+            <span class="price"><span data-price="pro">$9.99</span> <small>one payment · 2026 tax year</small></span>
+            <a href="#" class="btn primary" data-buy="pro"><i data-icon="sparkles"></i>Unlock Pro</a>
+          </div>
+          <p class="small muted">Full refund within 14 days, as long as you haven't entered your own numbers since buying. <a href="terms.html#refunds">Refund policy</a></p>
+          <p class="small"><a href="pro-features.html">See everything Pro does, with examples</a></p>
+          <p class="msg" id="unlockMsg" hidden></p>
+        </section>
+
+        <section class="card opt" id="opt" hidden>
+          <h2><span class="badge-ic"><i data-icon="piggy"></i></span>RRSP &amp; FHSA planner</h2>
+          <div class="fields two">
+            <label>RRSP room <small>from your Notice of Assessment</small><div class="money"><input id="rrspRoom" inputmode="decimal" placeholder="15,000"></div></label>
+            <label>FHSA room<div class="money"><input id="fhsaRoom" inputmode="decimal" placeholder="8,000"></div></label>
+          </div>
+          <label class="q"><input type="checkbox" id="buyingHome"> I'm saving for my first home</label>
+          <div id="optOut" class="opt-out"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <section class="tools" aria-label="Planning tools">
+      <section class="card" id="benefitsCard" hidden>
+        <h2><span class="badge-ic amber"><i data-icon="family"></i></span>Benefits you could get</h2>
+        <p class="muted">Paid July 2027 – June 2028, based on this 2026 income. Federal only; provincial top-ups not included.</p>
+        <dl id="benefitsOut" class="breakdown"></dl>
+        <p id="benefitsNote" class="muted small" hidden>These are for your whole family. Child benefits go to one parent, so count them once if you both use Pro.</p>
+      </section>
+
+      <section class="card" id="instCard" hidden>
+        <h2><span class="badge-ic violet"><i data-icon="clock"></i></span>Instalments for 2027</h2>
+        <div id="instOut"></div>
+      </section>
+
+      <section class="card" id="whatifCard" hidden>
+        <h2><span class="badge-ic blue"><i data-icon="bulb"></i></span>What if…</h2>
+        <div class="fields">
+          <label>I get a raise of<div class="money"><input id="wiRaise" inputmode="decimal" placeholder="5,000"></div></label>
+          <label>I earn on the side<div class="money"><input id="wiSide" inputmode="decimal" placeholder="10,000"></div></label>
+          <label>I add to my RRSP<div class="money"><input id="wiRrsp" inputmode="decimal" placeholder="3,000"></div></label>
+          <label>Scenario name<input id="wiName" placeholder="e.g. Promotion + side gig"></label>
+        </div>
+        <div id="wiOut"></div>
+        <button type="button" id="wiSave" class="btn">Save scenario</button>
+        <ul id="wiList" class="saved"></ul>
+      </section>
+
+      <section class="card" id="actionsCard" hidden>
+        <h2><span class="badge-ic green"><i data-icon="file"></i></span>Report &amp; history</h2>
+        <div class="btns">
+          <button type="button" id="printBtn" class="btn primary"><i data-icon="file"></i>Download PDF report</button>
+          <button type="button" id="histBtn" class="btn"><i data-icon="history"></i>Save to history</button>
+        </div>
+        <div id="histOut"></div>
+        <p class="muted small" data-sync-status hidden></p>
+      </section>
+    </section>
+
+    <section id="report" class="report" aria-hidden="true"></section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimate only, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government. AMT and refundable provincial credits, other than Quebec's for child care, are not included. Check your actual return or a tax professional before you make decisions.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101c"></script>
+  <script src="js/tax-data-2026.js?v=20270101c"></script>
+  <script src="js/engine.js?v=20270101c"></script>
+  <script src="js/math.js?v=20270101c"></script>
+  <script src="js/pro.js?v=20270101c"></script>
+  <script src="js/tax-data-2027.js?v=20270101c"></script>
+  <script src="js/january.js?v=20270101c"></script>
+  <script src="js/military.js?v=20270101c"></script>
+  <script src="js/t4-reader.js?v=20270101c"></script>
+  <script src="js/pro-shared.js?v=20270101c"></script>
+  <script src="js/pro-extras.js?v=20270101c"></script>
+  <script src="js/config.js?v=20270101c"></script>
+  <script src="js/holiday.js?v=20270101c"></script>
+  <script src="js/sale.js?v=20270101c"></script>
+  <script src="js/track.js?v=20270101c"></script>
+  <script src="js/auth.js?v=20270101c"></script>
+  <script src="js/sync.js?v=20270101c"></script>
+  <script src="js/gate.js?v=20270101c"></script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimateur d'impôt Pro 2026 : revenus, crédits et REER | NorthRefund</title>
+  <meta name="description" content="Estimateur d'impôt Pro 2026 pour le Canada : revenus courants, recherche de crédits, planificateur REER et CELIAPP, prestations, et paie militaire et fédérale selon le grade.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Estimateur d'impôt Pro 2026 : types de revenus courants, chercheur de crédits, planificateur REER et CELIAPP">
+  <meta property="og:description" content="Travail autonome, placements, revenus de location et de pension, plus un chercheur de crédits et un planificateur REER/CELIAPP pour l'année d'imposition 2026.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund : estimateur d'impôt canadien 2026 gratuit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/fr/pro.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/fr/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="../styles.css?v=20270101c">
+  <script src="../js/i18n.js?v=20270101c"></script>
+  <script src="../js/theme.js?v=20270101c"></script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/pro.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/pro.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/pro.html">
+</head>
+<body data-plan="pro">
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <span class="tag">Aperçu Pro</span>
+      <nav class="nav" aria-label="Principal">
+        <a href="tax-refund-calculator.html">Remboursement</a>
+        <a href="free-tools.html">Outils gratuits</a>
+        <a href="pro-features.html" class="cta">Pro</a>
+        <a href="../pro.html" class="lang" lang="en" hreflang="en-CA" aria-label="English">EN</a>
+        <a href="account.html" data-account-link>Connexion</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero compact">
+    <div class="wrap">
+      <span class="eyebrow"><i data-icon="sparkles"></i>Estimateur complet · année d'imposition 2026</span>
+      <h1>Votre <em>portrait</em> fiscal 2026 complet</h1>
+      <p class="lead">Remplissez seulement ce qui s'applique. Les types de revenus courants et le chercheur de crédits sont gratuits; Pro ajoute les outils de planification. Vos réponses restent dans ce navigateur, sauf si vous vous connectez pour les sauvegarder dans votre compte.</p>
+      <p class="lead">Dans les Forces, à la GRC ou dans la fonction publique? <a href="#military">Remplissez votre année à partir de votre grade ou salaire</a>.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="form" autocomplete="off">
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="map"></i></span>Où vous habitiez le 31 déc.</h2>
+          <label style="margin:0">Province ou territoire
+            <select id="province"></select>
+          </label>
+          <div class="t4-read" data-t4="pro">
+            <button type="button" class="btn"><i data-icon="file"></i>Remplir à partir d'un T4 en PDF</button>
+            <small>Lu sur votre appareil, jamais téléversé.</small>
+            <input type="file" accept="application/pdf,.pdf" multiple hidden aria-label="T4 en PDF">
+            <div class="t4-out" role="status" aria-live="polite" hidden></div>
+          </div>
+        </div>
+
+        <details class="card group" id="military">
+          <summary><span class="badge-ic amber"><i data-icon="shield"></i></span>Paie militaire et fédérale <span class="pro-chip">Pro</span></summary>
+          <p class="muted small">Pour les Forces, la GRC et la fonction publique fédérale. Choisissez votre grade ou entrez votre salaire : nous remplissons la paie, la pension et l'impôt pour toute l'année.</p>
+          <div id="milBox">
+            <div class="fields">
+              <label>Vous travaillez pour <small>fonction publique : début de votre régime de retraite</small><select id="milPlan"><option value="1">Forces armées canadiennes, à temps plein</option><option value="2">GRC</option><option value="3">Fonction publique, avant 2013</option><option value="4">Fonction publique, 2013 ou après</option></select></label>
+              <label id="milRankBox">Grade<select id="milRank"></select></label>
+              <label id="milTradeBox">Groupe de métier ou niveau de solde<select id="milTrade"></select></label>
+              <label id="milStepBox">Échelon de solde <small>solde mensuelle</small><select id="milStep"></select></label>
+              <label id="milSalaryBox" hidden>Salaire annuel <small>avant les retenues</small><div class="money"><input id="milSalary" inputmode="decimal"></div></label>
+              <label id="milServiceBox">Années de service <small>pour la solde de service militaire</small><select id="milService"><option value="0">Moins de 5</option><option value="1">5 à 10</option><option value="2">11 à 15</option><option value="3">16 à 20</option><option value="4">21 ou plus</option></select></label>
+              <label>Indemnités imposables, chaque mois <small>(facultatif, sur votre relevé de paie)</small><div class="money"><input id="milAllow" inputmode="decimal"></div></label>
+              <label>Où vous travaillez ou êtes affecté<select id="milWork"><option value="">Au même endroit que ma résidence</option></select></label>
+              <label id="milMonthsBox">Mois de déploiement cette année <small>opérations désignées hors du Canada</small><input id="milMonths" inputmode="decimal"></label>
+              <label id="milExtraBox" hidden>Indemnités imposables de plus, chaque mois <small>versées seulement pendant le déploiement</small><div class="money"><input id="milExtra" inputmode="decimal"></div></label>
+              <label>Comment compter votre paie?<select id="milWay"><option value="0">Ma paie est la même toute l'année</option><option value="1">J'entre les chiffres de mon relevé de paie</option></select></label>
+            </div>
+            <div id="milSheet" hidden>
+              <p class="muted small">Ouvrez vous-même votre dernier relevé et entrez ses montants « Total année courante ». Vous n'avez aucun fichier à nous envoyer, et nous n'avons jamais besoin de son mot de passe.</p>
+              <div class="fields">
+                <label id="milMonthBox">Mois du relevé <small>milieu ou fin du mois, les deux conviennent</small><select id="milMonth"></select></label>
+                <label id="milLastBox">Dernier mois où vous serez payé cette année<select id="milLast"></select></label>
+                <label id="milLeftBox" hidden>Paies restantes cette année, après celle-ci<input id="milLeft" inputmode="numeric"></label>
+                <label>Solde ou salaire<div class="money"><input id="milYPay" inputmode="decimal"></div></label>
+                <label>Indemnités imposables <small>(facultatif)</small><div class="money"><input id="milYAllow" inputmode="decimal"></div></label>
+                <label>Impôt sur le revenu <small>fédéral et provincial ensemble</small><div class="money"><input id="milYTax" inputmode="decimal"></div></label>
+                <label>Pension <small>appelée pension de retraite</small><div class="money"><input id="milYRpp" inputmode="decimal"></div></label>
+                <label>RPC ou RRQ <small>(facultatif)</small><div class="money"><input id="milYCpp" inputmode="decimal"></div></label>
+              </div>
+            </div>
+            <div id="milOut" aria-live="polite"></div>
+            <button type="button" class="btn primary" id="milUse">Utiliser ces chiffres</button>
+            <p id="milDone" class="msg ok" role="status" hidden>C'est rempli. Votre estimation utilise maintenant ces chiffres. Ajoutez les enfants, le REER et les crédits plus bas.</p>
+            <p class="muted small">La solde des Forces est indiquée par grade au 1er avril 2025, les plus récents taux publiés. La solde de la Réserve à temps partiel n'est pas couverte. Ajoutez une indemnité de départ et des cotisations de retraite remboursées dans la section ci-dessous. <a href="https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/pay/regular.html" rel="noopener">Voir les taux de solde de la Force régulière</a></p>
+          </div>
+          <p class="mil-pitch">Cette section fait partie de Pro. <a href="#unlockCard">Voir ce qui est compris</a></p>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic blue"><i data-icon="briefcase"></i></span>Revenus</summary>
+          <div class="fields">
+            <label>Emploi <small>T4 case 14</small><div class="money"><input data-k="income.employment" inputmode="decimal"></div></label>
+            <label>Travail autonome, net <small>bénéfice T2125</small><div class="money"><input data-k="income.selfEmployment" inputmode="decimal"></div></label>
+            <label>Intérêts et autres placements <small>T5 case 13</small><div class="money"><input data-k="income.interest" inputmode="decimal"></div></label>
+            <label>Pension et FERR <small>T4A case 16, T4RIF</small><div class="money"><input data-k="income.pension" inputmode="decimal"></div></label>
+          </div>
+          <details class="more" id="moreIncome">
+          <summary>Ajouter d'autres revenus <small>dividendes, gains en capital, location, RPC, SV, AE</small></summary>
+          <div class="fields">
+            <label>Dividendes déterminés <small>montant réel, T5 case 24</small><div class="money"><input data-k="income.eligibleDividends" inputmode="decimal"></div></label>
+            <label>Autres dividendes <small>montant réel, T5 case 10</small><div class="money"><input data-k="income.nonEligibleDividends" inputmode="decimal"></div></label>
+            <label>Gains en capital, nets <small>après pertes</small><div class="money"><input data-k="income.capitalGains" inputmode="decimal"></div></label>
+            <label>Location, net <small>peut être négatif</small><div class="money"><input data-k="income.rental" inputmode="decimal"></div></label>
+            <label>Prestations du RPC/RRQ <small>T4A(P)</small><div class="money"><input data-k="income.governmentPensions" inputmode="decimal"></div></label>
+            <label>Sécurité de la vieillesse <small>T4A(OAS)</small><div class="money"><input data-k="income.oas" inputmode="decimal"></div></label>
+            <label>Prestations d'AE <small>T4E case 14</small><div class="money"><input data-k="income.eiBenefits" inputmode="decimal"></div></label>
+            <label>Autres revenus <small>tout montant imposable qui n'a pas sa case ici</small><div class="money"><input data-k="income.other" inputmode="decimal"></div></label>
+          </div>
+          <label class="q" id="eiRepeatBox" hidden><input type="checkbox" data-k="credits.eiRepeat"> Il s'agit de prestations régulières d'AE, et j'en ai aussi reçu au cours des 10 dernières années <small>(une partie pourrait devoir être remboursée)</small></label>
+          </details>
+        </details>
+
+        <details class="card group" id="moreSlips">
+          <summary><span class="badge-ic violet"><i data-icon="coins"></i></span>Départ d'un emploi, sommes forfaitaires et feuillets moins courants <span class="pro-chip">Pro</span></summary>
+          <p class="muted small">Indemnité de départ, cotisations de retraite remboursées, retraits d'un REER et déductions souvent oubliées. Remplissez seulement ce qui s'applique.</p>
+          <div id="moreBox">
+            <h3 class="more-h">Argent que vous avez reçu</h3>
+            <div class="fields">
+              <label>Indemnité de départ <small>T4 cases 66 et 67</small><div class="money"><input data-k="income.severance" inputmode="decimal"></div></label>
+              <label>Cotisations de retraite qui vous ont été remboursées <small>T4A case 18, intérêts compris. N'incluez pas ce qui a été versé directement dans un REER</small><div class="money"><input data-k="income.pensionRefund" inputmode="decimal"></div></label>
+              <label>Retraits d'un REER <small>T4RSP case 22. Sauf le Régime d'accession à la propriété</small><div class="money"><input data-k="income.rrspOut" inputmode="decimal"></div></label>
+              <label>Pension alimentaire imposable reçue <small>pour conjoint, habituellement pas pour enfants</small><div class="money"><input data-k="income.support" inputmode="decimal"></div></label>
+              <label>Indemnités pour accident du travail ou aide sociale <small>T5007. Non imposable, mais compte pour les crédits et prestations</small><div class="money"><input data-k="income.nontaxable" inputmode="decimal"></div></label>
+            </div>
+            <p id="lumpOut" class="lump-note" hidden></p>
+            <p class="muted small">L'indemnité tenant lieu de préavis et les vacances non prises sont de la paie ordinaire : elles sont déjà dans la case 14 du T4.</p>
+            <h3 class="more-h">RPC et AE retenus sur votre paie</h3>
+            <p class="muted small">Si vous avez travaillé une partie de l'année seulement ou eu plus d'un emploi, on vous a peut-être trop retenu. Nous ajoutons le surplus à votre remboursement. Laissez ces cases vides si vous avez eu 18 ou 70 ans cette année, ou si vous avez commencé ou cessé de cotiser au RPC tout en travaillant.</p>
+            <div class="fields">
+              <label>RPC ou RRQ, tous vos T4 additionnés <small>cases 16 et 16A, ou 17 et 17A</small><div class="money"><input data-k="paidCpp" inputmode="decimal"></div></label>
+              <label>AE, tous vos T4 additionnés <small>case 18</small><div class="money"><input data-k="paidEi" inputmode="decimal"></div></label>
+            </div>
+            <h3 class="more-h">Déductions</h3>
+            <div class="fields">
+              <label>Frais juridiques pour obtenir un salaire ou une indemnité <small>moins ce qu'on vous a remboursé</small><div class="money"><input data-k="deductions.legal" inputmode="decimal"></div></label>
+              <label>Pension alimentaire déductible payée <small>ordonnance d'un tribunal ou accord écrit</small><div class="money"><input data-k="deductions.support" inputmode="decimal"></div></label>
+              <label>Frais de placement <small>intérêts d'emprunt et frais de conseils, sauf pour un REER ou un CELI</small><div class="money"><input data-k="deductions.carrying" inputmode="decimal"></div></label>
+              <label>Pertes en capital nettes d'années passées <small>selon votre avis de cotisation; il faut des gains en capital cette année</small><div class="money"><input data-k="deductions.capLoss" inputmode="decimal"></div></label>
+              <label>Jours vécus dans une zone nordique <small>Zone A, au moins 6 mois de suite</small><input data-k="deductions.northA" inputmode="decimal"></label>
+              <label>Jours vécus dans une zone intermédiaire <small>Zone B, au moins 6 mois de suite</small><input data-k="deductions.northB" inputmode="decimal"></label>
+            </div>
+            <label class="q"><input type="checkbox" data-k="credits.northSole"> J'ai vécu dans une zone nordique ou intermédiaire, et personne d'autre chez moi ne demande ces jours</label>
+            <h3 class="more-h">Crédits</h3>
+            <div class="fields">
+              <label>Intérêts sur un prêt étudiant <small>prêts gouvernementaux seulement, jusqu'à 5 ans en arrière</small><div class="money"><input data-k="credits.studentLoan" inputmode="decimal"></div></label>
+              <label>Fournitures scolaires que vous avez payées <small>enseignants et éducateurs de la petite enfance certifiés</small><div class="money"><input data-k="credits.educator" inputmode="decimal"></div></label>
+              <label>Maximum du crédit canadien pour la formation <small>selon votre avis de cotisation; il faut des frais de scolarité dans la recherche de crédits</small><div class="money"><input data-k="credits.trainingLimit" inputmode="decimal"></div></label>
+              <label>Rénovations pour l'accessibilité du domicile <small>pour une personne de 65 ans ou plus, ou ayant droit au crédit pour personnes handicapées</small><div class="money"><input data-k="credits.homeAccess" inputmode="decimal"></div></label>
+              <label>Construction d'un second logement pour un proche <small>65 ans ou plus, ou adulte ayant droit au crédit pour personnes handicapées</small><div class="money"><input data-k="credits.multigen" inputmode="decimal"></div></label>
+            </div>
+            <p class="muted small">Non couverts : voyages des habitants de régions éloignées, sommes forfaitaires d'années passées (T1198), options d'achat d'actions, crédits pour impôt étranger, revenus d'agriculture et de pêche, et impôt minimum. Si l'un de ces cas vous concerne, utilisez un logiciel d'impôt ou consultez un comptable.</p>
+          </div>
+          <p class="mil-pitch">Cette section fait partie de Pro. <a href="#unlockCard">Voir ce qui est compris</a></p>
+        </details>
+
+        <details class="card group">
+          <summary><span class="badge-ic amber"><i data-icon="family"></i></span>Famille <small>pour les crédits d'impôt et les prestations</small></summary>
+          <label class="q"><input type="checkbox" data-reveal="sp" data-k="partner.on"> J'étais marié ou en union de fait le 31 décembre</label>
+          <div class="fields" id="partnerBox" hidden>
+            <label data-show="sp">Revenu net du conjoint <small>ligne 23600 de sa déclaration, ou votre meilleure estimation; 0 s'il n'y en a pas</small><div class="money"><input data-k="partner.net" inputmode="decimal"></div></label>
+            <label data-show="sp">Quelle part vient du travail <small>salaire et travail autonome</small><div class="money"><input data-k="partner.work" inputmode="decimal"></div></label>
+          </div>
+          <label class="q" data-show="sp"><input type="checkbox" data-k="partner.age65"> Mon conjoint avait 65 ans ou plus à la fin de 2026</label>
+          <p id="partnerNote" class="muted small" hidden></p>
+          <div class="fields">
+            <label>Enfants de moins de 6 ans<input id="kidsUnder6" type="number" min="0" max="12" value="0"></label>
+            <label>Enfants de 6 à 17 ans<input id="kids6to17" type="number" min="0" max="12" value="0"></label>
+            <label id="disUnder6Box" hidden>Enfants de moins de 6 ans ayant un handicap <small>admissibles au crédit d'impôt pour personnes handicapées (T2201)</small><input id="disUnder6" type="number" min="0" max="12" value="0"></label>
+            <label id="dis6to17Box" hidden>Enfants de 6 à 17 ans ayant un handicap <small>admissibles au crédit d'impôt pour personnes handicapées (T2201)</small><input id="dis6to17" type="number" min="0" max="12" value="0"></label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic violet"><i data-icon="receipt"></i></span>Impôt déjà payé</summary>
+          <div class="fields">
+            <label>Impôt retenu <small data-tax-hint>tous les feuillets, case 22</small><div class="money"><input data-k="withheld" inputmode="decimal"></div></label>
+            <label>Acomptes versés<div class="money"><input data-k="instalments" inputmode="decimal"></div></label>
+          </div>
+        </details>
+
+        <details class="card group">
+          <summary><span class="badge-ic"><i data-icon="scissors"></i></span>Déductions</summary>
+          <div class="fields">
+            <label>Cotisations au régime de retraite de l'employeur <small>T4 case 20, votre part</small><div class="money"><input data-k="deductions.rpp" inputmode="decimal"></div></label>
+            <label>REER <small>cotisations que vous déduirez</small><div class="money"><input data-k="deductions.rrsp" inputmode="decimal"></div></label>
+            <label>CELIAPP <small>cotisations que vous déduirez</small><div class="money"><input data-k="deductions.fhsa" inputmode="decimal"></div></label>
+            <label>Frais de garde d'enfants<div class="money"><input data-k="deductions.childcare" inputmode="decimal"></div></label>
+            <label id="kids6Box" hidden>Combien des enfants ont 6 ans? <small>plafond de frais de garde plus élevé</small><input id="kids6" type="number" min="0" max="12" value="0"></label>
+            <label data-qc-care hidden>Partie que le Québec ne compte pas <small>garderie ou service de garde scolaire subventionnés (à contribution réduite), et enfants de 14 ans ou plus toute l'année sans handicap</small><div class="money"><input data-k="credits.childcareSubsidized" inputmode="decimal"></div></label>
+            <label data-qc-care hidden>Versements anticipés reçus du Québec <small>versements mensuels du crédit pour frais de garde, relevé 19</small><div class="money"><input data-k="credits.childcareAdvance" inputmode="decimal"></div></label>
+            <label>Frais de déménagement <small>déménagé de 40 km et plus pour le travail ou les études</small><div class="money"><input data-k="deductions.moving" inputmode="decimal"></div></label>
+            <label>Cotisations syndicales et professionnelles<div class="money"><input data-k="deductions.unionDues" inputmode="decimal"></div></label>
+            <label>Dépenses d'emploi <small>p. ex. bureau à domicile, T2200 requis</small><div class="money"><input data-k="deductions.employmentExpenses" inputmode="decimal"></div></label>
+            <label>Paie de mission militaire ou policière <small>T4 case 43 · <a href="#military">faire le calcul</a></small><div class="money"><input data-k="deductions.mission" inputmode="decimal"></div></label>
+            <label>Autres déductions<div class="money"><input data-k="deductions.other" inputmode="decimal"></div></label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic green"><i data-icon="search"></i></span>Chercheur de crédits <small>cochez tout ce qui s'applique</small></summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" data-reveal="ed" data-k="credits.eligibleDependant"> Je vis sans conjoint et je subviens aux besoins d'un enfant de moins de 18 ans (ou d'un parent à charge) qui habite avec moi</label>
+            <label class="sub" data-show="ed">Son revenu net <small>souvent 0. Une seule personne peut faire cette demande; la garde partagée et les pensions alimentaires ont des règles particulières</small><div class="money"><input data-k="credits.dependantIncome" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" data-k="credits.age65"> J'avais 65 ans ou plus à la fin de 2026</label>
+            <label class="q" id="qcAlone" hidden><input type="checkbox" data-k="credits.livesAlone"> J'ai vécu seul(e), ou seulement avec mes enfants de moins de 18 ans, toute l'année <small>crédit du Québec</small></label>
+            <label class="q"><input type="checkbox" data-k="credits.disability"> J'ai droit au crédit d'impôt pour personnes handicapées (T2201)</label>
+            <label class="q"><input type="checkbox" data-reveal="cg" data-k="credits.caregiver"> Je subviens aux besoins d'un proche adulte ayant une déficience physique ou mentale</label>
+            <label class="sub" data-show="cg">Son revenu net<div class="money"><input data-k="credits.caregiverDependantIncome" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" data-reveal="med"> J'ai payé des frais médicaux, dentaires, de vision, de médicaments ou d'assurance voyage</label>
+            <label class="sub" data-show="med">Total payé pour vous, votre conjoint et vos enfants <small>astuce : un seul conjoint demande tout</small><div class="money"><input data-k="credits.medical" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" data-reveal="don"> J'ai fait des dons à des organismes de bienfaisance enregistrés</label>
+            <label class="sub" data-show="don">Total des dons <small>astuce : les couples regroupent sur une déclaration</small><div class="money"><input data-k="credits.donations" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" data-reveal="tui"> J'ai payé des frais de scolarité postsecondaires (T2202)</label>
+            <label class="sub" data-show="tui">Frais de scolarité admissibles<div class="money"><input data-k="credits.tuition" inputmode="decimal"></div></label>
+            <label class="q"><input type="checkbox" data-k="credits.homeBuyer"> J'ai acheté ma première maison en 2026</label>
+            <label class="q"><input type="checkbox" data-k="credits.volunteer"> J'ai fait plus de 200 heures comme pompier volontaire ou bénévole en recherche et sauvetage</label>
+            <label class="q"><input type="checkbox" data-reveal="adp"> J'ai finalisé une adoption</label>
+            <label class="sub" data-show="adp">Frais d'adoption<div class="money"><input data-k="credits.adoption" inputmode="decimal"></div></label>
+          </div>
+          <div id="found" class="found" hidden></div>
+        </details>
+      </form>
+
+      <div class="side">
+        <section class="card result" aria-live="polite">
+          <div id="headline" class="headline empty"><span class="label">Entrez votre revenu pour voir votre estimation</span></div>
+          <div id="moneyChart" class="money-chart" hidden></div>
+          <dl id="breakdown" class="breakdown" hidden></dl>
+          <div id="rates" class="rates" hidden>
+            <div><span id="avgRate">–</span><small>taux d'imposition moyen</small></div>
+            <div><span id="margRate">–</span><small>taux d'imposition marginal</small></div>
+          </div>
+          <details id="mathBox" class="more" hidden><summary>Voir le calcul <small>chaque étape, avec les numéros de ligne des formulaires</small></summary>
+            <div class="math"></div>
+            <p class="muted small">Les numéros de ligne viennent des formulaires de 2025, les plus récents publiés (formulaire TP-1 pour l'impôt du Québec). <a href="how-we-calculate.html">Voir nos sources et ce que nous ne couvrons pas</a></p>
+          </details>
+        </section>
+
+        <section class="card unlock" id="unlockCard">
+          <h2><span class="badge-ic"><i data-icon="lock"></i></span>Débloquez les outils Pro</h2>
+          <ul class="unlock-list"><li>Planificateur REER et CELIAPP</li><li>Paie militaire et fédérale, selon le grade</li><li>Indemnité de départ, cotisations remboursées et feuillets moins courants</li><li>Prestations que vous pourriez recevoir</li><li>Acomptes provisionnels 2027</li><li>Scénarios</li><li>Rapport PDF et historique annuel</li><li><a href="budget.html">Budget</a> inclus gratuitement (valeur de 4,99 $)</li></ul>
+          <div class="unlock-buy">
+            <span class="price"><span data-price="pro">9,99 $</span> <small>un seul paiement · année d'imposition 2026</small></span>
+            <a href="#" class="btn primary" data-buy="pro"><i data-icon="sparkles"></i>Débloquer Pro</a>
+          </div>
+          <p class="small muted">Remboursement complet dans les 14 jours, tant que vous n'avez pas entré vos propres chiffres depuis l'achat. <a href="terms.html#refunds">Politique de remboursement</a></p>
+          <p class="small"><a href="pro-features.html">Voir tout ce que fait Pro, avec des exemples</a></p>
+          <p class="msg" id="unlockMsg" hidden></p>
+        </section>
+
+        <section class="card opt" id="opt" hidden>
+          <h2><span class="badge-ic"><i data-icon="piggy"></i></span>Planificateur REER et CELIAPP</h2>
+          <div class="fields two">
+            <label>Droits REER <small>selon votre avis de cotisation</small><div class="money"><input id="rrspRoom" inputmode="decimal" placeholder="15 000"></div></label>
+            <label>Droits CELIAPP<div class="money"><input id="fhsaRoom" inputmode="decimal" placeholder="8 000"></div></label>
+          </div>
+          <label class="q"><input type="checkbox" id="buyingHome"> J'épargne pour ma première maison</label>
+          <div id="optOut" class="opt-out"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <section class="tools" aria-label="Outils de planification">
+      <section class="card" id="benefitsCard" hidden>
+        <h2><span class="badge-ic amber"><i data-icon="family"></i></span>Prestations que vous pourriez recevoir</h2>
+        <p class="muted">Versées de juillet 2027 à juin 2028, selon ce revenu 2026. Fédéral seulement; suppléments provinciaux non inclus.</p>
+        <dl id="benefitsOut" class="breakdown"></dl>
+        <p id="benefitsNote" class="muted small" hidden>Ces montants sont pour toute votre famille. Les prestations pour enfants sont versées à un seul parent : comptez-les une seule fois si vous utilisez Pro tous les deux.</p>
+      </section>
+
+      <section class="card" id="instCard" hidden>
+        <h2><span class="badge-ic violet"><i data-icon="clock"></i></span>Acomptes provisionnels pour 2027</h2>
+        <div id="instOut"></div>
+      </section>
+
+      <section class="card" id="whatifCard" hidden>
+        <h2><span class="badge-ic blue"><i data-icon="bulb"></i></span>Et si…</h2>
+        <div class="fields">
+          <label>j'ai une augmentation de<div class="money"><input id="wiRaise" inputmode="decimal" placeholder="5 000"></div></label>
+          <label>je gagne en revenu d'appoint<div class="money"><input id="wiSide" inputmode="decimal" placeholder="10 000"></div></label>
+          <label>j'ajoute à mon REER<div class="money"><input id="wiRrsp" inputmode="decimal" placeholder="3 000"></div></label>
+          <label>Nom du scénario<input id="wiName" placeholder="p. ex. Promotion + revenu d'appoint"></label>
+        </div>
+        <div id="wiOut"></div>
+        <button type="button" id="wiSave" class="btn">Sauvegarder le scénario</button>
+        <ul id="wiList" class="saved"></ul>
+      </section>
+
+      <section class="card" id="actionsCard" hidden>
+        <h2><span class="badge-ic green"><i data-icon="file"></i></span>Rapport et historique</h2>
+        <div class="btns">
+          <button type="button" id="printBtn" class="btn primary"><i data-icon="file"></i>Télécharger le rapport PDF</button>
+          <button type="button" id="histBtn" class="btn"><i data-icon="history"></i>Sauvegarder dans l'historique</button>
+        </div>
+        <div id="histOut"></div>
+        <p class="muted small" data-sync-status hidden></p>
+      </section>
+    </section>
+
+    <section id="report" class="report" aria-hidden="true"></section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="../favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Des outils canadiens pour l'impôt et le budget.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Fait au Canada, pour les Canadiens</div></div>
+        <nav aria-label="Pied de page"><a href="free-tools.html">Outils gratuits</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">Notre méthode</a><a href="about.html">À propos et contact</a><a href="privacy.html">Confidentialité</a><a href="terms.html">Conditions</a></nav>
+      </div>
+      <p class="disclaimer"><strong>Estimation seulement, pas un conseil fiscal.</strong> NorthRefund est un site indépendant, non affilié à l'Agence du revenu du Canada, à Revenu Québec ni à aucun gouvernement. L'impôt minimum de remplacement et les crédits provinciaux remboursables, sauf celui du Québec pour frais de garde, ne sont pas inclus. Vérifiez votre déclaration réelle ou consultez un fiscaliste avant de prendre des décisions.</p>
+    </div>
+  </footer>
+
+  <script src="../js/ui.js?v=20270101c"></script>
+  <script src="../js/tax-data-2026.js?v=20270101c"></script>
+  <script src="../js/engine.js?v=20270101c"></script>
+  <script src="../js/math.js?v=20270101c"></script>
+  <script src="../js/pro.js?v=20270101c"></script>
+  <script src="../js/tax-data-2027.js?v=20270101c"></script>
+  <script src="../js/january.js?v=20270101c"></script>
+  <script src="../js/military.js?v=20270101c"></script>
+  <script src="../js/t4-reader.js?v=20270101c"></script>
+  <script src="../js/pro-shared.js?v=20270101c"></script>
+  <script src="../js/pro-extras.js?v=20270101c"></script>
+  <script src="../js/config.js?v=20270101c"></script>
+  <script src="../js/holiday.js?v=20270101c"></script>
+  <script src="../js/sale.js?v=20270101c"></script>
+  <script src="../js/track.js?v=20270101c"></script>
+  <script src="../js/auth.js?v=20270101c"></script>
+  <script src="../js/sync.js?v=20270101c"></script>
+  <script src="../js/gate.js?v=20270101c"></script>
+</body>
+</html>
