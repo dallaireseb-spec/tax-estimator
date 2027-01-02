@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://thfpjbhuokhqqlrzpvhs.supabase.co wss://thfpjbhuokhqqlrzpvhs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tax Slip Checklist 2026: Which Slips Do You Need? | NorthRefund</title>
+  <meta name="description" content="Free Canadian tax slip checklist for 2026 returns. Tick what applies to you and see which T4, T5, T3, RL-1 and other slips to expect, who sends them and when.">
+  <meta name="theme-color" content="#d52b1e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthRefund">
+  <meta property="og:title" content="Which tax slips are you waiting for? Free checklist">
+  <meta property="og:description" content="Free Canadian tax slip checklist for 2026 returns. Tick what applies to you and see which T4, T5, T3, RL-1 and other slips to expect, who sends them and when.">
+  <meta property="og:image" content="https://northrefund.ca/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NorthRefund: free 2026 Canadian tax estimator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://northrefund.ca/tax-slip-checklist.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20270101o">
+  <script src="js/theme.js?v=20270101o"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tax slip checklist", "url": "https://northrefund.ca/tax-slip-checklist.html", "inLanguage": "en-CA", "description": "Free Canadian tax slip checklist for 2026 returns. Tick what applies to you and see which T4, T5, T3, RL-1 and other slips to expect, who sends them and when.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When do T4 slips come out for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Usually by the end of February 2027. T4A and T5 slips follow the same timing. T3 and T5013 slips can take until the end of March."}}, {"@type": "Question", "name": "What if a slip never comes?", "acceptedAnswer": {"@type": "Answer", "text": "Ask whoever should have sent it: your employer, bank or school. The CRA can't send it to you before they do. If it still hasn't come and the deadline is close, add up the amounts from your pay stubs or statements and file on time."}}, {"@type": "Question", "name": "I already filed, and another slip came. What now?", "acceptedAnswer": {"@type": "Answer", "text": "Don't send a second return. Wait for your notice of assessment, then ask for a change in your CRA account. In Quebec, do the same with Revenu Québec."}}, {"@type": "Question", "name": "What are the deadlines?", "acceptedAnswer": {"@type": "Answer", "text": "March 1, 2027 is the last day to put money in an RRSP for 2026. April 30, 2027 is the deadline to file and pay for most people. If you or your spouse are self-employed, you have until June 15 to file, but any tax owing is still due April 30."}}, {"@type": "Question", "name": "Is every slip in here?", "acceptedAnswer": {"@type": "Answer", "text": "No. We cover the common ones. If you get a slip that isn't on your list, keep it: it still goes on your return."}}]}]}</script>
+  <link rel="alternate" hreflang="en-CA" href="https://northrefund.ca/tax-slip-checklist.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://northrefund.ca/fr/tax-slip-checklist.html">
+  <link rel="alternate" hreflang="x-default" href="https://northrefund.ca/tax-slip-checklist.html">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a>
+      <nav class="nav" aria-label="Main">
+        <a href="tax-refund-calculator.html">Tax refund</a>
+        <a href="free-tools.html" class="active">Free tools</a>
+        <a href="pro-features.html" class="cta">Try Pro</a>
+        <a href="fr/tax-slip-checklist.html" class="lang" lang="fr" hreflang="fr-CA" aria-label="Français">FR</a>
+        <a href="account.html" data-account-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i class="leaf" aria-hidden="true"></i>Free tax slip checklist</span>
+      <h1>Which tax slips are you <em>waiting for</em>?</h1>
+      <p class="lead">Tick what happened in 2026. You'll get your own list, with who sends each slip and when it usually comes.</p>
+    </div>
+  </section>
+
+  <main class="wrap lift">
+    <div class="grid">
+      <form id="slipForm" autocomplete="off" data-count-use>
+        <div class="card">
+          <h2 class="card-title"><span class="badge-ic"><i data-icon="users"></i></span>Your 2026</h2>
+          <div class="fields">
+            <label>Province or territory <small>where you live on Dec 31</small><select id="province"></select></label>
+          </div>
+        </div>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic "><i data-icon="briefcase"></i></span>Work and benefits</summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" data-k="job"> I had a job</label>
+            <label class="q"><input type="checkbox" data-k="gig"> I did freelance, gig or contract work</label>
+            <label class="q"><input type="checkbox" data-k="ei"> I got EI benefits</label>
+            <label class="q" data-only="QC" hidden><input type="checkbox" data-k="qpip"> I got Quebec parental benefits</label>
+            <label class="q"><input type="checkbox" data-k="cwb"> I got advance Canada Workers Benefit payments</label>
+            <label class="q"><input type="checkbox" data-k="aid"> I got workers' compensation or social assistance</label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic green"><i data-icon="piggy"></i></span>Retirement and savings</summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" data-k="rrspIn"> I put money in an RRSP <small>or will by March 1, 2027</small></label>
+            <label class="q"><input type="checkbox" data-k="fhsa"> I have a First Home Savings Account</label>
+            <label class="q"><input type="checkbox" data-k="oas"> I get Old Age Security</label>
+            <label class="q"><input type="checkbox" data-k="cpp"> I get CPP or QPP</label>
+            <label class="q"><input type="checkbox" data-k="pension"> I get a workplace pension</label>
+            <label class="q"><input type="checkbox" data-k="rrif"> I took money out of a RRIF</label>
+            <label class="q"><input type="checkbox" data-k="rrspOut"> I took money out of an RRSP</label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic blue"><i data-icon="chart"></i></span>Investments and property</summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" data-k="interest"> I earned interest or dividends <small>outside a TFSA or RRSP</small></label>
+            <label class="q"><input type="checkbox" data-k="funds"> I own mutual funds or ETFs <small>outside a TFSA or RRSP</small></label>
+            <label class="q"><input type="checkbox" data-k="stocks"> I sold stocks or funds <small>outside a TFSA or RRSP</small></label>
+            <label class="q"><input type="checkbox" data-k="partner"> I'm in a partnership that sends slips</label>
+            <label class="q"><input type="checkbox" data-k="sold"> I sold a home or crypto, or had a rental</label>
+          </div>
+        </details>
+
+        <details class="card group" open>
+          <summary><span class="badge-ic amber"><i data-icon="home"></i></span>School, family and home</summary>
+          <div class="finder">
+            <label class="q"><input type="checkbox" data-k="tuition"> I paid tuition</label>
+            <label class="q"><input type="checkbox" data-k="bursary"> I got a scholarship or bursary</label>
+            <label class="q"><input type="checkbox" data-k="loan"> I paid interest on a government student loan</label>
+            <label class="q"><input type="checkbox" data-k="care"> I paid for child care</label>
+            <label class="q"><input type="checkbox" data-k="medical"> I paid medical or dental bills</label>
+            <label class="q"><input type="checkbox" data-k="donate"> I gave to charity</label>
+            <label class="q" data-only="QC ON MB BC" hidden><input type="checkbox" data-k="rent"> I rented my home</label>
+          </div>
+        </details>
+
+        <p class="muted privacy-line">Your ticks stay in this browser, so you can come back as slips arrive. We don't receive them. <a href="privacy.html">Privacy</a></p>
+      </form>
+
+      <section class="card result">
+        <div id="headline" class="headline empty" aria-live="polite"><span class="label">Tick what applies to you to get your list</span></div>
+        <div id="slipOut" class="miss"></div>
+        <div id="slipTools" class="slip-tools" hidden><button type="button" class="btn ghost" id="printSlips">Print my list</button><button type="button" class="btn ghost" id="clearSlips">Start over</button></div>
+        <p id="nextGig" class="muted small" hidden>Freelance income? <a href="freelance-tax-calculator.html">See how much tax to set aside</a></p>
+        <p id="nextPro" class="muted small" hidden>Investments, pension or RRSP withdrawals? <a href="pro.html">The full estimator covers them</a></p>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="cta-band">
+        <div><h3>Already have your T4?</h3><p>Two numbers from it show if you're getting money back. Free, no account.</p></div>
+        <a class="btn light" href="tax-refund-calculator.html">See my refund</a>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2 class="big">Questions</h2>
+      <details class="card"><summary>When do T4 slips come out for 2026?</summary><p>Usually by the end of February 2027. T4A and T5 slips follow the same timing. T3 and T5013 slips can take until the end of March.</p></details>
+      <details class="card"><summary>What if a slip never comes?</summary><p>Ask whoever should have sent it: your employer, bank or school. The CRA can't send it to you before they do. If it still hasn't come and the deadline is close, add up the amounts from your pay stubs or statements and file on time.</p></details>
+      <details class="card"><summary>I already filed, and another slip came. What now?</summary><p>Don't send a second return. Wait for your notice of assessment, then ask for a change in your CRA account. In Quebec, do the same with Revenu Québec.</p></details>
+      <details class="card"><summary>What are the deadlines?</summary><p>March 1, 2027 is the last day to put money in an RRSP for 2026. April 30, 2027 is the deadline to file and pay for most people. If you or your spouse are self-employed, you have until June 15 to file, but any tax owing is still due April 30.</p></details>
+      <details class="card"><summary>Is every slip in here?</summary><p>No. We cover the common ones. If you get a slip that isn't on your list, keep it: it still goes on your return.</p></details>
+      <p class="tools-more">Slip names and dates checked on December 27, 2026 with <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips.html">the CRA's tax slips page</a>. Quebec slip timing is the usual timing, not a promise.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="big">More free tools</h2>
+      <div class="features three">
+        <a class="feature tool" href="missed-credits.html"><span class="badge-ic amber"><i data-icon="search"></i></span><h3>Missed credits check</h3><p>Find credits you never claimed, up to 10 years back.</p></a>
+        <a class="feature tool" href="paycheque-check.html"><span class="badge-ic green"><i data-icon="wallet"></i></span><h3>Paycheque check</h3><p>See from one pay stub if you'll owe tax in April.</p></a>
+        <a class="feature tool" href="budget-calculator.html"><span class="badge-ic green"><i data-icon="piggy"></i></span><h3>Budget calculator</h3><p>Turn your salary into a monthly plan.</p></a>
+      </div>
+    </section>
+    <section id="report" class="report" aria-hidden="true"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><a class="logo" href="./"><img src="favicon.svg" alt=""><b>North<span>Refund</span></b></a><div>Canadian tax and money tools.</div><div class="made-in"><i class="leaf" aria-hidden="true"></i>Made in Canada, for Canadians</div></div>
+        <nav aria-label="Footer"><a href="free-tools.html">Free tools</a><a href="pro-features.html">Pro</a><a href="how-we-calculate.html">How we calculate</a><a href="about.html">About &amp; contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      </div>
+      <p class="disclaimer"><strong>General information, not tax advice.</strong> NorthRefund is an independent site, not affiliated with the Canada Revenue Agency, Revenu Québec or any government. Your slips depend on your own situation, and they can arrive earlier or later than shown here.</p>
+    </div>
+  </footer>
+
+  <script src="js/ui.js?v=20270101o"></script>
+  <script src="js/tax-data-2026.js?v=20270101o"></script>
+  <script src="js/slips.js?v=20270101o"></script>
+  <script src="js/config.js?v=20270101o"></script>
+  <script src="js/holiday.js?v=20270101o"></script>
+  <script src="js/sale.js?v=20270101o"></script>
+  <script src="js/track.js?v=20270101o"></script>
+  <script src="js/auth.js?v=20270101o"></script>
+</body>
+</html>

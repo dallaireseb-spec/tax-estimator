@@ -1,0 +1,47 @@
+{
+  "id": "/fr/",
+  "name": "NorthRefund : outils pour votre argent",
+  "short_name": "NorthRefund",
+  "description": "Voyez votre salaire net, estimez votre remboursement d'impôt, planifiez un budget et le coût de vos commandes américaines.",
+  "lang": "fr-CA",
+  "start_url": "/fr/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4eee4",
+  "theme_color": "#d52b1e",
+  "categories": [
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Remboursement",
+      "url": "/fr/tax-refund-calculator.html"
+    },
+    {
+      "name": "Mode couple",
+      "url": "/fr/couple.html"
+    },
+    {
+      "name": "Budget",
+      "url": "/fr/budget.html"
+    }
+  ]
+}

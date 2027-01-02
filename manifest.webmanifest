@@ -1,0 +1,43 @@
+{
+  "id": "/",
+  "name": "NorthRefund: Canadian money tools",
+  "short_name": "NorthRefund",
+  "description": "See what you take home, estimate your tax refund, plan a budget and price US orders.",
+  "lang": "en-CA",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4eee4",
+  "theme_color": "#d52b1e",
+  "categories": [
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tax refund",
+      "url": "/tax-refund-calculator.html"
+    },
+    {
+      "name": "Budget planner",
+      "url": "/budget.html"
+    }
+  ]
+}

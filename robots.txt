@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /account.html
+Disallow: /fr/account.html
+Disallow: /tests.html
+
+Sitemap: https://northrefund.ca/sitemap.xml
